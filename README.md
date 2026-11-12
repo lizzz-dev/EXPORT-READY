@@ -48,6 +48,11 @@ The evaluation requires at least 30% working implementation, but feature counts 
 | [Implementation Plan](docs/IMPLEMENTATION_PLAN.md) | Current seven-week priorities, E0-E7 acceptance criteria, D1-D8 gates, and the M0-M17 backlog. |
 | [System Design](docs/SYSTEM_DESIGN.md) | Proposed component/data boundaries, regulatory knowledge architecture, local RAG flow, and integration contracts. |
 | [Original V2.1 proposal](docs/ExportReady_V2_1_Multilingual_Updated.docx) | Original product scope and detailed feature specifications; requirements still need source validation before regulatory use. |
+| [Project Status](docs/PROJECT_STATUS.md) | Last verified repository state, implemented versus planned work, blockers, and next priority. |
+| [Decision Log](docs/DECISION_LOG.md) | Documented commitments, pending D1-D8 gates, candidate choices, and required closure evidence. |
+| [Threat Model](docs/THREAT_MODEL.md) | Proposed trust boundaries, open risks, staged controls, and planned abuse-case tests. |
+| [Secure Development Playbook](docs/SECURE_DEVELOPMENT_PLAYBOOK.md) | Development controls, feature security gates, evidence requirements, and recovery procedures. |
+| [Milestone Traceability](docs/MILESTONE_TRACEABILITY.md) | First-milestone requirements, planned tests, implementation/evidence status, and proposed coverage measurement. |
 
 The proposal's cover says 2.1 while its document-control version says 2.0. That discrepancy remains unresolved. Older cross-document comparisons about optional local inference describe earlier wording; use the current E6 target and report source conflicts for review.
 

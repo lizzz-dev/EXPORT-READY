@@ -8,6 +8,7 @@
 4. Read the relevant [System Design](docs/SYSTEM_DESIGN.md) sections for proposed architecture and contracts; a design recommendation is not an approved decision or implemented code.
 5. Check the relevant sections of the [original V2.1 proposal](docs/ExportReady_V2_1_Multilingual_Updated.docx), including affected feature specifications in sections 13-14. Do not rely only on a summary. Use sections 19 and 24 for decision/source work, 21A for localization, 23 for feature completion, and 26 for open decisions.
 6. Read any applicable scoped instructions and inspect the affected code, contracts, and existing validation before changing them.
+7. Before implementation, read [Project Status](docs/PROJECT_STATUS.md) and the [Decision Log](docs/DECISION_LOG.md), then check the relevant [Threat Model](docs/THREAT_MODEL.md), [Secure Development Playbook](docs/SECURE_DEVELOPMENT_PLAYBOOK.md), and [Milestone Traceability](docs/MILESTONE_TRACEABILITY.md) gates and evidence. These records do not close pending decisions.
 
 The proposal defines intended software behavior; it is not independent proof of current law. Treat IN BASELINE features as planned, not implemented. Report source conflicts or incomplete access instead of inventing a resolution. The proposal's cover says 2.1 while its document-control version says 2.0; preserve this open issue and do not silently edit the proposal.
 
