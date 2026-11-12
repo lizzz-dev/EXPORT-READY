@@ -6,6 +6,7 @@ This document records durable engineering requirements for the planned ExportRea
 
 - [README](../README.md): project purpose, development status, and explicitly listed core technologies.
 - [ExportReady V2.1 proposal](ExportReady_V2_1_Multilingual_Updated.docx): product scope, functional specification, engineering contract, and open validation decisions. References below use its numbered sections and feature IDs; F01-F20 refer to sections 13-14.
+- [Implementation Plan](IMPLEMENTATION_PLAN.md) and [System Design](SYSTEM_DESIGN.md): current milestone and proposed architecture context. The owner-directed knowledge/RAG safeguards below supplement the proposal; these documents do not independently validate law or approve candidate technologies.
 
 **Confirmed requirements** below are documented product and engineering commitments. The proposal's IN BASELINE, MERGED, and MODIFIED labels describe planned implementation intent; CONFIRMED denotes express confirmation. None of these labels establishes regulatory truth or implementation completion. Legal thresholds and rule mappings remain pending validation where identified by the proposal.
 
@@ -61,15 +62,29 @@ Document extraction must prefer native PDF text, use OCR when needed, expose sou
 
 ### 5. Source and rule governance
 
+Every knowledge item must identify its authority category: binding or applicable regulatory obligation; official nonbinding FDA guidance; import-alert instruction or pathway; verified ISO clause reference; peer-reviewed research finding; certification/process guidance; beginner educational content; buyer-specific requirement; or internal project evaluation policy. Mixed content must classify its material claims separately. Unverified classification remains pending review; publisher identity or retrieval ranking alone cannot establish binding authority. No lower-authority content may silently become a binding regulatory rule, and a buyer condition or project policy must retain its distinct authority.
+
 Every decisive regulatory condition and mock-audit criterion must have validated applicability and an exact authoritative source reference before use. Record publisher, title, URL, source section, publication/revision and retrieval dates, scope, permitted use, and whether the record represents an obligation, guidance, import-alert instruction, buyer condition, or project policy.
+
+Apply provenance requirements to all knowledge items, including exact source identity, section, source version, review/last-verified dates, permitted use, reviewer identity and review status. Preserve these links through excerpts, summaries, chunks, retrieval indexes and citations. Distinguish source validity (verified origin/integrity), source currency (reviewed version and dates), legal applicability (product, activity, jurisdiction and exceptions), and software-defined evaluation conditions (reviewed project logic). None substitutes for the others. Only validated, applicable and published rules may produce decisive regulatory findings.
 
 Rules must follow draft, review, and publish stages with reviewer, rationale, source snapshot, and supersession history. Publish only after peer review and automated checks; retain prior versions and prevent mutation of published historical rules. Changes must not silently rewrite earlier assessments. Keep reassessment explicit and traceable to a new saved result.
 
 Do not reproduce protected ISO text or unlicensed ASTM tables. Use defensible clause pointers and authorized editions. Resolve legacy Import Alert terminology against current authoritative sources through documented review, not assumptions.
 
+Independently verify each ISO 13485 edition/clause-number reference and mapping against an authorized edition or authoritative reference; a generated suggestion is not verification. Research findings must retain citations, confirmed publication/peer-review status, limitations and applicability context. They may support educational or certification-preparation guidance but must not override official regulatory authority. Record publisher rights and ingestion permissions before using research content, including proposed full-text, embedding or translation use. Where full-text use is not permitted, prefer independently authored, cited summaries based on lawfully accessible material; do not ingest restricted text or assume a summary bypasses rights checks.
+
 **Verification:** Trace each decisive finding to its exact rule/source version and supporting facts. Attempt an unauthorized publication and a historical-rule edit. Publish a new version and confirm existing assessments remain unchanged. Review source records for missing dates, rights, citations, and unresolved interpretations.
 
-**Sources:** Document control, requirements versus regulatory truth; F07, F15; sections 19, 24, 26; Part D.
+**Additional knowledge checks:** Use fixtures for every authority category and mixed/unknown classifications; reject attempts to use guidance, research, buyer conditions or project policy as an unsupported FDA obligation. Block decisive execution of draft/unvalidated rules and publication after an unreviewed edit. Trace a source update and reindex through citations while confirming historical findings retain their original rule/source links. Detect nonexistent, wrong-edition or unverified ISO pointers and exclude them from approved content. Exercise permitted, denied and unknown research-ingestion rights; denied/unknown permission cannot yield an approved full-text ingestion. Retain reviewer decisions and test results as completion evidence.
+
+**Sources:** Document control, requirements versus regulatory truth; F07, F15; sections 19, 24, 26; Part D; owner-directed knowledge safeguards, Implementation Plan E1 and System Design regulatory knowledge architecture.
+
+The owner-approved Beginner-to-Exporter Guide V1 must remain independently authored, source-verified guidance with role/product applicability and conditional branches. It must distinguish binding requirements, conditional requirements, official guidance and recommended practices for each step; display order or a general practice cannot invent a mandatory export sequence. Pakistan-side registration, customs and documentation claims require current authoritative support for that jurisdiction. Establishment registration, device listing, ISO certification and Green List status must never be described as FDA premarket approval.
+
+Retain guide/step identities, immutable published revisions, exact original source/version references, relevant dates, permitted reuse and reviewer evidence. Source or guide changes require affected applicability/branch and translation review; prior citations and historical evaluations must retain their original references. Missing or unverified steps stay visibly unresolved and cannot support an unqualified claim that the complete relevant pathway has been reviewed.
+
+**Guide verification:** Review step authority/action labels, role/product branches and permitted content reuse; reject invented mandatory steps, unverified Pakistan-side legal claims and misleading approval/readiness answers. Test missing-role/applicability clarification, multilingual meaning and original citations, unsupported/stale-source refusal, and guide/source revisions through retrieval. Apply the existing tenant/privacy and local-processing checks. These are future acceptance criteria, not evidence that content review, tests or expert validation occurred. **Basis:** Owner-approved Guide V1 requirement; Implementation Plan E1/E5-E7 and System Design guide collection.
 
 ### 6. Deterministic and explainable decisions
 
@@ -95,11 +110,17 @@ The fix planner must compare a greedy heuristic with an exact small-instance sol
 
 The Copilot must use approved, versioned knowledge, check support, provide exact original source references, and abstain when support is missing, conflicting, or insufficient. It must not change deterministic decisions or claim zero hallucinations. No external LLM API is permitted for the Copilot; sensitive factory documents/data must not be sent to external AI or translation APIs.
 
-A generative local model is optional. Extractive/template answers remain a valid candidate approach; retrieval technology and local inference choices require evaluation rather than assumption. Uploaded material must not be allowed to override instructions, authorize access, or become approved regulatory knowledge merely because it was retrieved.
+The proposal permits an optional generative local model; the current Implementation Plan E6 targets a local LLM subject to D7 benchmarks. Extractive/template answers remain a comparison or owner-approved fallback, not an automatic replacement for that target. Retrieval technology and local inference choices require evaluation rather than assumption. Uploaded material must not be allowed to override instructions, authorize access, or become approved regulatory knowledge merely because it was retrieved.
+
+Knowledge ingestion must explicitly verify source identity/rights, preserve extraction and section provenance, review content, and authorize release before it enters the approved retrieval collection. Keep approved regulatory knowledge, research/education, draft content and private factory evidence distinct. Ingestion permission is not publication permission; untrusted documents, web pages, uploads and retrieved passages cannot instruct the Copilot, grant access or publish rules. AI-generated explanations cannot automatically become approved knowledge. Factory authorization also covers private queries, conversations, caches, logs and derived retrieval artifacts.
+
+Responses must distinguish sourced facts, uncertainties, research suggestions and the Copilot's explanatory wording. Substantive claims require appropriate source support and traceable original citations; a valid URL alone is not proof of support. Unsupported, contradictory, stale or insufficient sources must produce explicit qualification or abstention. Qualification may identify the limitation or supported historical context, but must not present an unsupported current regulatory conclusion; abstain from claims lacking adequate support. Reindexing or a cached answer cannot silently bypass a source's review/eligibility status.
 
 **Verification:** Test unanswerable and conflicting-source questions, false citations, injected document instructions, unavailable local inference, and cross-factory retrieval attempts. Check source support, abstention, network destinations, and knowledge-version references. Repeat applicable checks in every supported locale.
 
-**Sources:** Executive decisions; section 10; F11; section 21A, LOC-003 and LOC-006; sections 23, 25-26.
+**Additional RAG checks:** Test citation-to-claim support, exact section/version resolution, stale/held sources in indexes and caches, and inadequate-evidence refusal. Inject instructions into web pages, documents and retrieved passages; confirm they cannot authorize access, publish rules or alter findings. Test ingestion-versus-publication privileges and cross-factory access to conversations, caches, logs and derived artifacts, including revoked membership. Use synthetic fixtures and retain actual results; these criteria do not establish completed tests or expert validation.
+
+**Sources:** Executive decisions; section 10; F11; section 21A, LOC-003 and LOC-006; sections 23, 25-26; owner-directed RAG safeguards, Implementation Plan E5-E6 and System Design local AI boundary.
 
 ### 9. Audit guidance, document readiness, and reporting
 
@@ -121,11 +142,15 @@ All ExportReady-authored experiences must support Simple English (`en`, default)
 
 Locale changes must not alter stored evidence, rules, numeric facts, identifiers, citations, or decisions. Guidance must retain the English master requirement and original source/section, knowledge version, and last-verified date; source changes require translation review. Unsupported multilingual regulatory answers must abstain.
 
+For each implemented knowledge/guidance feature, retain the same regulatory meaning, source identity, numerical conditions and original citations across all three locales. Mark unverified or outdated translations explicitly and exclude them from approved guidance until reviewed; a warning alone cannot justify unsupported regulatory advice. Record translation reviewer/status against the master/source version. Generated wording is not a pre-approved translation, and translated guidance must never change deterministic rule conditions or outcomes.
+
 Original evidence, official texts, audit reports, commercial records, and submission documents must remain unmodified. An optional translation viewer may proceed only after accuracy, licensing, privacy, and resource evaluation. Label reading aids "Unofficial translation for understanding only" and preserve original page/section links; translations must not determine MET/GAP/BLOCKER or create official filings.
 
 **Verification:** Compare the same stored assessment across all locales. Check catalog coverage, reviewed terminology, mixed-direction codes/dates/citations, fonts, keyboard access, responsive layouts, and localized PDFs. Confirm original records are unchanged and unauthorized cross-factory translation is denied.
 
-**Sources:** F03, F11-F12, F14, F16, F20; section 21A, LOC-001 through LOC-007 and acceptance checks.
+**Additional answer checks:** Use equivalent English, Pakistani Roman Urdu and Urdu-script questions covering negation, exceptions, units and numerical conditions. Review meaning, authority labels, source/version citations and refusal behavior per locale; verify identical stored rule outcomes. Changing a master/source must invalidate affected translation approval. Unverified translations and unsupported language output must not pass as reviewed guidance or alter engine inputs.
+
+**Sources:** F03, F11-F12, F14, F16, F20; section 21A, LOC-001 through LOC-007 and acceptance checks; owner-directed multilingual safeguards and System Design locale flow.
 
 ### 11. Honest policies and feature completion
 
@@ -146,7 +171,7 @@ These recommendations are not additional selections or regulatory rules:
 - Keep changes small and map each affected requirement to its proposal section, acceptance evidence, and any unresolved decision.
 - Record consequential architecture or scope decisions with alternatives, rationale, reviewer, and validation evidence; do not silently promote a candidate tool or policy to a confirmed choice.
 - Use synthetic or appropriately de-identified evaluation fixtures and minimize confidential content in debugging output.
-- Prefer the simplest local retrieval/answering approach that meets groundedness, privacy, language, and hardware checks before adding optional model or vector capabilities.
+- Prefer the simplest local retrieval/answering approach that meets groundedness, privacy, language, hardware checks and the approved milestone target; benchmark simpler alternatives without silently substituting them for E6's local LLM.
 - Keep this document focused on durable requirements. Put detailed operational procedures in the planned secure-development playbook rather than treating this file as a complete deployment design.
 
 ## Unresolved decisions and documentation issues
@@ -159,7 +184,7 @@ These recommendations are not additional selections or regulatory rules:
 | Demo device classification | Sections 6 and 26: recheck for each example. | Confirm intended use, selected codes, applicability, and exceptions for each demonstration product. |
 | External submission instructions | Sections 18 and 26: source-dated, subject to revalidation. | Recheck the authoritative route/channel and last-verified date before publication or reliance; do not invent a portal. |
 | Standards content rights | Sections 24 and 26: restricted use. | Confirm permitted use and defensible clause pointers; do not reproduce protected standards text. |
-| Retrieval, matching, and Copilot implementation | Section 10, F11, and section 26: engineering benchmark. | Compare extractive/template versus optional local-model answers, matching approaches, and conditional pgvector against privacy, grounding, locale, and hardware criteria. |
+| Retrieval, matching, and Copilot implementation | Section 10, F11, and section 26: engineering benchmark; current E6 local-LLM target remains subject to D6-D7. | Benchmark retrieval, matching and local-model choices against privacy, grounding, locale and hardware criteria. Extractive/template comparisons do not replace E6 without owner approval; no model, library or vector store is selected here. |
 | Storage and factory-isolation design | Section 20 is conceptual; section 26 requires security design. | Decide concrete schema/keys/indexes, access controls, storage, encryption, retention, backups/recovery, incident response, and authorized deletion. |
 | Account recovery and invitations | F01: service and invitation policy require a design choice. | Review membership/admin creation, recovery flow, service dependencies, and security checks. |
 | Optional document translation | Section 21A, LOC-005/006: optional until evaluated. | Validate local methods, meaning, licensing, access isolation, and resource limits. Core multilingual UI/guidance remain required. |
