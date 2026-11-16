@@ -4,7 +4,7 @@ Prepared 2026-11-12. This is a recovered decision register for owner review, not
 
 ## Record rules
 
-Approved means an expressly documented product/engineering commitment; it does not mean implemented, legally validated or production-approved. Proposed means an option awaiting selection. Pending means a decision or prerequisite remains unresolved. Rejected requires an explicit rejection record; none is recovered here. Deferred preserves an express exclusion from the committed build. D1-D8 retain the Implementation Plan's identifiers; the original Pending baseline now has the limited backend D1 approval recorded below. Descriptive register keys do not replace F/E/M milestones or create new D decisions.
+Approved means an expressly documented product/engineering commitment; it does not mean implemented, legally validated or production-approved. Proposed means an option awaiting selection. Pending means a decision or prerequisite remains unresolved. Rejected requires an explicit rejection record; none is recovered here. Deferred preserves an express exclusion from the committed build. D1-D8 retain the Implementation Plan's identifiers; the original Pending baseline now has the limited backend/frontend D1 approvals recorded below. Descriptive register keys do not replace F/E/M milestones or create new D decisions.
 
 For every change retain the prior outcome, source, rationale, owner/reviewer, known date, affected contracts, alternatives, dependencies, risks and closure evidence. Do not mark an entry Approved because a prototype uses the option. Record an approval's exact scope and authorizing evidence before dependent work; if evidence is absent, leave the entry unresolved. Owners named as roles below are proposed responsibilities, not assignments to specific people.
 
@@ -116,16 +116,17 @@ For every change retain the prior outcome, source, rationale, owner/reviewer, kn
 
 ## Existing D1-D8 gates
 
-The original full-scope D1-D8 gates remain open; the scoped backend-only D1 approval recorded below is an exception with explicit owner authority. D2-D8 recommendations remain Proposed inside Pending decisions. The original plan contains no approval dates/named reviewers; do not infer full-scope approval from this sprint.
+The original full-scope D1-D8 gates remain open; the scoped backend and frontend D1 approvals recorded below have explicit owner authority. D2-D8 recommendations remain Proposed inside Pending decisions. The original plan contains no approval dates/named reviewers; do not infer full-scope approval from these increments.
 
 ### D1
 
-- **Topic/status:** Implementation/tooling baseline; Approved for the bounded KB backend sprint on 2026-11-15; remaining full-product scope Pending.
+- **Topic/status:** Implementation/tooling baseline; Approved for the bounded KB backend sprint on 2026-11-15 and shared frontend/Knowledge Explorer on 2026-11-17; remaining full-product scope Pending.
 - **Prior state:** Pending in the original Implementation Plan; one React client, a modular Express backend and PostgreSQL were proposed, with TypeScript recommended and concrete tooling unapproved. That broader recommendation is not fully closed by this backend-only approval.
 - **Decision/rationale:** Owner approved TypeScript, installed Node 24/npm 11, Express, pg without an ORM, plain SQL migrations and Node's built-in test runner. Use a small `backend` module and loopback PostgreSQL development service; exact tested packages/runtime and image digest are recorded in manifests and [backend instructions](../backend/README.md). Frontend/AI/hosting choices are not selected by this approval.
 - **Authority/alternatives:** Owner's First Coding Sprint instruction and explicit reply, "Approve this TypeScript baseline (Recommended)", to the scoped D1 question in this session. Plain JavaScript and waiting for all D1-D3 decisions were the presented alternatives; the owner selected TypeScript.
-- **Affected/dependencies/risks:** E0/E1 backend subset only. The task expressly permits local-only, synthetic-only development until authentication/authorization exists; it does not approve D2 sessions, D3 tenant schema/RLS, real data, public access or regulatory publication. No accounts, tenant records, uploads, assessment engine or Copilot are introduced.
-- **Owner/reviewer/date/closure:** Project owner approval, 2026-11-15, Asia/Karachi; no external reviewer identity inferred. The bounded implementation has pinned manifests, reproducible migrations and passing tests. The broader D1/profile/frontend choices, D2-D8 review, human approval workflow and all private/public security gates remain open.
+- **Frontend approval, 2026-11-17:** Sprint 02 explicitly authorizes React/TypeScript. Owner replied "Approve this minimal setup (Recommended)" to Vite + React Router, plain CSS tokens, typed in-repository translation dictionaries and Playwright browser tests, with palette B and a same-origin local proxy to the unchanged backend. Comparing alternatives was offered. The frontend uses a separate npm manifest and local browser language preference; no UI component/i18n library, SSR, authentication, hosting, AI or backend security relaxation is selected.
+- **Affected/dependencies/risks:** E0/E1 backend subset and the read-only frontend library/shared shell. The tasks expressly permit local-only, synthetic-only development until authentication/authorization exists; they do not approve D2 sessions, D3 tenant schema/RLS, real data, public access or regulatory publication. No accounts, tenant records, uploads, assessment engine or Copilot are introduced; presentation does not complete E2/E4 workflows.
+- **Owner/reviewer/date/closure:** Explicit project owner approvals on 2026-11-15 and 2026-11-17, Asia/Karachi; no external reviewer identity inferred. Scoped packages have pinned manifests and passing build/integration/browser checks. Broader D1/profile requirements, D2-D8, independent language/accessibility review, human approval workflow and all private/public security gates remain open.
 
 ### D2
 
@@ -185,4 +186,4 @@ The original full-scope D1-D8 gates remain open; the scoped backend-only D1 appr
 
 ## Next review
 
-Confirm recovered commitments and assign D1-D8 owners without converting this register's proposals into approvals. Start Knowledge Base Sprint 01 with D5 source/rights/applicability work and D6-D7 benchmark planning; D1-D3 are still prerequisites for the first application slice. Related controls and evidence are in the [threat model](THREAT_MODEL.md), [playbook](SECURE_DEVELOPMENT_PLAYBOOK.md) and [traceability register](MILESTONE_TRACEABILITY.md).
+Review the scoped backend/frontend increments and assign remaining D1-D8 owners without converting proposals into approvals. Resolve D2-D3 before authenticated/private/nonlocal capabilities; continue D5 source/rights/applicability review and D6-D7 benchmark planning independently. Related controls and evidence are in the [threat model](THREAT_MODEL.md), [playbook](SECURE_DEVELOPMENT_PLAYBOOK.md), [traceability register](MILESTONE_TRACEABILITY.md) and [frontend verification](../frontend/README.md).

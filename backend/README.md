@@ -2,6 +2,8 @@
 
 Implemented slice as of 2026-11-15: a TypeScript/Express read API backed by PostgreSQL, versioned source/section/citation and ontology records, draft rules and append-only review events. Every stored fixture is SYNTHETIC; no FDA passage, Antigravity research group, ISO mapping or regulatory rule has been approved or imported. No authentication, tenant data, uploads, UI, assessment engine or RAG is implemented here.
 
+As of 2026-11-17, a separate [React Knowledge Explorer](../frontend/README.md) uses this API through a loopback development proxy. Backend endpoints, permissions and security checks are unchanged; joint run instructions are in that frontend README. The existing 14 backend tests were rerun successfully for Sprint 02.
+
 The owner approved the scoped D1 baseline in this coding task: TypeScript, installed Node 24/npm 11, Express, pg without an ORM, SQL migrations and Node's built-in test runner. See [Decision Log D1](../docs/DECISION_LOG.md#d1). The task explicitly permits a synthetic-only, loopback-only development service until authentication/authorization exists. D2/D3 and broader product decisions remain open; localhost is not authentication.
 
 ## Prerequisites and first setup

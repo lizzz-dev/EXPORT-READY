@@ -10,9 +10,9 @@ ExportReady supports preparation and evidence-based guidance. It does not issue 
 
 ## Project Status
 
-The first Knowledge Base backend slice now exists: a local TypeScript/Express read API, PostgreSQL migrations, synthetic source/ontology/draft-rule records and automated integration/security-boundary tests. See [backend setup, API and verification](backend/README.md). There are no approved regulatory rules, real source ingestion, authentication, tenant data, frontend, assessment engine or RAG Copilot yet. This bounded slice does not complete the full Knowledge Base or a security feature gate.
+The Knowledge Base backend and first frontend module now exist: a local TypeScript/Express/PostgreSQL read API and a shared React application shell with Knowledge Library, sources/sections/citations, concepts and connections. The UI supports English, Pakistani Roman Urdu and Urdu RTL, using the backend's synthetic records. See [frontend and joint run instructions](frontend/README.md) and [backend setup/verification](backend/README.md). There are no approved regulatory rules, real source ingestion, authentication, tenant data, assessment engine or RAG Copilot yet; these bounded slices do not complete the full Knowledge Base or a security gate.
 
-The owner has approved the seven-week target and a scoped D1 backend/tooling baseline for this synthetic-only, loopback-only sprint. D2-D8 and the remaining full-product D1 scope are unresolved. The backend README contains actual tested local setup/build/test commands; private data and nonlocal exposure remain prohibited until their security gates are satisfied.
+The owner has approved the seven-week target and scoped D1 backend/frontend tooling baselines for these synthetic-only, loopback-only increments. D2-D8 and the remaining full-product D1 scope are unresolved. The package READMEs contain tested local setup/build/test commands; private data and nonlocal exposure remain prohibited until their security gates are satisfied.
 
 ## Technology Stack
 
@@ -21,7 +21,7 @@ The owner has approved the seven-week target and a scoped D1 backend/tooling bas
 - PostgreSQL
 - Python services for approved AI features
 
-These are documented core choices. The backend uses the scoped [D1 approval](docs/DECISION_LOG.md#d1), with pinned versions and no ORM. Frontend/AI tooling, hosting, embedding models, vector storage such as pgvector and local LLM/runtime choices remain subject to their decisions and benchmarks.
+These are documented core choices. Scoped [D1 approvals](docs/DECISION_LOG.md#d1) cover backend tooling and the React/TypeScript frontend with Vite, React Router, CSS tokens, typed dictionaries and Playwright. Versions are pinned; no ORM or UI component-library dependency was added. AI tooling, hosting, embeddings, vector storage such as pgvector and local LLM/runtime choices remain subject to their decisions and benchmarks.
 
 ## Seven-Week First Milestone
 
@@ -37,13 +37,14 @@ Knowledge/RAG and factory work proceed in parallel according to their actual pre
 
 Copilot cannot change deterministic findings or publish regulatory rules. No external LLM APIs are permitted for Copilot, and confidential factory data/documents must not be sent to external AI or translation services. A substitute for E6's local-LLM target requires documented trade-offs and owner approval.
 
-The evaluation requires at least 30% working implementation, but feature counts do not establish that percentage. Completion must be supported by passed requirements/tests and the agreed university rubric. The backend-specific D1 approval does not close the remaining first-profile decisions, D2-D3, D4-D7 gates or D8 evaluation details; no achieved percentage is asserted.
+The evaluation requires at least 30% working implementation, but feature counts do not establish that percentage. Completion must be supported by passed requirements/tests and the agreed university rubric. Scoped frontend/backend D1 approvals do not close the remaining first-profile decisions, D2-D3, D4-D7 gates or D8 evaluation details; no achieved percentage is asserted.
 
 ## Documentation
 
 | Document | Purpose |
 | --- | --- |
 | [Repository instructions](AGENTS.md) | Required source reading, task/branch safety, engineering safeguards, and honest verification. |
+| [Frontend](frontend/README.md) | Knowledge Explorer screens, three-language UI, local API integration, joint run steps and browser-test evidence. |
 | [Engineering Constitution](docs/ENGINEERING_CONSTITUTION.md) | Durable requirements, advisory boundaries, verification criteria, and unresolved decisions. |
 | [Implementation Plan](docs/IMPLEMENTATION_PLAN.md) | Current seven-week priorities, E0-E7 acceptance criteria, D1-D8 gates, and the M0-M17 backlog. |
 | [System Design](docs/SYSTEM_DESIGN.md) | Proposed component/data boundaries, regulatory knowledge architecture, local RAG flow, and integration contracts. |
