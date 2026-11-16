@@ -1,0 +1,19 @@
+name: exportready-kb-foundation
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    environment:
+      POSTGRES_DB: exportready_kb
+      POSTGRES_USER: kb_owner
+      POSTGRES_PASSWORD: ${KB_OWNER_PASSWORD:?Run the local configuration command first}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - kb_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kb_owner -d exportready_kb"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  kb_data:

@@ -1,0 +1,24 @@
+{
+  "name": "exportready-kb-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.16.0",
+  "engines": { "node": ">=24.18.0 <25", "npm": ">=11 <12" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file=.env dist/src/server.js",
+    "db:migrate": "node --env-file=../.env dist/scripts/database.js migrate",
+    "db:seed": "node --env-file=../.env dist/scripts/database.js seed",
+    "db:reader": "node --env-file=../.env dist/scripts/database.js reader",
+    "test": "npm run build && node --env-file=../.env --test --test-concurrency=1 dist/test/*.test.js",
+    "check": "npm run build"
+  },
+  "dependencies": { "express": "5.3.0", "pg": "8.23.1" },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}
