@@ -2,6 +2,8 @@
 
 Status: proposed design aligned to the approved seven-week evaluation TARGET scope. Confirmed requirements below come from existing sources; component layout, request flows, and conceptual data arrangements remain recommendations pending the Implementation Plan's decisions. This document guides the knowledge-base and schema sprint; it does not implement features, approve regulatory rules, select every library, or establish production readiness.
 
+Alignment reviewed 2026-11-22 against merged PR #4/#5 and the owner's supervisor-feedback instruction. Verified existing source implements the loopback-only synthetic KB registry/ontology read slice (12 `kb` tables) and React/TypeScript Knowledge Explorer with three locales/RTL. The remaining flows below are planned; authentication, tenant/private records, policy acceptance, both assistants, OWL/SPARQL and training are not implemented. Scoped D1 tooling approvals remain valid; see [current evidence](PROJECT_STATUS.md).
+
 ## Sources and confirmed requirements
 
 Read [repository instructions](../AGENTS.md), the [README](../README.md), the [Engineering Constitution](ENGINEERING_CONSTITUTION.md), the latest [Implementation Plan](IMPLEMENTATION_PLAN.md), and the [original proposal](ExportReady_V2_1_Multilingual_Updated.docx). Proposal citations below use section numbers and feature IDs from sections 13-14. E0-E7, M0-M17 and D1-D8 retain their meanings from the Implementation Plan; no new milestone or decision IDs are introduced here.
@@ -24,11 +26,11 @@ The first release must be an extensible slice of the real application with synth
 
 E1/E5/E6 target reviewed knowledge on FDA basics, QMSR, Import Alert 76-01, relevant Green List procedures, registration/listing guidance, selected surgical instruments and beginner explanations. Separately reviewed ISO preparation, manufacturing guidance and later academic papers extend educational coverage. These are topics to validate against exact sources, not regulatory conclusions or authorization to implement the later workflow assistants.
 
-The newly approved Beginner-to-Exporter Guide V1 makes an independently authored, reviewed starter manual an explicit E1/E5/E6 deliverable, with E7 acceptance evidence. It explains the relevant Pakistan-to-U.S. export-preparation pathway for the selected scissors/forceps scope; role, product and applicability determine branches. Its content and local RAG integration do not add a personalized roadmap interface, progress tracker, Mock FDA Audit or filing workflow to this milestone. The existing official-filing exclusion remains in force. The external General AI Assistant remains pending supervisor consultation and is not an approved component.
+The approved Beginner-to-Exporter Guide V1 makes an independently authored, reviewed starter manual an explicit E1/E5/E6 deliverable, with E7 acceptance evidence. Its role/product-dependent Pakistan-to-U.S. content does not add a personalized progress interface, Mock FDA Audit or filing workflow to this milestone. The owner now reports supervisor approval of a separate external General AI Assistant; its provider, privacy/security implementation and delivery placement remain pending. The official-filing exclusion and local F11/E6 boundary remain in force.
 
 | Evaluation checkpoint | Design responsibility and actual prerequisites |
 | --- | --- |
-| E0 | Review contracts, ownership, source/rule/chunk/citation/version models and D1-D8. D1-D3 remain pending; only dependent work waits on them. |
+| E0 | Preserve scoped D1 backend/frontend approvals; review remaining contracts, D2-D3, administration/acceptance and source/ontology/label/chunk/version models. Only dependent work waits on pending decisions. |
 | E1 | Source library, rule semantics, ISO clause pointers and governed publication. Inventory starts independently; privileged application operations need E2 security and the applicable D5 source/rule gate. |
 | E2 | First secure profile slice, authentication/logout, roles, active membership and three-language UI; depends on E0 first-build contracts and D1-D3. |
 | E3 | Evidence Vault V1 and Order Intake V1 after E2; D4 governs uploads, and E1 reviewed references support manually confirmed mappings. |
@@ -37,7 +39,7 @@ The newly approved Beginner-to-Exporter Guide V1 makes an independently authored
 | E6 | Working local multilingual RAG with a local LLM after E5, E2 and D7 benchmarks. It does not require M13 Mock FDA Audit or M14 ISO/Green List workflows. |
 | E7 | Integrated synthetic workflows, security/regulatory/RAG/locale evidence and academic deliverables; completion follows actual passed requirements, not architecture diagrams. |
 
-The Implementation Plan now targets local LLM inference in E6, subject to hardware, language and groundedness benchmarks. The Constitution and proposal section 10/F11 retain their earlier optional-generative wording. This design follows the newer milestone target without declaring a model/runtime selected; an extractive/template benchmark is useful, but replacing that target requires documented trade-offs and owner approval. A reviewed knowledge subset may progress before all target rules or unrelated blocker policies are ready.
+E6 targets local LLM inference subject to hardware, language and groundedness benchmarks; the Constitution preserves the proposal's optional-generative history while following that target. No model/runtime is selected here; replacing the target requires owner approval. Reviewed knowledge subsets may progress before all target rules or unrelated policies. The supervisor's Phase 1 ontology/reviewed labels → Phase 2 Transformer evaluation/fine-tuning sequence governs that research track; neither training nor pending dataset consolidation is a prerequisite for independent auth/onboarding design or every RAG experiment. All four collection/source-checking streams are reported complete externally; their research files are not yet ingested into the regulatory KB.
 
 Keep the complete M0-M17 backlog: advanced OCR (M11), buyer NLP (M12), time-based verdicts (M9), fix planning (M10), ISO/Green List workflows (M14), Mock FDA Audit (M13), lightweight CAPA (M8), document generation/gating (M16), batch/steel traceability and minimal providers (M7), reports (M6/M17) and advanced Copilot (M15). Model their stable reference boundaries now; build their workflows and migrations only when their increments are authorized. Knowledge ingestion is separate from private evidence OCR, and answering an ISO question does not implement the ISO roadmap.
 
@@ -52,6 +54,8 @@ flowchart LR
   API --> Governance[Source and rule governance]
   API --> Assessment[Deterministic assessment service]
   API --> Copilot[Copilot orchestration and response checks]
+  API -. separately gated planned capability .-> External[External assistant input and permission gateway]
+  External -. approved nonconfidential request only .-> Provider[External provider pending selection]
   Factory --> DB[PostgreSQL records and immutable versions]
   Factory --> Files[Private factory file adapter]
   Governance --> DB
@@ -76,12 +80,13 @@ flowchart LR
 | Guidance and output services | Source-dated roadmaps, packet/status records, dashboard views, labelled document drafts, and PDFs derived from authorized saved records. No official filing integration. |
 | Local processing helpers | E5 source extraction/chunking/embeddings and E6 local inference behind narrow adapters; private document OCR and buyer matching are later increments. Receive only authorized job inputs, scoped storage access and resource limits; no general database credentials or direct browser endpoint. |
 | Copilot orchestration | Authorize query/context, select an approved index, retrieve and select evidence, call local inference, verify support/citations and return an answer or abstention. Cannot write rules, assessments, factory facts or official statuses. |
+| External assistant gateway, planned | Separate backend-controlled provider adapter with server-only credentials, nonconfidential input/permission checks and restricted egress/logging. No access to tenant evidence, Copilot context/index or business writes; no provider is selected. |
 
 Proposal basis: section 10, sections 15-21, F01-F20 excluding deferred F18. Libraries, process/worker arrangements, queues, and hosting are not selected by this diagram.
 
 ## Proposed authorization and factory isolation
 
-For each protected request:
+For each protected factory request (global platform/knowledge operations require their separately reviewed capability checks and grant no tenant access):
 
 1. Validate the session and reload active user/membership state; an expired, disabled, or revoked account fails closed.
 2. Resolve the requested factory against membership on the server. A client-supplied factory ID is a selector, never authority.
@@ -92,7 +97,73 @@ Recommend shared-schema factory ownership plus mandatory service/repository scop
 
 From the first slice, test two factories, guessed IDs, forged factory selection, disallowed roles, revoked membership, and invalid sessions on reads and writes. Parameterize SQL; apply input limits and secret redaction. If cookie sessions are approved, include CSRF/origin protection and secure cookie settings. (F01, F16; sections 9, 23, 25.)
 
+### Platform administration and sensitive factory access
+
+The following are distinct capabilities, not selected role names or implemented grants. D2/D3 must review the exact permission matrix; D5 separately controls knowledge publication.
+
+| Actor/capability | Planned boundary |
+| --- | --- |
+| Platform administration | Account/platform operations and explicitly granted knowledge functions. No implicit all-factory evidence, order, conversation or export access. |
+| Factory ownership | Control of the authorized factory's profile and delegated membership/actions under reviewed policy; cannot grant platform privileges or another factory's access. Ownership transfer/provisioning remain design decisions. |
+| Factory staff | Only explicitly delegated functions/objects within active membership; no self-escalation or automatic owner powers. |
+| Authorized sensitive-record access | Separate reviewed purpose and grant, scoped actor/factory/objects/actions, authorizer and expiry/revocation. Support/escalation procedure and whether any role may grant it remain pending; default deny until settled. |
+| Operations/database access | Separate least-privilege operational authorization, monitoring and recovery responsibilities; not an unaudited application-admin bypass. |
+
+Proposed privileged audit events identify real actor and effective capability, grant/purpose, target factory/object/version, action, server time, result and correlation ID. Include sensitive reads/downloads, denied attempts and grant/revocation changes without recording document bodies or secrets. Protect audit access and define audit-write failure behavior before sensitive operations. Test Factory A versus B, owner versus limited staff, platform admin without a record grant, grant expiry/revocation, exports, guessed IDs and concurrent changes. No current local-only demo code satisfies these tenant or admin controls.
+
+### Policies, onboarding and acceptance
+
+Terms & Conditions, Privacy Policy and FAQ are required planned pages, with reviewed English masters and consistent Roman Urdu/Urdu RTL content. Proposed public paths are `/terms`, `/privacy-policy` and `/faq`; they do not exist in the current route registry. Disclose actual administration limits, tenant boundaries, external-AI handling/choices, retention/deletion/backup caveats and incident contacts/responsibilities. Legal consequences and notification obligations require applicable-jurisdiction review; no guarantees, penalties or liability terms are selected here.
+
+Conceptual policy records contain stable policy ID, immutable version/content hash, locale/master relationship, publication/effective status and reviewer evidence. Proposed acceptance events link the subject/account, offered terms and privacy versions, displayed locale, server-recorded acceptance time and registration operation/result. These are future contracts, not migrations or final columns. Do not collect additional identifiers such as IP addresses without a justified reviewed need.
+
+The registration form must show links and an initially unchecked agreement control. The backend validates acceptance and offered active versions, records authoritative time and binds successful onboarding to acceptance atomically (or through a reviewed fail-closed workflow). Reject missing/false acceptance and unknown/tampered versions; client time is not evidence. Retain old events after policy updates; update/reacceptance, invitation and migration behavior require review rather than fabricated historical acceptance. Separate privacy acknowledgement from purpose-specific consent where required by that review. Terms acceptance cannot grant sensitive access or blanket external-AI permission. Test replay/duplicates, failures/concurrency and all locales; do not enable public registration before its auth/security/policy gates.
+
 ## Proposed conceptual data relationships
+
+### Laboratory/material evidence within existing modules
+
+The confirmed scope extends F02/F03/F04/F05/F07/F10/F13/F14/F15/F16/F19/F20; it creates no separate testing module. F02 shows a summary and protected references. F03 owns original files/revisions and review events; F04 suggests fields with exact source pages for human confirmation. F05/F19 link products, material heats/lots, manufacturing batches and order allocations; F07 uses only applicable approved conditions. F10 shows missing/mismatched/review tasks, F13/F14 reference the correct revisions, and F20 cross-checks them only against reviewed audit criteria. No part of the system performs tests or issues original laboratory certificates.
+
+Conceptually retain issuer identity/contact/provenance, report number, issue/test dates, sample/material identity, product/SKU, batch/heat/lot, supplier/declared grade, test method/specification, parameter/value/unit (including composition percentages), established acceptance criterion and authoritative/contractual source, original-file revision and reviewer/verification events. Requirement/order links and missing/conflicting/uncertain fields remain explicit. Support many-to-many heat/batch/product/order allocation with factory consistency; a report for one sample is not automatically evidence for every product or batch. Concrete tables/keys and API contracts require D2-D5 review; the existing 12 public `kb` tables do not implement these private records.
+
+Model evidence dimensions separately: self-declaration or upload origin; metadata review; issuer/authenticity independently confirmed where possible, inconclusive or documented rejection; applicable scope; completeness; and any justified conformity evaluation. Record actor/time/basis/source and superseding events, rather than overwriting history or silently promoting grades. Verification need not progress monotonically: a later conflict may invalidate current reliance while prior assessments retain the exact earlier evidence/status snapshot. No guessed expiry or testing frequency. Numeric material evaluation requires the applicable specification, criteria, units, grade and reviewed policy; unknowns remain UNKNOWN/review-required, not MET. Current SIMTEL/DRAP/PCT-HS/actor/amendment review is required before imposing a Pakistan-side document condition.
+
+### Smart Export Documentation Workspace within F05/F13/F14
+
+Reuse authorized versioned factory/exporter, buyer/consignee/contact/address, order/invoice identifiers, product/SKU/descriptions, quantity/UOM, prices/currency/discounts/totals, Incoterms/named place, origin/destination, packaging/cartons/dimensions/net/gross weight, shipping mode/available booking references, batches and supporting files. Tariff codes require verified declarations, never model guesses. Order creation must allow later packing/shipment finalization; absence stays visible and prevents unsupported completeness/sign-off claims rather than invented defaults.
+
+| Planned contract | Required invariants; final schema/API remains pending |
+| --- | --- |
+| Template definition/version | Document type, reviewed required fields and output language, numerical/unit/rounding policy, layout/advisory labels and category; immutable versions once used. No renderer/package is selected. |
+| Draft and input snapshot | Template plus exact source revisions, confirmed values, editor overrides with reason/provenance, computed totals and completeness/mismatch issues. Tenant-owned and access-checked on every operation. |
+| Review and sign-off events | Authorized actor/time, exact reviewed version/hash and unresolved issues. Concurrent edits or changed source revisions require revalidation and new sign-off; approval is exporter sign-off, never regulatory clearance. |
+| Historical document/PDF | Immutable approved version, creator/reviewer, template/output language, input snapshot/hash, generated file identity/hash and protected access. Regeneration never silently substitutes newer data. |
+| Package manifest | Pinned exporter-approved document versions and authorized supporting-file references, category/issuer/review status and missing items. References/downloads require current authorization; missing or withdrawn support is disclosed, historical manifests retained under reviewed retention policy. |
+
+An initial implementation can use draft → validated preview → exporter sign-off → protected PDF/package, with missing-data/review-required/stale branches. These are proposed software lifecycle labels, not legal statuses. A source edit flags dependent drafts stale; approved historical versions remain unchanged, with a visible current-use warning and a separately reviewed successor. Confirm completeness independently per document and check order/invoice/packing consistency, decimal arithmetic, currency/unit agreement and rounding under an approved policy. Never invent weight, price, quantity, codes or identifiers; human edits require the same validation and traceability.
+
+First deliver Proforma Invoice, Commercial Invoice and Packing List. Later increments add Shipping Instructions, Product Specification Sheet, Export Document Cover Sheet/Document Index, Broker or Freight Forwarder Handover Information Sheet and Export Readiness Summary/Supporting Document Checklist. Preserve all eight and existing assessment/mock-audit PDFs. Separate (1) exporter-prepared drafts/PDFs, (2) stored/referenced authority/carrier/bank/lab-issued originals and (3) preparatory filing worksheets. No fake lab/DRAP/Origin/bank/carrier/FDA certificates, official filing or clearance guarantee. Preliminary drafting depends on secure saved order data, not finished Mock Audit/ISO/Green List workflows; regulatory dispatch gating uses only applicable published rules and does not impose a blanket invoice ban.
+
+```mermaid
+flowchart LR
+    P[Authorized factory and product revisions] --> O[Saved order and buyer data]
+    B[Heat and batch allocations] --> O
+    L[Private lab evidence revisions and review events] --> B
+    O --> W[F13 template and draft workspace]
+    W --> C[Completeness, arithmetic and cross-document checks]
+    C --> H[Human review and version sign-off]
+    H --> D[F14 protected PDF and package snapshot]
+    O --> S[Source edits flag dependent drafts stale]
+    R[Applicable published rules] --> A[Separate deterministic readiness assessment]
+    L --> A
+    O --> A
+    A --> W
+```
+
+All new records/files/derived PDFs are private factory data, excluded from public KB, research/training and external AI. Backend identity/membership/object checks, cross-factory relationship constraints, revocation, safe filenames/markup/templates, bounded rendering and protected downloads apply. Policy disclosures must include lab, buyer/shipping and generated-document data. Lab/specification sources may be public knowledge only after independent source/rights review; a private measured result is not a public rule.
+
+### Existing relationship summary
 
 These relationships refine the proposal's conceptual inventory; they are not executable DDL or approved final columns/indexes.
 
@@ -110,6 +181,8 @@ Proposal basis: section 20; F03, F05, F07, F12, F14-F15, F17, F19-F20. Concrete 
 ## Regulatory knowledge architecture
 
 The knowledge system has two consumers: deterministic evaluation reads published structured rules, while Copilot reads approved cited knowledge. They share source versions and exact references, not a decision-making mechanism. Original official documents are source material; project-authored rules and explanations are reviewed interpretations with their own versions. Verification of a source's origin does not approve every extracted passage, interpretation or rule.
+
+The supervisor-directed research adds ontology formalization and reviewed source-linked annotations before task-specific Transformer evaluation/fine-tuning. [Knowledge Base Design](KNOWLEDGE_BASE_DESIGN.md#supervisor-directed-ontology-and-labelled-data-sequence) specifies Protégé/OWL design, optional RDF/SPARQL mapping, annotation/release review and model-evaluation gates. PostgreSQL remains canonical application storage; no graph database, SPARQL service or inference-derived FDA obligation is selected. Report receipt and draft interpretations do not bypass publication.
 
 ### Authority and collection classification
 
@@ -318,6 +391,30 @@ Treat source text, buyer clauses, uploaded files, queries and retrieved passages
 
 No external LLM APIs are permitted for Copilot; no confidential factory data/documents may go to external AI or translation services. Separate reviewed public-source acquisition and approved model provisioning from runtime inference/embedding/translation traffic. Downloading public sources does not authorize sending queries or factory records outward. Test model/embedding/translation endpoints, redirects, telemetry and failure fallbacks against that boundary; minimize sensitive debug output. Scope conversations and caches to the authorized user/factory, locale and relevant versions, and invalidate eligibility on source holds or membership revocation. A guessed request, conversation, chunk or file ID must not bypass backend authorization.
 
+## Separate external AI assistant, planned
+
+The aligned proposal identifies this extension as **EXT-AI-01**, separate from F11's supported FDA/DRAP source-grounded route. The historical PENDING-GENERAL-AI decision key remains for link stability; provider/API/permissions/security choices remain pending.
+
+Scope is CONFIRMED by the owner's 2026-11-22 report of supervisor approval; provider and activation are PENDING. This assistant has its own visible entry point, disclaimer and request contract. F11/E6 remains a local, source-grounded regulatory service; neither assistant silently falls back to the other. External general answers are not reviewed FDA/ISO guidance, citations or deterministic findings.
+
+```mermaid
+flowchart LR
+  User[Explicit general question and privacy choice] --> Auth[Backend identity authorization limits]
+  Auth --> Check[Nonconfidential input and purpose permission gate]
+  Check --> Decision{Permitted and provider approved?}
+  Decision -- no --> Stop[Refuse locally with no provider request]
+  Decision -- yes --> Adapter[Backend provider adapter with server-only key]
+  Adapter --> Provider[Assessed external provider pending selection]
+  Provider --> Output[Bound response validate links and render safely]
+  Output --> Reply[AI-labelled answer with limitations]
+```
+
+Proposed request scope is a bounded general question and locale, not attachments, Evidence Vault references, factory/profile/buyer fields or imported Copilot history. No service credential for tenant records, shared retrieval or rule/assessment writes is available to the adapter/model. Backend policy must block sensitive/ambiguous input rather than rely on warnings or best-effort redaction alone; prompt injection cannot authorize data access or outbound destinations. Detection remains imperfect, so no absolute leak-prevention promise is permitted. Current confidential-data restrictions are preserved even where a user has accepted registration terms.
+
+Before implementation/activation, review provider terms, security, retention/deletion, model-training use/opt-outs, processing regions/subprocessors, incident process, availability and cost/quotas. Approve the minimum payload and purpose-specific privacy notice/permission separately from registration; offer refusal/opt-out without inventing a legal basis. Keep keys in a restricted backend configuration/secret mechanism, never browser/Vite variables, prompts, Git or logs. Validate a fixed approved endpoint, enforce TLS/timeouts/rate/concurrency/spend bounds and safe failure with no hidden provider fallback. Exact provider/SDK/limits/storage and retention are pending choices.
+
+Minimize conversation retention; if history is introduced, scope it to current user/factory authorization and keep it separate from local Copilot caches and training datasets. No raw confidential prompts in telemetry. Test denied/no-permission input with zero outbound calls, synthetic secret canaries, cross-tenant history, malicious provider output/links, outage/retry, unauthorized key access and abuse. Incident response must support disabling this integration and revoking its key without changing local RAG. No integration, policy review or security test is claimed complete here.
+
 ## Knowledge integration contracts
 
 | Module and milestone | Reads, writes and preserved boundary |
@@ -353,6 +450,8 @@ Review RTL layout, mixed-direction identifiers/citations, fonts, clipping, keybo
 
 Pass the same saved assessment to UI and PDF view-model builders. Store report identity with snapshot, locale, template version, and generation time; do not rerun rules during rendering. Numeric facts, citations, evidence IDs, warnings, and findings must reconcile across views/locales even though wording/layout differ. Protect report downloads like evidence. Evaluate PDF rendering/font choices against all three locales, including Urdu RTL, before selection. (F10, F14; section 21A LOC-002/007.)
 
+For exporter commercial drafts, select a reviewed template/output language explicitly for the recipient; UI locale cannot silently translate contractual names/fields or numerical facts. Preserve original lab/third-party documents. All three UI/guidance locales and advisory-PDF requirements remain; commercial-output language policy, renderer and fonts require review before implementation.
+
 ## Knowledge and schema sprint handoff
 
 Before implementation, use this conceptual design to produce reviewed contracts and evidence, not to bypass the gates in the Implementation Plan:
@@ -375,17 +474,18 @@ Before implementation, use this conceptual design to produce reviewed contracts 
 
 ## Pending review and later gates
 
-All proposed designs remain pending review. D1-D3 in the [Implementation Plan](IMPLEMENTATION_PLAN.md#first-build-decisions-pending-approval) still block the first profile build; their approval is not implied by this alignment. The [additional decisions](IMPLEMENTATION_PLAN.md#additional-evaluation-decisions) now govern early knowledge/RAG work as well as later features.
+Unselected designs remain pending review. Preserve scoped D1 tooling approvals; remaining profile contracts and D2-D3 still block the secure profile build. The [Implementation Plan](IMPLEMENTATION_PLAN.md#first-build-decisions-pending-approval) and [Decision Log](DECISION_LOG.md) distinguish confirmed requirements from these choices; additional knowledge/RAG gates remain applicable.
 
 | Existing decision or issue | Still needed before dependent work |
 | --- | --- |
-| D1-D3 | Language/tooling/runtime/test baseline, sessions/provisioning and concrete tenant-isolation design. No ORM, RLS policy, hosting or package versions are selected here. |
+| D1-D3 | Preserve pinned backend/frontend tooling; approve remaining profile/session/provisioning/tenant and admin-grant contracts. No RLS policy, hosting or new package choice is selected here. |
 | D4 | Evidence/source artifact storage boundaries, scanning, encryption/keys, temporary artifacts, retention/deletion, backups and recovery; concrete choices remain open. |
 | D5 | Applicable FDA requirements and classification, exact rule/exception/blocker/expiry policies, ISO pointers/rights, peer-review/publication permissions, source freshness/eligibility handling and reviewed external instructions. Qualified review limits must be disclosed. |
 | D6 | Parser/chunker, local embedding model, pgvector versus another evaluated local store, index lifecycle/filtering and retrieval thresholds. Conceptual entity names do not freeze DDL or vector design. |
 | D7 | Available hardware, local model/runtime including the Ollama option, resource limits, support/citation verification and multilingual quality thresholds. Any replacement of the local-LLM target requires owner approval. |
 | D8 | University chapter template/rubric and accepted completion measurement; architecture coverage does not establish an official implementation percentage. |
 | Later feature gates | Mock-audit criteria, full verdict/timeline policies, advanced matching/OCR, roadmap channels, PDF renderer/fonts, optional document translation and production security/legal/operational review remain tied to their increments. |
-| Cross-document wording | The Implementation Plan's comparison with the earlier optional-LLM System Design now describes the pre-alignment version. The Constitution/proposal still allow optional generative inference; the newer E6 target is explicit here. These other documents remain unchanged and need separately scoped owner review where wording requires reconciliation. |
+| New confirmed requirements | Exact admin permissions, policy wording/acceptance/reacceptance, external provider/privacy/activation and ontology/labels/Transformer task choices need the reviews recorded in ADMIN-ACCESS, POLICY-ACCEPTANCE, PENDING-GENERAL-AI and ONTOLOGY-TRAINING. New delivery/weight changes require D8 review; no E/M/F IDs are repurposed. |
+| Source/version interpretation | Proposal optional-generative wording is historical; current E6 local-LLM target is preserved. No external assistant or training result substitutes for source approval, citations or deterministic policy. |
 
-The proposal's 2.1 cover versus 2.0 document-control inconsistency remains open as recorded in the Constitution. This design does not resolve it or complete the production-hardening playbook required by proposal section 25.
+The working V2.1 audit corrected stale document-control, section-3 and core-title references with owner authority; the executive “Version 2.0” heading remains for historical clarification in [PROPOSAL-VERSION](DECISION_LOG.md#proposal-version). This design does not complete the production-hardening playbook required by proposal section 25.

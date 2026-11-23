@@ -1,10 +1,12 @@
 # ExportReady Decision Log
 
-Prepared 2026-11-12. This is a recovered decision register for owner review, not a new architecture approval. Read the [Constitution](ENGINEERING_CONSTITUTION.md), [Implementation Plan](IMPLEMENTATION_PLAN.md), [System Design](SYSTEM_DESIGN.md) and [proposal](ExportReady_V2_1_Multilingual_Updated.docx). The current owner task also confirms the scope recorded here and names Ollama/Groq candidate preferences. No historical approval date, named approver or benchmark result is inferred from a Git commit.
+Prepared 2026-11-12; updated 2026-11-22 for owner-reported supervisor feedback. Read the [Constitution](ENGINEERING_CONSTITUTION.md), [Implementation Plan](IMPLEMENTATION_PLAN.md), [System Design](SYSTEM_DESIGN.md) and [proposal](ExportReady_V2_1_Multilingual_Updated.docx). Earlier owner instructions named Ollama/Groq candidates; neither is a selected provider/model. New confirmations below cite the owner's latest instruction, not inferred supervisor minutes or Git approvals.
 
 ## Record rules
 
 Approved means an expressly documented product/engineering commitment; it does not mean implemented, legally validated or production-approved. Proposed means an option awaiting selection. Pending means a decision or prerequisite remains unresolved. Rejected requires an explicit rejection record; none is recovered here. Deferred preserves an express exclusion from the committed build. D1-D8 retain the Implementation Plan's identifiers; the original Pending baseline now has the limited backend/frontend D1 approvals recorded below. Descriptive register keys do not replace F/E/M milestones or create new D decisions.
+
+For the 2026-11-22 additions, **CONFIRMED** means the requirement/direction reported by the owner; **PROPOSED** identifies its recommended implementation; **PENDING** identifies unresolved choices/reviews. These labels do not certify law or completed controls. Preserve prior states and dates when recording a changed scope outcome.
 
 For every change retain the prior outcome, source, rationale, owner/reviewer, known date, affected contracts, alternatives, dependencies, risks and closure evidence. Do not mark an entry Approved because a prototype uses the option. Record an approval's exact scope and authorizing evidence before dependent work; if evidence is absent, leave the entry unresolved. Owners named as roles below are proposed responsibilities, not assignments to specific people.
 
@@ -13,7 +15,7 @@ For every change retain the prior outcome, source, rationale, owner/reviewer, kn
 ### BASE-STACK
 
 - **Topic/status:** Core technology baseline; Approved.
-- **Decision/rationale:** React, Node.js/Express, PostgreSQL and Python services for approved AI features provide the documented client/server/data/local-processing baseline. Versions, package manager, language variant and ORM are not selected.
+- **Decision/rationale:** React, Node.js/Express, PostgreSQL and Python services for approved AI features provide the documented baseline. The later scoped D1 approvals below select backend/frontend language/tooling; they do not select remaining AI/hosting choices or a new ORM.
 - **Authority/alternatives:** README Technology Stack; Constitution section 2; proposal section 10. No approved competing core stack is recorded.
 - **Affected/dependencies/risks:** E0-E7, all component contracts; D1-D3 and feature gates remain open. Candidate libraries must not be smuggled into this approval.
 - **Owner/reviewer/date/closure:** Project owner and implementation reviewer, identities/date not recorded. Baseline recovered; concrete tooling closes only through D1 evidence, not this entry.
@@ -70,7 +72,7 @@ For every change retain the prior outcome, source, rationale, owner/reviewer, kn
 
 - **Topic/status:** Preferred local inference candidate; Proposed.
 - **Decision/rationale:** Evaluate local Ollama through an inference adapter; preference is a benchmark starting point, not selection of a model/runtime/version.
-- **Authority/alternatives:** Current owner task names the preferred candidate; System Design local runtime section previously lists Ollama as an option. Other local runtimes and an extractive benchmark remain alternatives.
+- **Authority/alternatives:** The earlier owner instruction recorded 2026-11-12 names the preferred candidate; System Design lists Ollama as an option. Other local runtimes and an extractive benchmark remain alternatives; this is not a new model selection.
 - **Affected/dependencies/risks:** E6/D7 and local process/network configuration; hardware, license, memory/latency, multilingual quality and local-only behavior. Cloud-capable configuration/endpoint exposure can violate policy.
 - **Owner/reviewer/date/closure:** Owner with AI/security reviewers, unassigned; preference recorded 2026-11-12, selection date unknown. Close D7 with measured alternatives, pinned artifacts, local-only/egress tests and explicit approval.
 
@@ -100,19 +102,62 @@ For every change retain the prior outcome, source, rationale, owner/reviewer, kn
 
 ### PENDING-GENERAL-AI
 
-- **Topic/status:** Separately proposed external General AI Assistant, Groq candidate; Pending.
-- **Decision/rationale:** Await supervisor consultation; not approved, not implemented and excluded from milestone weights, diagrams' approved flows and build tasks. Groq is a candidate named by the current task only.
-- **Authority/alternatives:** Current owner task; prior guide exclusions in AGENTS/README/plan. Retaining only the verified local Copilot remains the approved scope; no provider comparison is recovered.
-- **Affected/dependencies/risks:** Any future external processing, privacy/consent, authority separation and egress. It cannot become a fallback for the local verified Copilot or bypass confidential-data restrictions.
-- **Owner/reviewer/date/closure:** Owner/supervisor, consultation not evidenced; decision date not known. Requires explicit scope outcome and separate threat/data-flow/rights review before any implementation; no connection is authorized by listing this entry.
+- **Topic/status:** Separate external General AI Assistant; scope **CONFIRMED**, provider/data-flow/activation **PENDING**. Retain this historical register key so existing references continue to resolve.
+- **Prior state:** Pending supervisor consultation in the 2026-11-12 register; Groq was a candidate only. That scope exclusion is superseded by the owner's 2026-11-22 report of supervisor approval. Actual supervisor meeting date/identity/minutes were not supplied.
+- **Decision/rationale:** Plan a separate backend-controlled provider integration for restricted nonconfidential questions, now identified in the proposal as **EXT-AI-01**. It is not F11, E6 local RAG, a regulatory authority or a cloud fallback. F11 remains the internal source-grounded route for supported FDA/DRAP guidance, without becoming an official authority. No provider, SDK, model, key-management product or runtime connection is selected/implemented.
+- **Authority/alternatives:** Earlier owner supervisor-feedback instruction, external-assistant section A, received 2026-11-22, Asia/Karachi; reaffirmed by Decision C of the final V2.1 alignment task. Compare providers only after assessing retention/training use, deletion, regions/subprocessors, security/incident terms, licensing, availability and cost/quotas; no comparison result is claimed. Groq has no special approval.
+- **Proposed design:** Separate server orchestration and credentials; explicit authorized input/permission checks, allowlisted outbound destination, timeouts/limits, minimized logs, safe output and visible AI limitations. No access to Evidence Vault, tenant database records, local Copilot context/index or rule/assessment write tools. Denied/sensitive input causes no outbound request; no automatic transmission of factory documents.
+- **Affected/dependencies/risks:** D2/D3 authentication/authorization and privacy controls before a protected service; policy/legal and provider review, prompt-injection/leakage/egress/abuse tests and separate implementation authorization. Confidential factory data remains prohibited even if a registration checkbox was accepted. Imperfect detection/provider behavior remain residual risks, not guaranteed prevention.
+- **Owner/reviewer/date/closure:** Owner-reported supervisor scope confirmation recorded 2026-11-22; implementation/security/privacy reviewers unassigned. Delivery placement and D8 denominator impact are pending, not silently added to E6's DoD. Approve a concrete provider/data contract and passing feature-gate evidence before activation.
+
+### ADMIN-ACCESS
+
+- **Topic/status:** Platform administration and authorized factory-information access **CONFIRMED**; exact permission matrix **PENDING** (D2/D3/D5).
+- **Authority/prior basis:** Owner's 2026-11-22 section B; F01/F15/F16 already require roles, backend isolation and privilege history. This clarifies access, not unrestricted administrator visibility.
+- **Proposed design/alternatives:** Separate platform-account/knowledge administration from factory ownership, delegated staff operations and explicit sensitive-record grants. Prefer deny-by-default scoped access, with purpose, authorizer, permitted factory/objects/actions, expiry/revocation and audit; exact grant/support/escalation workflow is not selected. Blanket tenant access is not approved.
+- **Dependencies/closure:** Review the capability matrix, operations/DB boundary and protected audit reads; prove owner/staff/platform distinctions, denied cross-tenant reads/writes/exports, scoped grant revocation and attributable access events. No accounts, tenant isolation or privileged support controls are implemented by this entry.
+
+### POLICY-ACCEPTANCE
+
+- **Topic/status:** Terms & Conditions, Privacy Policy, FAQ, registration agreement and terms/privacy version plus acceptance timestamp **CONFIRMED**; wording/legal effect, publication and reacceptance policy **PENDING**.
+- **Authority/prior basis:** Owner's 2026-11-22 section C; proposal F01/F16/sections 11/22 and Constitution section 11. FAQ and explicit versioned acceptance add detail without replacing existing privacy duties.
+- **Proposed design:** Reviewed versioned policy content in all locales, unchecked agreement control, backend validation against the offered terms/privacy versions and server-recorded timestamp with user/locale/content identity. Append acceptance events; retain original accepted versions. Privacy acknowledgement/consent wording and separate external-AI permissions need review; registration acceptance grants neither tenant access nor blanket data-sharing permission.
+- **Dependencies/risks/closure:** Accurately disclose administrative access, confidentiality/isolation, external processing, retention/deletion and incident responsibilities. Legal consequences/notification duties depend on applicable law and reviewed wording; no penalties, deadlines, waivers or absolute confidentiality promise are invented. Approve policy/data contracts and test missing/forged/stale acceptance, failed/replayed registration, policy updates and multilingual consistency. Pages/acceptance are unimplemented; public onboarding remains gated by D2/D3 and applicable review.
+
+### ONTOLOGY-TRAINING
+
+- **Topic/status:** Phase 1 ontology formalization plus human-reviewed labelled regulatory data, followed by Phase 2 suitable Transformer evaluation/fine-tuning **CONFIRMED**; implementation choices and schedule **PENDING**.
+- **Authority/prior basis:** Owner's 2026-11-22 section D and final follow-up; existing E1 ontology/provenance remains. The follow-up supersedes the fourth-report-pending status: all four streams completed collection/Gemini-assisted source-checking, with 42 structured draft findings (10 Import Alert, 9 Device Classification, 8 QMSR/ISO, 15 Registration/Pakistan Export). Reports and JSON/CSV findings are available externally, not imported or inspected here. No consolidated dataset, formal ontology, training annotations/fine-tuning or approved automated rules exist. Gemini's research use selects no application AI provider.
+- **Design approach/status:** Document Protégé/OWL for ontology design and SPARQL as a potential semantic query approach. Formal OWL profile, artifact/version mapping to PostgreSQL, reasoner, RDF adapter/store and any SPARQL runtime are **PROPOSED/PENDING**, not installed or selected. SPARQL queries represented graph data; it does not automatically annotate raw text. PostgreSQL remains the application source/version ledger.
+- **Proposed learning boundary:** Version source-linked span/entity/relation/applicability labels, rights/training permission, independent review/adjudication and dataset releases. Evaluate a task-specific baseline and fine-tuned Transformer on frozen leakage-resistant splits, per-language/domain errors and resources. Exact tasks/models/thresholds need approval; model outputs remain review candidates, never published rules or engine decisions. Private records/chat logs are not training inputs.
+- **Dependencies/closure:** D5 review/rights/semantics, D6 representation/retrieval and D7 local model/resource evaluation where relevant; agree training-task-specific protocol before dependent coding. Reconcile duplicates, known corrections and cross-stream overlaps before a unified release. Phase 2 requires sufficient human-reviewed training labels; structured research drafts alone do not satisfy it. Independent auth/onboarding and source review can proceed. This direction does not make fine-tuning a new prerequisite for E6 local RAG or establish a trained-model result.
 
 ### PROPOSAL-VERSION
 
-- **Topic/status:** Proposal baseline identity; Pending.
-- **Decision/rationale:** Cover says 2.1; document-control/executive wording says 2.0. Preserve the original rather than guessing a corrected version.
-- **Authority/alternatives:** Proposal document control; Constitution unresolved table. Separate owner-authorized correction is the recorded resolution route.
-- **Affected/dependencies/risks:** Source citations and baseline sign-off; ambiguity does not establish a new law/version or erase the newer owner requirements.
-- **Owner/reviewer/date/closure:** Owner/supervisor, unassigned; date unknown. Need confirmed intended baseline and separately authorized correction; original proposal remains unchanged.
+- **Topic/status:** Working V2.1 baseline **CONFIRMED** by the current owner task; ambiguous historical heading remains **PENDING**.
+- **Authority/date:** Owner's “Final V2.1 Proposal and Engineering Documentation Alignment” instruction, reviewed 2026-11-22, expressly requires actual DOCX edits and correction of proven stale current-version references while preserving ambiguous history. This supersedes the earlier no-proposal-edit boundary for this task only.
+- **Unchanged 2.1 locations:** [ExportReady_V2_1_Multilingual_Updated.docx](ExportReady_V2_1_Multilingual_Updated.docx), cover “Version 2.1”, front-matter DOCUMENT GOVERNANCE and running header `word/header1.xml` already identify V2.1.
+- **Correction 1:** First table under “Document control & reading guide”, Version row: “2.0 — new consolidated scope and functional specification” becomes working 2.1 with the current alignment noted.
+- **Correction 2:** Section “3. Research and engineering gap”: the original “Version 2.0 preserves this central contribution” is updated to “Version 2.1 retains this contribution” within the aligned paragraph.
+- **Correction 3:** DOCX core title property `docProps/core.xml` / `dc:title`: “ExportReady V2.0 — Proposal and Detailed Functional Specification” becomes V2.1. This was a stale file-title reference in addition to the visible text.
+- **Retained ambiguity:** Unnumbered front-matter heading “Executive decisions carried into Version 2.0” remains exactly unchanged. Its historical intent is not proven; owner/supervisor clarification is still needed. No original F01-F20 identity or historical reference was renumbered by the version correction.
+- **Closure/limits:** The three current-version corrections are made; this record does not assert legal validation, resolve the historical heading or imply feature implementation. DOCX formatting/package and render checks are reported separately from regulatory/expert review.
+
+### LAB-MATERIAL-EVIDENCE
+
+- **Topic/status:** Laboratory/material quality evidence **CONFIRMED**; implementation and source-specific criteria **PENDING**.
+- **Authority/date:** Current owner task, Decision A, 2026-11-22; aligned proposal sections 1-12, F02-F05/F07/F10/F13-F16/F19-F20 and sections 19-26. No duplicate laboratory-testing feature is created.
+- **Requirement:** Secure original reports and versioned issuer/report/sample/dates/product/SKU/batch/heat/lot/supplier/grade/method/specification/measurement/unit/criterion-source records, reviewer/verification history and requirement/order links. Distinguish self-declaration, upload, metadata review, independently confirmed issuer/authenticity where possible, inconclusive and documented rejection; completeness, authenticity and conformity are separate.
+- **Boundary:** No physical testing, original certificate issuance, fabricated expiry/frequency, universal chromium percentage or ASTM threshold. A material verdict needs established applicable criteria, units, grade and reviewed evaluation policy. SIMTEL/DRAP steps remain conditional on current official jurisdiction/actor/product/PCT-HS sources and amendments; a dated source is not a complete current-law review.
+- **Dependencies/closure:** D2-D4 protected records/files, D5 applicability/criteria/rights and reviewed F19 cross-record links; current-source and issuer-verification workflows, human-confirmed extraction and wrong-batch/uncertain/cross-tenant/history tests. All new capability remains unimplemented; reviewer identities and exact verification method are pending.
+
+### EXPORT-DOCUMENT-WORKSPACE
+
+- **Topic/status:** Smart Export Documentation Workspace within F05/F13/F14 **CONFIRMED**; templates, contracts and numerical/output policies **PENDING**.
+- **Authority/date:** Current owner task, Decision B, 2026-11-22; proposal F13/F14 and sections 8/12/16/17A/19-26. Existing gatekeeper/report features are expanded, not duplicated or renumbered.
+- **Requirement:** Reuse authorized saved factory/order/buyer/consignee/product/packing/shipping/batch data. Prioritize Proforma Invoice, Commercial Invoice and Packing List; later Shipping Instructions, Product Specification Sheet, Export Document Cover Sheet/Document Index, Broker/Freight Forwarder Handover Information Sheet and Export Readiness Summary/Supporting Document Checklist.
+- **Lifecycle/boundary:** Validate completeness, arithmetic/units/rounding and cross-document agreement; human preview/edit/sign-off, immutable versions/input snapshots/approval history/PDFs and supporting-reference packages. Flag stale drafts after source edits. Never invent missing facts. Separate exporter-prepared drafts, externally issued originals and filing worksheets; no official filing/certificates or guaranteed release. Initial drafts do not depend on completed audit, ISO/Green List workflows or full regulatory clearance.
+- **Dependencies/closure:** Auth/tenant and saved product/order contracts first; approve numerical/rounding, templates/output language, sign-off/staleness, renderer/storage and package authorization contracts before their code. Add source-backed readiness checks only after relevant rules/criteria approval. Delivery and D8 weighting need review without dropping E0-E7 targets; no new software, renderer/provider selection or tested feature is claimed.
 
 ## Existing D1-D8 gates
 
@@ -121,9 +166,9 @@ The original full-scope D1-D8 gates remain open; the scoped backend and frontend
 ### D1
 
 - **Topic/status:** Implementation/tooling baseline; Approved for the bounded KB backend sprint on 2026-11-15 and shared frontend/Knowledge Explorer on 2026-11-17; remaining full-product scope Pending.
-- **Prior state:** Pending in the original Implementation Plan; one React client, a modular Express backend and PostgreSQL were proposed, with TypeScript recommended and concrete tooling unapproved. That broader recommendation is not fully closed by this backend-only approval.
+- **Prior state:** Pending in the original Implementation Plan; one React client, a modular Express backend and PostgreSQL were proposed, with TypeScript recommended and concrete tooling unapproved. The later scoped backend/frontend approvals do not close the whole product gate.
 - **Decision/rationale:** Owner approved TypeScript, installed Node 24/npm 11, Express, pg without an ORM, plain SQL migrations and Node's built-in test runner. Use a small `backend` module and loopback PostgreSQL development service; exact tested packages/runtime and image digest are recorded in manifests and [backend instructions](../backend/README.md). Frontend/AI/hosting choices are not selected by this approval.
-- **Authority/alternatives:** Owner's First Coding Sprint instruction and explicit reply, "Approve this TypeScript baseline (Recommended)", to the scoped D1 question in this session. Plain JavaScript and waiting for all D1-D3 decisions were the presented alternatives; the owner selected TypeScript.
+- **Authority/alternatives:** Owner's First Coding Sprint instruction and explicit reply, "Approve this TypeScript baseline (Recommended)", to that sprint's scoped D1 question. Plain JavaScript and waiting for all D1-D3 decisions were the presented alternatives; the owner selected TypeScript.
 - **Frontend approval, 2026-11-17:** Sprint 02 explicitly authorizes React/TypeScript. Owner replied "Approve this minimal setup (Recommended)" to Vite + React Router, plain CSS tokens, typed in-repository translation dictionaries and Playwright browser tests, with palette B and a same-origin local proxy to the unchanged backend. Comparing alternatives was offered. The frontend uses a separate npm manifest and local browser language preference; no UI component/i18n library, SSR, authentication, hosting, AI or backend security relaxation is selected.
 - **Affected/dependencies/risks:** E0/E1 backend subset and the read-only frontend library/shared shell. The tasks expressly permit local-only, synthetic-only development until authentication/authorization exists; they do not approve D2 sessions, D3 tenant schema/RLS, real data, public access or regulatory publication. No accounts, tenant records, uploads, assessment engine or Copilot are introduced; presentation does not complete E2/E4 workflows.
 - **Owner/reviewer/date/closure:** Explicit project owner approvals on 2026-11-15 and 2026-11-17, Asia/Karachi; no external reviewer identity inferred. Scoped packages have pinned manifests and passing build/integration/browser checks. Broader D1/profile requirements, D2-D8, independent language/accessibility review, human approval workflow and all private/public security gates remain open.
@@ -133,7 +178,7 @@ The original full-scope D1-D8 gates remain open; the scoped backend and frontend
 - **Topic/status:** Sessions/provisioning; Pending.
 - **Decision/rationale:** Recommend server-managed protected-cookie sessions with active membership checks and controlled synthetic accounts; recovery/invitations remain undesigned.
 - **Authority/alternatives:** Plan D2; token designs are not approved alternatives merely because mentioned in specifications.
-- **Affected/dependencies/risks:** E2/auth and all protected requests; fixation, revocation, CSRF and stale membership.
+- **Affected/dependencies/risks:** E2/auth, reviewed onboarding/registration acceptance and all protected requests; fixation, revocation, CSRF, stale membership and unauthorized platform/staff privilege. Exact admin/provisioning permissions remain pending under ADMIN-ACCESS/POLICY-ACCEPTANCE.
 - **Owner/reviewer/date/closure:** Owner/backend/security reviewer, unassigned; date unknown. Select storage/expiry/rotation/revocation, cookie/CSRF and password/provisioning controls with denial tests.
 
 ### D3
@@ -141,7 +186,7 @@ The original full-scope D1-D8 gates remain open; the scoped backend and frontend
 - **Topic/status:** Tenant data isolation; Pending.
 - **Decision/rationale:** Recommend shared-schema ownership, backend query scoping and cross-factory constraints. PostgreSQL RLS is additional defense to evaluate, not selected.
 - **Authority/alternatives:** Plan D3; concrete alternative isolation models not evaluated in repository evidence.
-- **Affected/dependencies/risks:** E2-E7, files/relationships/helpers; unscoped queries and cross-factory joins can bypass UI checks.
+- **Affected/dependencies/risks:** E2-E7, files/relationships/helpers and scoped sensitive-record administration; unscoped queries and cross-factory joins can bypass UI checks. Review platform versus factory permissions and privileged access/audit before enabling them.
 - **Owner/reviewer/date/closure:** Owner/backend/data/security reviewers, unassigned; date unknown. Approve identity/ownership model and two-factory denial/constraint tests before dependent code.
 
 ### D4
@@ -186,4 +231,4 @@ The original full-scope D1-D8 gates remain open; the scoped backend and frontend
 
 ## Next review
 
-Review the scoped backend/frontend increments and assign remaining D1-D8 owners without converting proposals into approvals. Resolve D2-D3 before authenticated/private/nonlocal capabilities; continue D5 source/rights/applicability review and D6-D7 benchmark planning independently. Related controls and evidence are in the [threat model](THREAT_MODEL.md), [playbook](SECURE_DEVELOPMENT_PLAYBOOK.md), [traceability register](MILESTONE_TRACEABILITY.md) and [frontend verification](../frontend/README.md).
+Review the merged PR #4/#5 baseline and assign remaining D1-D8 owners. First close authentication/authorization, scoped administration, tenant-isolation and onboarding/policy contracts; then authorize a bounded build. Plan consolidation/correction review of all four external draft datasets and ontology/annotation work independently; regulatory ingestion remains pending. External-AI provider/security/privacy planning is separate from F11 and does not activate a connection. Review delivery/measurement impact under D8 before adding new work to the seven-week denominator. Related controls/evidence are in the [threat model](THREAT_MODEL.md), [playbook](SECURE_DEVELOPMENT_PLAYBOOK.md), [traceability register](MILESTONE_TRACEABILITY.md) and [frontend verification](../frontend/README.md).

@@ -1,12 +1,12 @@
 # ExportReady Milestone Traceability
 
-Prepared 2026-11-12 for owner/supervisor review. This register decomposes the [Implementation Plan](IMPLEMENTATION_PLAN.md) into testable first-milestone requirements; it neither changes that plan nor approves D1-D8. Read the [Constitution](ENGINEERING_CONSTITUTION.md), [System Design](SYSTEM_DESIGN.md), [Decision Log](DECISION_LOG.md), [Threat Model](THREAT_MODEL.md) and [Secure Development Playbook](SECURE_DEVELOPMENT_PLAYBOOK.md). The [proposal](ExportReady_V2_1_Multilingual_Updated.docx) supplies feature specifications, especially sections 13-14, source policy in 19/24/26, localization in 21A and completion criteria in 23.
+Prepared 2026-11-12; aligned 2026-11-22 for owner/supervisor review. This register tracks the [Implementation Plan](IMPLEMENTATION_PLAN.md), existing merged evidence and the confirmed requirements; it approves no pending decision or percentage. Read the [Constitution](ENGINEERING_CONSTITUTION.md), [System Design](SYSTEM_DESIGN.md), [Decision Log](DECISION_LOG.md), [Threat Model](THREAT_MODEL.md) and [Secure Development Playbook](SECURE_DEVELOPMENT_PLAYBOOK.md). The working [V2.1 proposal](ExportReady_V2_1_Multilingual_Updated.docx) retains F01-F20 and source/locale/completion criteria, adds EXT-AI-01 and preserves the ambiguous historical executive heading.
 
 ## Scope, identifiers and status rules
 
-E0-E7 are the existing evaluation checkpoints; M0-M17 remain the original full-project backlog. `REQ-*` identifiers below are requirement records, not new milestones. `VFY-*` names are planned automated/manual scenario identifiers; no test files or runnable commands are claimed. Existing `SEC-*` playbook gates and `ABUSE-TH-*` threats are references to planned security checks. Do not create conflicting E/M/D IDs or count the same requirement again under its original M milestone.
+E0-E7 and M0-M17 retain their meanings. `REQ-*` records are requirements, not milestones; `VFY-*`, `SEC-*` and `ABUSE-TH-*` are scenario labels. Some existing tests use these labels for a bounded subset; new labels remain planned, not existing scripts. Do not duplicate E/M/D IDs or count the same acceptance criterion twice.
 
-The inspected repository contains documentation without application source, migrations, manifests or a test suite. All 18 implementation records therefore begin NOT STARTED, with test status NOT RUN and evidence NONE. Pending decisions are dependencies, not proof of work or proof that all independent research is blocked. No implementation percentage is asserted. Owner/reviewer assignments are not recorded; assign named implementation, domain, security and language reviewers before closing the relevant requirement.
+Source inspection at PR #5 merge `1ab0cf57b2e03b7b8a27020e5dd036d03a1a5f2f` confirms the synthetic PostgreSQL/Express slice, 12 `kb` tables and three-language React Explorer. Partial records below now reference those artifacts and historical package test reports. No auth, tenant/private-data, reviewed regulatory rule, RAG, external AI or training implementation exists. No application tests were run in this documentation review and no full requirement is marked VERIFIED. Pending decisions block only dependent work; reviewer assignments/acceptance and an approved denominator remain absent.
 
 | Implementation status | Meaning and evidence threshold |
 | --- | --- |
@@ -23,7 +23,13 @@ Test status is NOT RUN, PARTIAL, FAIL or PASS. Record failed/skipped cases and r
 
 Each requirement inherits proposal section 23: written/source-backed acceptance, explicit ambiguities, real API validation/error contracts, active-user/role/factory/object/file authorization where applicable, necessary migrations/integrity/audit/history, loading/empty/error/stale/success UI, three-locale meaning/RTL/accessibility, normal/boundary tests, dependency/isolation tests and a reproducible synthetic fixture. Regulatory and RAG behavior requires original citations, source/rule/index versions and safe unknown/refusal states. All applicable [feature gates](SECURE_DEVELOPMENT_PLAYBOOK.md#mandatory-feature-security-gates) must pass; a screen or generated code is insufficient.
 
-Every evidence package must identify the requirement/acceptance-criterion and test IDs, implementation revision, environment/tool/model versions, decisions, fixture/source/rule/guide/index versions, authorized actors/factories, actual command or manual protocol, expected/actual results, timestamp, failures/skips, safe artifact locator/checksum, reviewer and limits. Use protected storage for private evidence and put only permitted synthetic/redacted references in Git. Evidence location is currently NONE for every record below; replace it with a real locator when evidence exists. Expected package contents below are deliverable descriptions, not existing files or folders.
+Every evidence package must identify requirement/criterion/test IDs, revision/environment, decisions, fixture/source/rule/guide/index/model versions, actors, actual command/protocol/results/time, failures/skips, safe locator/hash and reviewer/limits. Use protected private storage and only permitted synthetic/redacted Git references. Existing file links below establish artifacts and recorded reports, not independently accepted full gates. Expected packages on untouched records remain future deliverables.
+
+### Existing bounded evidence, inspected 2026-11-22
+
+- **Backend:** [migration](../backend/migrations/001_kb_foundation.sql), [read API](../backend/src/app.ts), [parameterized repository](../backend/src/repository.ts), [synthetic fixtures](../backend/src/fixtures.ts) and [14 test definitions](../backend/test/foundation.test.ts). PR #4 merge is `fbc2757938aa88d8d61bef4bf56bba778e5db574`; the [backend README](../backend/README.md) reports its original execution and 2026-11-17 rerun.
+- **Frontend:** [routes](../frontend/src/app/routes.tsx), [API guards](../frontend/src/api/knowledge.ts), [locale provider/catalogs](../frontend/src/i18n/I18n.tsx) and [browser tests](../frontend/tests/explorer.spec.ts). PR #5 merge contains this work; the [frontend README](../frontend/README.md) reports 13 Chrome tests, build, audit and screenshot checks on 2026-11-17.
+- **Limits:** Those historical reports are not today's results, retained independent review, real regulatory approval or complete two-factory tests. Local synthetic boundary tests do not implement tenant isolation. No new completion credit or percentage is calculated.
 
 ## Implementation requirement register
 
@@ -34,7 +40,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** Authorized registry/review/read operations; PostgreSQL source/version/section relationships and permitted snapshot references/checksums. Localized admin/Explorer states preserve original titles and citations; no final SQL schema is selected.
 - **Security/knowledge:** `SEC-SOURCE`, TH-12/TH-13; restrict acquisition destinations, editing and publication; separate FDA obligations, guidance and other authority categories.
 - **Acceptance/tests:** `VFY-SOURCE-AUTO` checks persistence, missing dates/rights, duplicate/version integrity, unsafe acquisition targets and wrong-role edits. `VFY-SOURCE-MAN` verifies exact original sections, source currency/scope and lawful reuse. Unverified records remain ineligible.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: source/snapshot manifest, rights/review records and test results. A library proves neither legal completeness nor verified factory compliance.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical synthetic-only tests). Evidence: linked migration/API/fixtures/backend test definitions and package report above. Stable source/version/section records and reads exist; application acquisition/review/administration remain unimplemented. All four research collection/source-checking streams are owner-reported complete externally, but the new research files are not imported/ingested and no approved source publication is credited here.
 
 ### REQ-RULES — Structured FDA Rule Base
 
@@ -43,7 +49,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** Authorized rule authoring/read contracts; stable rule IDs, immutable published versions, source links and fixed rule-set membership. Localized explanations retain original rule meaning and version identity.
 - **Security/knowledge:** `SEC-RULE`; no invented threshold, expiry blocker or regulation; only applicable validated published rules decide findings. Human source review is distinct from code correctness.
 - **Acceptance/tests:** `VFY-RULES-AUTO` rejects unsupported/unpublished conditions, validates dependencies and tests every decisive predicate. `VFY-RULES-MAN` reviews each requirement's authority/applicability and expected outcomes; report verified/draft/unresolved coverage and actual count.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: per-rule reviewed source/policy/fixture matrix. Roughly 25 is a research target, not an official coverage denominator or substitute for complete applicability review.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical storage/denial subset). Evidence: migration/fixtures/backend `VFY-RULES-AUTO` definition and reported pass. Synthetic draft versions/source links exist; real data, approval/publication and execution are blocked. Approved FDA rules: zero; source/policy/scenario review still absent. Roughly 25 remains a research target, not training sufficiency or completion credit.
 
 ### REQ-ISO — Verified ISO Clause Pointers
 
@@ -61,7 +67,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** Bounded typed condition and relationship contracts, versioned source/rule/policy links and integrity constraints; Explorer explains conditions/unknowns in all locales.
 - **Security/knowledge:** No arbitrary SQL/scripts; distinguish source validity/currency, legal applicability and project policy. Confirmed buyer mappings remain tenant-owned.
 - **Acceptance/tests:** `VFY-SEMANTICS-AUTO` covers applicable/nonapplicable/unknown facts, exceptions, units/dates, dangling references and unsupported cycles. `VFY-SEMANTICS-MAN` approves source-grounded precedence and explanations without invented obligations.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: reviewed semantic contracts and boundary fixtures. Semantic similarity never establishes applicability.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical typed-relationship subset). Evidence: migration, parameterized traversal, synthetic concepts/predicates and backend `VFY-SEMANTICS-AUTO` definition/report. Full applicability/exception/condition semantics, formal OWL mapping and regulatory review remain pending; relational traversal is not legal inference or dataset approval.
 
 ### REQ-GUIDE — Beginner-to-Exporter Guide V1
 
@@ -79,7 +85,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** Authorized transition contracts with reviewed hash/version preconditions, atomic fixed-dependency publication, immutable published payloads and actor/history records; localized admin review/diff/stale states.
 - **Security/knowledge:** `SEC-SOURCE`/`SEC-RULE`, TH-07/TH-20; ingestion is not publication authority, and source updates do not rewrite earlier assessments.
 - **Acceptance/tests:** `VFY-GOVERNANCE-AUTO` tests wrong-role publication, edited-after-review content, concurrent publishes, v2 supersession and old-history mutation. `VFY-GOVERNANCE-MAN` reviews actual peer/source/rights evidence and hold behavior.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: transitions/permissions, version manifests and review/audit/test records. F18 automatic change intelligence remains deferred.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical append-only/denial subset). Evidence: migration and backend governance test definitions/report. Fixed source/ontology/draft-rule versions and review-event storage reject mutation; human auth/roles, real source review, approval/publication/supersession and assessment history workflows remain absent. F18 stays deferred.
 
 ### REQ-INGEST — Local Parsing and Section-Aware Chunks
 
@@ -124,7 +130,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** Authorized locale preference, versioned reviewed catalog/translation associations, proper mixed-direction identifiers/citations, keyboard/accessibility and all loading/empty/error/stale/success states.
 - **Security/knowledge:** No external confidential translation, unchanged stored facts/outcomes/IDs/numerical conditions and original citations; unverified translations do not become authoritative guidance.
 - **Acceptance/tests:** `VFY-LOCALE-AUTO` checks coverage/preference persistence, same stored outcomes and source/version identity across locales. `VFY-LOCALE-MAN` reviews natural language, negation/units, RTL/fonts/clipping/keyboard and explicit unsupported-language refusal.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: catalog coverage, reviewed translations and locale UI/Q&A fixtures. Optional original-document translation and later PDF behavior stay in their own gates.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical Explorer browser report). Evidence: frontend catalogs/provider/routes/tests and README report. English, Pakistani Roman Urdu and Urdu RTL UI with browser-local preference exist. Authenticated preference, independent language/accessibility review, policy/AI/PDF/guidance coverage and same-assessment tests remain pending; no reviewed regulatory translation is credited.
 
 ### REQ-PROFILE — Factory Profile
 
@@ -147,7 +153,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 ### REQ-ORDER — Order Intake V1
 
 - **Purpose/source/deliverable:** E3/M4/F05-F06; persist selected instruments, intended use, quantities/units, target date and structured buyer conditions with human-confirmed mappings.
-- **Dependencies:** Authorized profile/evidence, reviewed published rule references, E3 contracts and relevant D5 semantics. Manual confirmation avoids waiting for M12 buyer NLP.
+- **Dependencies:** Authorized profile/product/order contracts for basic saved orders and commercial inputs. Add authorized evidence links and reviewed published rule references when introducing those integrations; D5 governs their semantics. Neither rule publication nor M12 buyer NLP blocks a preliminary order/draft; only confirmed mappings may feed assessment.
 - **API/data/UI:** Factory-owned order/items/conditions/revision/confirmation/audit operations and cross-factory constraints; localized create/list/edit/confirm/review/error/stale states.
 - **Security/knowledge:** `SEC-ORDER`, TH-01/TH-02/TH-05/TH-20; unconfirmed/rejected/ambiguous buyer mappings cannot become decisive inputs.
 - **Acceptance/tests:** `VFY-ORDER-AUTO` covers reload/revisions, invalid quantity/date, cross-factory links, concurrency and rejected/unconfirmed mappings. `VFY-ORDER-MAN` reviews scoped product and negated/unmatched buyer cases.
@@ -178,16 +184,76 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 - **API/data/UI:** End-to-end requests/errors, reviewed schema/integrity/migrations/seed/recovery contracts and protected files/index/model adapters; UI handles dependency failure and actual persisted reloads.
 - **Security/knowledge:** TH-05/TH-17/TH-18/TH-19/TH-20/TH-24; least-privilege services, secrets/config separation, versioned data and transactional/compensating recovery.
 - **Acceptance/tests:** `VFY-INTEGRATION-AUTO` exercises clean setup, migrations, rollback/forward-repair fixture, seeded two-factory workflow, dependency outage/retry and cross-store partial failure. `VFY-INTEGRATION-MAN` reproduces the documented demo and reviews environment/recovery limits.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: actual manifests/commands, contract/migration/fixture versions and run records. Framework names and schema diagrams are not evidence a database/backend exists.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL (historical bounded integration). Evidence: both package manifests/READMEs, migration, repository/API and real API browser test definitions/reports. Synthetic UI → Express → PostgreSQL reads and reproducible setup exist; auth/tenant, private files, full recovery and local processing integration remain absent. No fresh runtime/restore verification occurred here.
 
 ### REQ-QA — Functional and Security Verification Capability
 
 - **Purpose/source/deliverable:** E0/E7, F16 and proposal sections 9/23/25; provide maintainable automated regression/authorization/integration checks plus reproducible manual source/locale review and evidence reporting.
 - **Dependencies:** D1 selected test tooling, reviewed acceptance/fixture definitions, per-feature implementations and named reviewers; CI configuration only when a real pipeline is introduced.
 - **API/data/UI:** Synthetic two-factory test setup, dependency stubs/failure fixtures and safe test-result records; test UI error/RTL states and API/data/file boundaries, without installing a stack for a documentation-only pass.
-- **Security/knowledge:** All applicable `SEC-*` gates and TH-01 through TH-24; scoped secret/dependency review, egress, injection, upload, history and recovery tests. Domain/citation/language review remains necessary alongside automation.
+- **Security/knowledge:** All applicable `SEC-*` gates and TH-01 through TH-30; scoped secret/dependency review, egress, injection, upload, history, recovery, privileged access, agreement, training, laboratory evidence and commercial-document tests. Domain/citation/language review remains necessary alongside automation.
 - **Acceptance/tests:** `VFY-QA-AUTO` demonstrates repeatable checks and deliberate failing fixtures that catch the intended regressions; `VFY-QA-MAN` audits complete actual results/skips, coverage limits and evidence provenance. Do not re-award another requirement's test result as this capability's sole acceptance.
-- **Status/evidence/limits:** NOT STARTED; NOT RUN; NONE. Expected package: runnable test definitions/configuration, fixtures, actual commands/results and reviewer records. This document's whitespace/link checks are not application/security testing or deployment assurance.
+- **Status/evidence/limits:** IN PROGRESS; PARTIAL. Evidence: Node backend suite and Playwright config/browser suite with historical 14/13-pass package reports. Broader two-factory, auth/upload/RAG/training/provider/restore tests and independent review remain missing. No full gate or current pass is inferred; documentation checks are not application tests.
+
+## Supervisor-feedback additions awaiting implementation
+
+The following unique descriptive requirement IDs supplement existing scope, not E/M/F replacements. CONFIRMED identifies owner-reported 2026-11-22 requirements; proposed contracts and exact permissions/provider/legal/model choices remain PENDING. Their delivery/weight treatment requires D8 review rather than silently changing the original 18-group denominator. Shared evidence can support distinct criteria but cannot earn duplicate credit.
+
+### REQ-ADMIN — Scoped Administration and Sensitive Access
+
+- **Description/source:** CONFIRMED requirement, E2/F01/F16 with D5 knowledge separation; ADMIN-ACCESS. Distinguish platform administration, factory owners/staff and authorized sensitive-record access without blanket tenant visibility.
+- **Dependencies:** REQ-AUTH, reviewed D2/D3/D5 capability/grant/audit contracts; exact admin/support permissions pending.
+- **API/data/UI:** Proposed server-owned roles/grants, purpose/authorizer/factory/object/action/expiry/revocation and protected read/export/grant audit; authorized multilingual administration views only. Final schema/routes are pending.
+- **Acceptance/tests:** `VFY-ADMIN-AUTO/MAN`, SEC-ADMIN, ABUSE-TH-25: deny Factory A-to-B, unspecified platform sensitive access, staff escalation, forged/stale/revoked grants and audit abuse; permitted scoped operations are attributable. Review operations/DB access separately.
+- **Implementation/test/evidence:** NOT STARTED; NOT RUN; NONE. Needed: approved matrix, API/database/audit/negative results and privacy/security review. Local binding is not this control.
+
+### REQ-POLICY — Terms, Privacy, FAQ and Registration Agreement
+
+- **Description/source:** CONFIRMED, E2/F01/F16; POLICY-ACCEPTANCE. Provide reviewed three-language pages, unchecked agreement and preserved terms/privacy versions plus server acceptance timestamp; disclose admin access, isolation/confidentiality, external AI and incident responsibilities.
+- **Dependencies:** Reviewed actual data practices/legal/privacy wording, publication/update/reacceptance and onboarding contracts; applicable REQ-AUTH/REQ-ADMIN design. Public registration remains gated.
+- **API/data/UI:** Proposed immutable policy version/master/hash records and append-only user/locale/acceptance events bound to successful registration. Privacy acknowledgement versus consent and separate external-AI permission require review; no final migrations.
+- **Acceptance/tests:** `VFY-POLICY-AUTO/MAN`, SEC-POLICY, ABUSE-TH-27: missing/false/forged/stale versions, client time, replay/partial failure, preserved old acceptance, policy updates and locale consistency. Policies match implemented behavior; appropriate review determines legal consequences/duties without invented guarantees or penalties.
+- **Implementation/test/evidence:** NOT STARTED; NOT RUN; NONE. Needed: reviewed page/version/disclosure manifest, acceptance/UI/database tests and legal/privacy review. Agreement is not tenant authorization or blanket sharing consent.
+
+### REQ-EXTERNAL-AI — Separate Restricted General Assistant
+
+- **Description/source:** CONFIRMED separate extension EXT-AI-01; PENDING-GENERAL-AI record. E0 planning now; implementation/delivery checkpoint and D8 weight pending. This is not F11, E6 local RAG or a fallback.
+- **Dependencies:** Provider/privacy/security assessment and authorized build; auth/permission/input/key/egress/retention contracts, relevant policy/admin review and independent SEC-EXTERNAL-AI gate.
+- **API/data/UI:** Proposed backend-only provider adapter/key, fixed destination, explicit nonconfidential question/locale/purpose permission, quotas/timeouts, safe AI-labelled output and scoped minimized history if approved. No factory-data, file, local-RAG or business-write connector.
+- **Acceptance/tests:** `VFY-EXTERNAL-AI-AUTO/MAN`, SEC-EXTERNAL-AI, ABUSE-TH-26: denied/sensitive/ambiguous input produces zero provider calls; injection/canary/key exposure, cross-tenant history, unsafe output, outage/retry/abuse and disablement. Provider retention/training/region terms and limitations are reviewed; no confidential-data exception or leak-free promise.
+- **Implementation/test/evidence:** NOT STARTED; NOT RUN; NONE. Needed: approved provider/data-flow/permission assessment and actual synthetic network/security results. No SDK/provider/model selected or API request implemented.
+
+### REQ-LABELS — Reviewed Ontology-linked Regulatory Annotations
+
+- **Description/source:** CONFIRMED Phase 1, E1 research; ONTOLOGY-TRAINING and KB design. Formalize ontology using Protégé/OWL as a design approach and prepare reviewed labels. Distinct acceptance here is annotation/release quality, not duplicate credit for REQ-SEMANTICS' relational traversal.
+- **Dependencies:** Exact original source captures/rights and D5 human review, annotation schema/adjudication and ontology-to-PostgreSQL mapping; editor/profile/query runtime pending. All four streams are collected; correction, duplicate/overlap reconciliation and review gate unified finalization, not independent subset work.
+- **API/data/UI:** Proposed source/version/section/span/hash and concept/predicate/schema-labelled items, annotator/reviewer/status/disagreement, immutable dataset/split manifests and private curator views if separately authorized. SPARQL is a potential semantic query, not automatic raw-text annotation.
+- **Acceptance/tests:** `VFY-LABELS-AUTO/MAN`, SEC-TRAINING, ABUSE-TH-28: source/span/type/rights round trips, independent review/adjudication, changed-label rejection, forbidden private text and split duplicate/revision/translation leakage. Reports/prelabels cannot publish rules; unknown coverage remains visible.
+- **Implementation/test/evidence:** NOT STARTED; NOT RUN; no formal ontology/training-annotation artifact. Owner reports all four collection/Gemini-assisted source-checking streams complete, with reports and JSON/CSV datasets available externally: 10 + 9 + 8 + 15 = 42 structured draft findings. They are not consolidated, imported, accepted training labels or approved rules. Needed: correction/duplicate/overlap review, annotation protocol, permitted reviewed subset, mapping/rights/coverage and release/split evidence.
+
+### REQ-TRANSFORMER — Evaluation and Fine-tuning Research
+
+- **Description/source:** CONFIRMED Phase 2 direction after Phase 1 labels; ONTOLOGY-TRAINING. Exact task/model/scope and delivery/weight placement pending; not a replacement/prerequisite for every E5/E6 activity.
+- **Dependencies:** Sufficient accepted REQ-LABELS subset, training rights, approved source-separated protocol/baseline/thresholds/model/license/hardware and relevant D5-D7 choices. No final unified dataset is claimed while required topic review is missing.
+- **API/data/UI:** Proposed versioned local training/evaluation runs with dataset/split/model/tokenizer/configuration/seed/resource lineage, bounded candidate outputs and human review. No external training upload or automatic production/model-to-rule route.
+- **Acceptance/tests:** `VFY-TRANSFORMER-AUTO/MAN`, SEC-TRAINING, ABUSE-TH-28: reproduce baseline/fine-tuning on held-out splits, report task-appropriate precision/recall/F1 and negation/exception/unknown/generalization/per-locale errors, rights/private canaries and denied automatic publication. Thresholds precede evaluation; predictions remain drafts.
+- **Implementation/test/evidence:** NOT STARTED; NOT RUN; NONE. Needed: approved protocol, permitted reviewed dataset, model/run manifests and actual results/resource/error analysis. No model selection, trained artifact, performance or legal validation exists.
+
+### REQ-LAB — Laboratory and Material Evidence
+
+- **Description/source:** CONFIRMED Decision A; LAB-MATERIAL-EVIDENCE and working V2.1 F02-F05/F07/F10/F13-F16/F19-F20. Refines existing REQ-PROFILE/EVIDENCE/ORDER/FINDINGS/VIEWS acceptance rather than creating a duplicate lab module or automatically earning separate weight.
+- **Dependencies:** REQ-AUTH/REQ-ADMIN, D3/D4 private files and same-factory product/SKU/heat/lot/batch/order allocation; D5 reviewed source/specification/grade/criteria/units/policy before material evaluation. Manual confirmed metadata may precede OCR.
+- **API/data/UI:** Planned protected original revisions, issuer/report/sample identity and issue/test dates, supplier/grade/method/specification, parameters/values/units/criterion sources, review/verification history and requirement/order links. Separate self-declaration/upload/metadata-reviewed/independently confirmed issuer-authenticity where possible/inconclusive/documented rejection; expose conflicts, completeness and scope independently of conformity. No final schema or routes selected.
+- **Acceptance/tests:** `VFY-LAB-AUTO/MAN`, SEC-LAB, ABUSE-TH-29: wrong-batch genuine report, conflicting heat/sample, OCR/numeric/unit errors, missing criteria/grade, no expiry, forged review and cross-tenant link/file attempts; prior evidence/assessment versions unchanged. Upload cannot auto-MET or prove authenticity; unsupported material evaluation remains unknown. Current SIMTEL/DRAP/PCT-HS/actor/amendment applicability review required; no invented thresholds, frequency or certificate issuance.
+- **Implementation/test/evidence:** NOT STARTED (NOT IMPLEMENTED); NOT RUN; NONE for lab workflows. Needed: reviewed metadata/link/issuer-verification and source-specific criteria contracts, original/revision fixtures, two-factory/API/UI/history results and domain review. Proposal edits are requirement evidence only. Delivery/D8 decomposition pending without changing confirmed scope.
+
+### REQ-DOCS — Smart Export Documentation Workspace
+
+- **Description/source:** CONFIRMED Decision B; EXPORT-DOCUMENT-WORKSPACE, F05/F13/F14/F16 and sections 16/17A/19-26. First Proforma Invoice, Commercial Invoice, Packing List; later Shipping Instructions, Product Specification Sheet, Cover Sheet/Document Index, Broker/Freight Handover Sheet and Readiness Summary/Supporting Checklist. Refines order/integration acceptance plus M6/M16 scope; no duplicate feature or automatic extra completion credit.
+- **Dependencies:** REQ-AUTH, saved authorized factory/product/order/buyer/consignee/packing inputs; template/output-language, arithmetic/rounding/unit/currency, sign-off/stale-draft and renderer/storage contracts. Supporting private files require REQ-EVIDENCE; source-backed readiness uses REQ-FINDINGS and applicable reviewed rules. Preliminary commercial drafts do not depend on completed Mock Audit, ISO/Green List or regulatory clearance.
+- **API/data/UI:** Planned reusable confirmed values, controlled edits/provenance, completeness/mismatch issues, preview, human version sign-off, immutable template/input/document/PDF snapshots, approval events and protected package/supporting references; later source changes flag stale drafts. No package or final schema selected. Separate exporter-prepared, external-issued and filing-preparation categories.
+- **Acceptance/tests:** `VFY-DOCS-AUTO/MAN`, SEC-DOCS/SEC-REPORT, ABUSE-TH-30: normal first-three generation, missing weights/logistics, wrong totals/currency/units/cartons, order/invoice/packing mismatches, concurrent edits/stale or unauthorized sign-off, template injection, two-factory/revoked downloads and unchanged old PDFs after source edits. Never invent values/codes, issue official documents or imply clearance. Preserve all locales for UI/guidance/advisory PDFs; commercial language is explicit and cannot silently change contractual fields.
+- **Implementation/test/evidence:** NOT STARTED (NOT IMPLEMENTED); NOT RUN; NONE. Needed: reviewed template/data/numerical/language/sign-off contracts, exact source/snapshot/PDF/package assertions and actual functional/security/render results. Later five types retain separate acceptance; D8 delivery/weights remain pending, not a reduction of E0-E7 targets.
 
 ## Parallel academic workstream
 
@@ -200,7 +266,7 @@ Every evidence package must identify the requirement/acceptance-criterion and te
 
 ## Proposed coverage measure
 
-This is a proposal for D8 owner/supervisor approval, not the university's accepted rubric. The following 18 bounded implementation groups total 100 proposed weight units; they are not achieved percentages. No achieved completion percentage is calculated because implementation/test/acceptance evidence is absent and the denominator is not approved.
+This is the original unapproved D8 proposal, not the university rubric: the following 18 groups total 100 planning units, not achieved percentages. Partial implementation/historical tests now exist, but full acceptance/reviewer evidence and an approved denominator do not. REQ-ADMIN/POLICY/EXTERNAL-AI/LABELS/TRANSFORMER/LAB/DOCS are unweighted pending review; refine existing atomic criteria/weights or explicitly extend/rebalance the baseline without duplicate credit. LAB/DOCS already overlap existing evidence/order/history criteria: map each accepted atomic result once. Do not ignore confirmed requirements or insert them into E6 automatically. No achieved percentage is calculated.
 
 | Requirement | Proposed weight |
 | --- | ---: |
@@ -234,8 +300,8 @@ Cross-cutting evidence may support several requirements, but it must demonstrate
 
 ## Execution and review use
 
-Follow the existing seven-week schedule: E0/E1 contracts/source/guide research first, E2 foundation, E3 evidence/orders, E4 published-rule findings/views, E5 reviewed ingestion/retrieval, E6 local multilingual answers, and E7 integration/evidence/academic preparation. Workstreams run in parallel according to actual dependencies; Knowledge Base Sprint 01 can start permitted source/rights/applicability and conceptual contract work while first-build decisions remain open. Do not implement exposed admin services without their E2/D1-D3 controls.
+Follow the Implementation Plan's current priorities while preserving its original seven-week targets: verify the merged slice, close auth/tenant/admin and onboarding/policy design, then a bounded secure profile build. Plan external AI independently, reconcile the four external draft datasets and formalize ontology/reviewed labels before Transformer research. Regulatory KB ingestion is pending; integrate approved subsets only through a separately authorized task. E3-E7 and academic work retain their dependencies; exposed admin/private capabilities require applicable gates. No date reset or completion follows from these labels.
 
-The full M0-M17 backlog remains unchanged. Advanced OCR, buyer NLP, time verdicts/fix planner, ISO/Green List workflow assistants, Mock FDA Audit, CAPA, document generation/gating, batch/steel traceability, advanced reports and advanced Copilot retain later acceptance. Guide content does not complete those workflows. F18 remains deferred; the external General AI Assistant/Groq proposal is excluded pending supervisor approval and has no requirement weight or implementation task here.
+The full M0-M17 scope is retained: advanced OCR, buyer NLP, time verdicts/fix optimization, ISO/Green List workflows, Mock FDA Audit, CAPA, document generation/gating, batch/steel traceability, advanced reports and advanced local Copilot. M4/M6/M7/M16 dependencies now permit early saved orders/commercial drafts and incremental laboratory traceability; later readiness gates retain actual source prerequisites. Guide/training/general-AI content does not complete these features. F18 remains deferred. Separate EXT-AI-01 scope is confirmed; provider, activation and delivery/weight placement remain pending, never a hidden F11 substitution.
 
-At each task end update only records supported by evidence: status/test result, real artifact locator, revision and reviewer, failures/limits, changed dependencies and next action. Keep D1-D8 and the proposal version discrepancy open until actual authority closes them. Do not mark gates complete from this register's existence, and do not fabricate achieved 30% implementation.
+At each task end update only records supported by evidence: status/test result, real artifact locator, revision and reviewer, failures/limits, changed dependencies and next action. Keep remaining D1-D8 gates open; the owner-authorized V2.1 audit corrected three current references while preserving the ambiguous executive heading for clarification. Do not mark gates complete from this register's existence, and do not fabricate achieved 30% implementation.

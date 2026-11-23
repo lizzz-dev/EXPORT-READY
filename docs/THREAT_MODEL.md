@@ -1,6 +1,6 @@
 # ExportReady Threat Model
 
-Prepared 2026-11-12 for owner/security review. This models the proposed ExportReady system, not an inspected running application. All risks below are OPEN; controls are requirements/proposals with no implementation or abuse-test evidence. A threat model cannot establish perfect security, availability or regulatory accuracy.
+Prepared 2026-11-12; aligned 2026-11-22 for owner/security review. This models the full planned system. Source inspection confirms the merged local synthetic read API/Explorer and limited input/history/local-boundary protections; package READMEs retain historical test reports. Authentication, tenant/private access and AI remain unimplemented. All risks remain OPEN, full controls/gates unaccepted and residual risk unverified; no application/abuse tests were run in this documentation task. A threat model cannot establish perfect security or accuracy.
 
 ## Basis and method
 
@@ -23,16 +23,21 @@ Product authority comes from the [Constitution](ENGINEERING_CONSTITUTION.md), [S
 | Embeddings, retrieval indexes, caches and conversation/answer logs | Derived data inherit source sensitivity. Public-source vectors are distinct from private query/history or future tenant embeddings, which can encode confidential information. No assumption that vectors are anonymous. |
 | Local models, runtime, parser/OCR/embedding artifacts and dependencies | Executable supply-chain assets; integrity, licenses, privileges, endpoint restriction, resource isolation and no unauthorized egress. Ollama is a preferred candidate only. |
 | Source code/configuration, logs, backups, exports and build/report artifacts | Mixed sensitivity; minimize, classify, restrict access, retain versions, verify restoration and keep secrets out of source history. A backup can expose the entire tenant boundary. |
+| External-provider keys, permitted prompts/responses and privacy choices | Planned restricted secrets/private request metadata; server-only credentials and approved nonconfidential outbound payloads. No automatic factory-document/context access or local-Copilot fallback. |
+| Policy versions, acceptance events and privileged-access grants/audits | Planned integrity-sensitive records; immutable accepted references/server timestamps, scoped grant/revocation and attributable access without sensitive payload logging. Acceptance is not blanket consent or authorization. |
+| Formal ontology, annotations, dataset splits and trained artifacts | Planned source/rights/version-linked research artifacts; prevent raw report/model labels from becoming approved rules, private-data training, split leakage and malicious imports/reasoning work. |
+| Laboratory originals, issuer/verification events, composition values/units and product/heat/batch/order links | Planned confidential tenant evidence; prevent false authenticity/conformity promotion, mismatched samples and invented criteria. Private results are not public regulatory knowledge. |
+| Commercial drafts, buyer/consignee/packing/shipping inputs, sign-off events, templates, PDFs and package manifests | Planned confidential tenant documents; protect source/version identity, completeness/arithmetic, current authorization and historical snapshots. Exporter approval is not official clearance. |
 
 ## Actors and assumptions
 
 Factory users/managers maintain only authorized factory records; exact role names/permissions need D2/D3 approval. A factory administrator is not automatically a platform rule publisher. Platform curators, peer reviewers and publishers require separately defined D5 privileges and do not inherit blanket private-evidence access. Operations/developers can access sensitive hosts/artifacts and need controlled, auditable access. Local helper/model processes are constrained services, not trusted domain decision makers.
 
-Threat actors include malicious registered users, compromised accounts, external attackers, malicious/compromised source or package providers and insiders. Uploaded or fetched documents remain untrusted even when their publisher is legitimate. Assume arbitrary identifiers/HTTP payloads, manipulated URLs and adversarial text; do not assume browser honesty, confidential prompts, safe PDFs or model obedience. Host-admin compromise and an authorized person's off-platform misuse remain residual risks requiring operational controls. No external General AI Assistant connection is approved; the Groq proposal remains pending.
+Threat actors include malicious registered users, compromised accounts, external attackers, source/package/model providers and insiders. Distinguish platform administrators, factory owners/staff and separately scoped sensitive-record access; no blanket private-data privilege is approved. Documents, reports and ontology imports remain untrusted. Do not assume browser honesty, safe PDFs or model obedience. Host compromise/off-platform misuse remain residual risks. The owner reports supervisor approval of separate external-assistant scope; its provider, grants, data flow and activation remain pending, with no implemented connection or confidential-data exception.
 
 ## Logical data flows and trust boundaries
 
-TB1 is the browser/untrusted-input boundary; TB2 is the authorized domain-service boundary; TB3 is private data/artifact storage; TB4 is constrained local processing; TB5 is controlled operations/build/backup access; TB6 is external public-source acquisition. Every flow is proposed and requires implementation/tests before use.
+TB1 is the browser/untrusted-input boundary; TB2 authorized domain services; TB3 private persistence; TB4 constrained local processing; TB5 operations/build/backup; TB6 public-source acquisition; TB7 the separately gated external-provider boundary. This is the full proposed DFD, not a running-service inventory; the implemented exception is the synthetic loopback read slice. New flows require their own controls/tests before use.
 
 ```mermaid
 flowchart TB
@@ -93,10 +98,14 @@ flowchart TB
   DB --> Backup
   Files --> Backup
   Index --> Backup
-  Pending[Pending external AI proposal excluded from approved flows]
+  API -. planned permission and nonconfidential input checks .-> Gateway[Separate external assistant gateway]
+  Gateway -. only approved minimized payload .-> External[TB7 External AI provider pending selection]
+  External -. untrusted output .-> Gateway
 ```
 
 TB3 contains distinct public-knowledge and tenant namespaces, not one permission domain. Parsing produces scoped candidates, never an approved index release. Only the reviewed public-knowledge path can reach publication and its embedding/activation jobs; private extraction output remains tenant-owned and cannot feed the shared corpus. E6 retrieves approved shared knowledge, with private conversation scope enforced separately. Model/helper interfaces have no general database/publication credentials. Backup restoration is an authorized operations flow into an isolated environment, not an anonymous application endpoint.
+
+The TB7 edges are confirmed-scope **planned** flows, not activation approval. The gateway has no Evidence Vault, tenant database, local-RAG context/index or rule/assessment capability. Default deny absent provider review, purpose permission or safe nonconfidential input. Keep provider keys server-only and external output untrusted; metadata/retention and incident arrangements need privacy/security review. Redaction/prompt filters do not guarantee leak prevention. Registration acceptance cannot authorize prohibited data transfer; the local Copilot never routes to TB7.
 
 ```mermaid
 flowchart LR
@@ -123,7 +132,7 @@ L means before enabling the affected capability in a local synthetic-data demo; 
 
 Likelihood and impact each use 1 low, 2 medium, 3 high. Likelihood estimates assume the capability is exposed without the proposed controls; impact estimates generally use eventual private-data/regulatory-integrity consequences. Product scores 1-2 are Low, 3-4 Medium, 6 High, 9 Critical. This local prioritization scale is proposed for owner review. No probability or residual reduction is measured. Every owner below is a proposed role, currently unassigned. Risk acceptance requires owner/security review, rationale, scope, expiry/review trigger and evidence; it cannot waive the Constitution's tenant/source/citation boundaries.
 
-Each `ABUSE-TH-*` is a planned test identifier, not an existing script. Evidence must later include revision/environment, fixture and actor, expected/actual result, logs without secrets, reviewer and remaining risk. **All entries: status OPEN, control implementation NOT STARTED, tests NOT RUN, current residual risk unverified.** The per-entry residual statement explains what may remain after the proposed controls; it is not a mitigation claim.
+Each `ABUSE-TH-*` identifies a threat scenario. Some existing tests reuse TH-05/21/24 labels for the bounded synthetic API, and browser tests exercise safe rendering/local access; they do not cover or close the full risk. Evidence must identify revision/environment, actor/fixture, expected/actual result and reviewer. **All entries OPEN; full control/test coverage pending; current residual risk unverified.** New TH-25..30 controls/tests are NOT STARTED/NOT RUN. Historical test reports are linked by Milestone Traceability; this review runs no application tests. Residual statements are not mitigation claims.
 
 ## Risk register
 
@@ -253,7 +262,7 @@ Each `ABUSE-TH-*` is a planned test identifier, not an existing script. Evidence
 - **Estimate/owner/stage:** L2 x I3 = 6 High; AI/privacy/security lead, L before inference, P with private-data policy.
 - **Prevent/detect:** Approved local endpoints/artifacts, disabled cloud features if Ollama selected, denied inference egress and no external fallback. Separate permitted public-source acquisition/provisioning from query processing; monitor destinations.
 - **Verify:** `ABUSE-TH-16`: simulated model failure/cloud alias, malicious URL, translation and embedding requests; capture controlled network observations proving no prohibited transmission.
-- **Residual:** New runtimes/telemetry and host configuration changes require repeated egress verification. Pending Groq proposal grants no exemption.
+- **Residual:** New runtimes/telemetry and host configuration changes require repeated egress verification. Confirmed separate external-assistant scope grants no local-RAG fallback or confidential-data exemption; its restricted TB7 flow is separately assessed under TH-26.
 
 ### TH-17 Secret leakage
 
@@ -319,8 +328,56 @@ Each `ABUSE-TH-*` is a planned test identifier, not an existing script. Evidence
 - **Verify:** `ABUSE-TH-24`: configuration/port/reachability checks, origin matrix, debug/error behavior and environment credential separation. Public production remains blocked without evidence.
 - **Residual:** Hosting/network design is not selected; independent configuration and recovery/incident review are still required.
 
+### TH-25 Overbroad privileged factory access
+
+- **Scenario/assets/boundary:** A platform account or support operator treats administration as all-tenant read/export authority, or uses stale/unattributed grants at TB2-TB3/TB5; disclosure/elevation/repudiation.
+- **Estimate/owner/stage:** L2 x I3 = 6 High; proposed backend/privacy/security leads, unassigned; L before privileged factory operations and P before sensitive records.
+- **Prevent/detect:** Review platform/owner/staff/sensitive-access capabilities, default-deny object/action scope, purpose/authorizer/expiry/revocation and attributable read/export/grant audits. Protect audit access and distinguish database operations from app privileges; exact support permissions remain pending.
+- **Verify:** `ABUSE-TH-25`: admin without sensitive grant, restricted staff, guessed other-factory targets, expired/revoked/forged grants, exports and attempted audit erasure. No unauthorized data or action; authorized access must be attributable without logging contents.
+- **Residual:** Authorized insiders/host operators may misuse data outside the app; review operations, minimization, monitoring and incident responsibilities. No absolute confidentiality promise.
+
+### TH-26 External assistant disclosure and provider abuse
+
+- **Scenario/assets/boundary:** Injected/user/provider text causes TB2-TB7 secret/private-context transfer, key theft, unauthorized history access, unbounded charges or a false regulatory-authority answer; disclosure/elevation/denial/integrity harm.
+- **Estimate/owner/stage:** L3 x I3 = 9 Critical before enforced payload/privilege controls; proposed AI/backend/privacy/security leads, unassigned; L before any provider integration/activation.
+- **Prevent/detect:** Provider retention/training/region/security assessment; backend-only scoped keys, approved fixed destination, separate purpose permission and bounded nonconfidential payload. No private-data/RAG connector or write tools; block sensitive/ambiguous input before any request, minimize logs, safely render AI-labelled output, quotas/timeouts and integration kill switch/key revocation.
+- **Verify:** `ABUSE-TH-26`: synthetic secret/document canaries, no permission, direct/indirect/multilingual injection, forged conversation/factory IDs, malicious output/links, provider outage/retry and quota/key-leak cases. Denied inputs generate zero outbound requests; no client/log secrets or local-Copilot fallback.
+- **Residual:** Detection and provider contractual/technical controls are imperfect; retention, third parties and authorized general text may still expose context. Provider selection/privacy review and explicit residual acceptance remain pending; no confidential-data transmission is approved.
+
+### TH-27 Agreement bypass and misleading disclosures
+
+- **Scenario/assets/boundary:** An unchecked/forged/stale policy acceptance creates an account, client time fabricates assent, or inaccurate admin/AI/security notices mislead users at TB1-TB2-TB3; tampering/repudiation/privacy harm.
+- **Estimate/owner/stage:** L2 x I2 = 4 Medium; proposed onboarding/privacy lead and appropriate legal reviewer, unassigned; L before onboarding/agreement and P/R review against actual practices.
+- **Prevent/detect:** Versioned reviewed policy masters/translations, initially unchecked control, backend offered-version validation/server timestamp and append-only acceptance bound to successful onboarding. Define update/reacceptance, failure and audit behavior; registration acceptance is not sensitive-access authority or external-AI permission.
+- **Verify:** `ABUSE-TH-27`: missing/false/tampered/unknown versions, forged timestamp, stale offer, duplicate/failed registration and policy revision in all locales. No unaccepted onboarding or retroactive consent; previous accepted content stays identifiable.
+- **Residual:** A checkbox does not establish all legal validity or understanding. Legal consequences, incident duties and wording require applicable-jurisdiction review, without invented penalties, deadlines or guarantees.
+
+### TH-28 Ontology and supervised-dataset integrity
+
+- **Scenario/assets/boundary:** Unapproved draft reports/prelabels, OWL imports/queries, split leakage, restricted/private training text or unsafe model artifacts cross TB6/TB3/TB4/TB5 and gain apparent regulatory authority; poisoning/disclosure/execution/integrity harm. All four collection/source-checking streams are complete as reported; that does not approve their draft findings for automation.
+- **Estimate/owner/stage:** L2 x I3 = 6 High; proposed knowledge/ML/security/rights leads, unassigned; L before ontology tooling, annotation release or training.
+- **Prevent/detect:** Typed versioned OWL-to-PostgreSQL provenance; no unapproved remote imports/query execution, bounded reasoning; rights for training, source-span annotation protocol, independent human review/adjudication and immutable dataset/split/model manifests. Source-separated held-out sets, duplicate/translation leakage checks and no private records/chat data. Predictions/inferences stay drafts; human rule approval is separate.
+- **Verify:** `ABUSE-TH-28`: altered source/label, missing reviewer/rights, poisoned report, inconsistent predicate, malicious imports/query targets, duplicate provision across splits, private canary and attempted model-to-rule publication. Reject affected release/job/authority promotion; Phase 2 starts only after reviewed-subset/protocol approval.
+- **Residual:** Reviewer bias, unresolved draft corrections/duplicates/cross-stream overlaps, incomplete reviewed applicability, memorization and poor generalization remain. Record per-task/per-locale errors and limitations; a fine-tuned model or consistent ontology does not validate law.
+
+### TH-29 Misleading laboratory evidence or material verdict
+
+- **Scenario/assets/boundary:** A forged/altered report, genuine wrong-batch sample, conflicting heat or OCR value crosses file/tenant/helper boundaries and becomes apparent independent authenticity or material conformity; tampering/spoofing/regulatory-integrity harm.
+- **Estimate/owner/stage:** L2 x I3 = 6 High; proposed evidence/domain/backend/security leads, unassigned; before private lab workflows or any material evaluation. All controls below are PLANNED; tests NOT RUN.
+- **Prevent/detect:** Immutable original/revisions and source-page confirmation; separate provenance, metadata review, issuer verification, scope and completeness/conformity dimensions; attributable verification basis/events, uncertainty and cross-factory constraints. Numeric evaluation requires applicable source/specification/grade/criterion/unit/policy; no universal chromium/ASTM threshold, guessed expiry or frequency. Review conditional SIMTEL/DRAP/PCT-HS/current amendments.
+- **Verify:** `ABUSE-TH-29`: wrong-batch genuine file, duplicate/altered report IDs, changed units/decimal/OCR, missing criterion/grade, forged reviewer state, no-expiry report, cross-tenant linkage/download and historical replay. Upload/extraction cannot auto-MET or establish authenticity; unsupported cases remain unknown/review-required.
+- **Residual:** External issuer confirmation and physical sample representativeness may be unavailable or fraudulent. Record limitations rather than guarantee authenticity or independent testing.
+
+### TH-30 Commercial document corruption, stale approval or disclosure
+
+- **Scenario/assets/boundary:** A manipulated price/weight/currency/template, concurrent source edit, forged sign-off, injected markup or guessed package URL changes or exposes another factory's commercial PDFs, or a draft impersonates an official certificate; tampering/disclosure/repudiation harm.
+- **Estimate/owner/stage:** L2 x I3 = 6 High; proposed order/report/backend/security leads, unassigned; before document generation/sign-off/download. All controls PLANNED; tests NOT RUN.
+- **Prevent/detect:** Authorized saved data and versioned templates/input snapshots; reviewed decimal/unit/rounding policies, required-field and order-invoice-packing checks, server-authorized sign-off bound to the exact version, stale-source warnings, immutable approved history and private package downloads. Constrain renderer/template inputs and resource access; no arbitrary file/URL fetch. Separate draft completeness, rule-backed readiness and official clearance; no fabricated data or third-party issuance.
+- **Verify:** `ABUSE-TH-30`: absent weights, wrong totals/units/currency, cross-record mismatches, malicious markup/paths/URLs, concurrent edits and stale sign-off, cross-factory/expired-session reads/exports, source changes after approval and attempted official-certificate generation. Old PDFs remain unchanged and denied requests reveal no tenant data.
+- **Residual:** Authorized erroneous data or sign-off remains possible; numerical/template/issuer and recipient-language review are required. Document readiness cannot guarantee shipment release.
+
 ## Review and resolution workflow
 
 Assign named owners and validate this DFD against the implemented design when it exists. Link each risk to [feature gates](SECURE_DEVELOPMENT_PLAYBOOK.md#mandatory-feature-security-gates) and [requirement evidence](MILESTONE_TRACEABILITY.md). Before a stage, record implemented controls, exact abuse results, residual assessment and reviewer decision. An untested control stays proposed; an accepted residual remains visible and is not called mitigated. Critical tenant leaks, unvalidated decisive rules, prohibited egress and broken citation integrity prevent release of the affected capability.
 
-Revisit after new endpoints, schema/role changes, new source/guide releases, parser/model/index changes, external-dependency proposals, incidents and transitions L to P to R. Keep the full-project M0-M17 boundaries: later reports/CAPA/audit/traceability add new flows and tests when authorized. The external General AI Assistant cannot enter this model's approved flows without a separate supervisor/scope and privacy/security decision.
+Revisit after endpoint/schema/role/policy/grant changes, ontology/dataset/model/index releases, provider/retention changes, incidents and L/P/R transitions. Keep full M0-M17 boundaries. Separate external-assistant scope is confirmed, but its proposed TB7 flow stays disabled until provider/privacy/security and implementation gates pass. Neither this model nor supervisor scope approval certifies a control or authorizes confidential transfer.

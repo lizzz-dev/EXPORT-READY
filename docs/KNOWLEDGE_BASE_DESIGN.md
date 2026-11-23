@@ -1,12 +1,12 @@
 # ExportReady Knowledge Base Design
 
-Prepared 2026-11-13, Asia/Karachi. **Status: proposed architecture and research work package for owner review.** This document specifies the Regulatory Knowledge Base for E0/E1/E5/E6 and its E4 integrations. It creates no application, database, approved rule, verified ISO mapping, benchmark result or deployment. Approximately 25 source-verified FDA requirements is a research target within the agreed product scope, not a mandatory count or proof of complete regulatory coverage.
+Prepared 2026-11-13; aligned 2026-11-22, Asia/Karachi. **Status: architecture/research work package with an implemented bounded synthetic registry/read slice.** Merged PR #4/#5 provide 12 `kb` tables and the Knowledge Explorer; broader entities and research flows remain proposed. This update creates no code, approved rule, verified ISO mapping, trained model or deployment. Approximately 25 source-verified FDA requirements remains a research target, not proof of complete coverage or adequate training-set size.
 
 ## Basis and decision authority
 
 Read in full for this design: [AGENTS](../AGENTS.md), [README](../README.md), [Engineering Constitution](ENGINEERING_CONSTITUTION.md), [System Design](SYSTEM_DESIGN.md), [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [Project Status](PROJECT_STATUS.md), [Threat Model](THREAT_MODEL.md), [Secure Development Playbook](SECURE_DEVELOPMENT_PLAYBOOK.md), [Milestone Traceability](MILESTONE_TRACEABILITY.md) and the [original V2.1 proposal](ExportReady_V2_1_Multilingual_Updated.docx). Proposal sections 6, 13-14/F06-F07/F11-F12/F15-F16, 18-20, 21A and 23-26 supply the relevant product, provenance, localization and verification contracts.
 
-The inspected checkout is on `docs/knowledge-base` at `937ddcf7e5f92a8f2c13471bfda8c1995ecd061c`, with a clean working tree before this task and documentation only. The Project Status document is a dated 2026-11-12 snapshot of an earlier branch/commit; its statements about uncommitted foundation documents are historical, not the current Git state. Its pending decisions and product boundaries remain relevant. No other document is changed here.
+The original design inspection was on `docs/knowledge-base` at `937ddcf7e5f92a8f2c13471bfda8c1995ecd061c`, then documentation only. The 2026-11-22 inspection began on clean `main` at PR #5 merge `1ab0cf57b2e03b7b8a27020e5dd036d03a1a5f2f`; current alignment is on the owner-approved documentation branch. [Project Status](PROJECT_STATUS.md) records current source evidence and historical test reports. Original pilot dates/results below remain historical; they are not new research verification.
 
 Use these evidence labels throughout:
 
@@ -15,7 +15,7 @@ Use these evidence labels throughout:
 - **Draft research:** a candidate interpretation or association awaiting original-source, applicability and peer review; never executable or approved retrieval content by default.
 - **Pending:** unavailable source, permission, reviewer, decision or test evidence. Record the gap rather than supplying a plausible answer.
 
-D1-D8 remain Pending. PostgreSQL is a core choice; pgvector, embedding models, parsers, Ollama/local models, runtime versions, ORM, final schema and hosting are not selected. The current E6 local-LLM target takes precedence for milestone planning over the proposal's older optional-generative wording; an extractive/template comparison does not replace that target without owner approval. Preserve the unresolved proposal cover 2.1 versus document-control 2.0 discrepancy.
+Scoped D1 backend/frontend tooling is approved and implemented; remaining D1/profile choices and D2-D8 remain pending. PostgreSQL and the existing minimal SQL schema are implemented, not a finalized full schema. pgvector, embedding/parser/Transformer/local-LLM choices, graph/query runtime and hosting remain pending. E6's local-LLM target is preserved; a simpler comparison cannot replace it without approval. The owner-authorized V2.1 audit corrected three stale current references and retained the ambiguous historical executive heading; see [PROPOSAL-VERSION](DECISION_LOG.md#proposal-version).
 
 ## Scope and milestone alignment
 
@@ -32,7 +32,7 @@ The initial products are reusable, non-sterile, manually operated general surgic
 | E6; REQ-COPILOT | Local LLM answers or abstention with exact citations, English/Roman Urdu/Urdu evaluation and D7 approval. No private factory evidence in RAG V1. |
 | E7; REQ-QA, DOC-CHAPTERS | Actual tests/review evidence, reproducible integration and Chapters 1-6 under D8; this design does not change implementation status or calculate completion. |
 
-These are references to existing records, not new E/M/D milestones. Early M15 RAG does not depend on M13 Mock FDA Audit or M14 ISO/Green List workflows. The complete M0-M17 backlog and Constitution exclusions remain intact. F18 automated change intelligence stays Deferred; manual source review remains necessary. The external General AI Assistant/Groq proposal remains Pending supervisor approval and is excluded from all approved flows, benchmarks and fallback paths here.
+These are references to existing records, not new E/M/D milestones. Early M15 RAG does not depend on M13/M14. The full M0-M17 backlog and Constitution exclusions remain intact; F18 stays Deferred. Separate external-assistant scope is now confirmed by owner-reported supervisor approval, but provider/activation remain pending. It has no access to this KB's local context, private evidence or training data and is never a local-RAG fallback; see the separate System Design boundary.
 
 ## Five connected knowledge components
 
@@ -118,6 +118,41 @@ The following are **research categories and candidate authorities to verify**, n
 For each research result record the original official URL, instrument/notice identity, exact section, effective/version dates, retrieval/review evidence, reuse rights, role/product conditions and unresolved conflicts. Provider directories, chamber advice, blogs and academic papers can aid discovery but cannot independently establish a legal export step. Relevant reviewer capacity and source access are D5 blockers, not reasons to invent a process.
 
 ## Regulatory ontology and semantic knowledge model
+
+### Material evidence and commercial-document concepts
+
+The final V2.1 scope adds no duplicate lab or invoice module. Extend the reviewed conceptual vocabulary, where needed, for material/grade/specification/method/parameter/unit/acceptance-criterion and conditional document requirement. Keep these public source-linked concepts distinct from private laboratory issuer/report/sample, measured result, product/SKU/heat/lot/batch/order allocation and commercial draft/package records in F03/F05/F13/F14/F19. Candidate typed relations such as `testedSample`, `usesSpecification`, `hasMeasuredParameter`, `supportsBatch` or `requiresDocument` need vocabulary/domain/range/provenance review; these examples are not selected SQL predicates, new implemented tables or legal assertions.
+
+An authoritative or contractual specification/criterion, a measured result, an issuer-verification event and a software comparison policy are different objects. A traceable comparison requires exact applicable source/specification/version, product grade, units, criterion, scope and reviewed evaluation policy; no universal chromium percentage, ASTM threshold, test frequency or expiry is inferred. A genuine wrong-batch report and a self-declaration cannot silently satisfy an evidence condition. Preserve report revision, source-page extraction, human confirmation and uncertainty; no private report enters public retrieval, ontology training or external AI.
+
+Pakistan-side SIMTEL/DRAP/material-document conditions require dated official source captures and current jurisdiction/actor/product/PCT-HS/amendment review. The proposal's added TIPP measure 93 and DRAP April-2022 consolidation are source locators/context, not completed applicability or current-law validation. Commercial required-field/completeness/rounding checks are internal document policies, not automatically regulatory rules. Supporting-file provenance must survive F13/F14 references while draft completeness remains separate from clearance or the deterministic readiness result.
+
+### Supervisor-directed ontology and labelled-data sequence
+
+**CONFIRMED direction, 2026-11-22:** Phase 1 formalizes the ontology and prepares human-reviewed labelled regulatory data; Phase 2 evaluates/fine-tunes suitable Transformers using approved labelled releases. The owner's final update reports completed collection/Gemini-assisted source-checking for all four streams, with 42 structured draft findings: 10 Import Alert 76-01, 9 Device Classification, 8 QMSR/ISO 13485 and 15 FDA Registration/Pakistan Export. Reports and JSON/CSV findings are available externally, not imported or inspected here. Duplicate reconciliation, known corrections and cross-stream overlaps precede a unified release. Formal Protégé/OWL, training annotations/fine-tuning and regulatory KB ingestion remain unimplemented; approved automated regulatory rules remain zero. See [stage distinctions](PROJECT_STATUS.md#research-receipt-and-review-status).
+
+**Ontology approach:** Use [Protégé](https://protege.stanford.edu/) / [OWL 2](https://www.w3.org/TR/owl2-primer/) as the design approach for reviewing classes, properties, individuals and semantic constraints. These primary references were checked 2026-11-22; they describe tools/languages, not validated regulatory facts. Editor edition/version, OWL profile, reasoner, artifact format and execution adapter remain pending; no installation or graph-database migration is authorized.
+
+**PROPOSED mapping:** Keep PostgreSQL identities, source versions/sections and reviewed typed relations canonical for the application. A future reviewed ontology artifact/release would map stable IRIs and artifact-version/hash to those exact records, with typed predicate/domain/range and provenance mappings. Define export/import validation and version-conflict handling before any synchronization; an OWL inference never directly publishes a regulatory rule. Missing relationships remain unknown under the existing semantics. Factory evidence, buyer conditions and findings must not enter public ontology exports.
+
+[SPARQL](https://www.w3.org/TR/sparql11-query/) is a **potential** query language over RDF graphs or an explicitly mapped RDF view. It does not automatically label raw regulatory text, and an OWL file does not add a SPARQL service to the existing SQL API. Evaluate bounded read queries versus current SQL traversals only if a semantic representation is introduced. RDF adapter/store, entailment regime and endpoint are pending; no public/federated query service or replacement datastore is selected. Disable unapproved remote imports/queries, protect XML/IRI handling and bound reasoning/query work; do not let source text supply executable queries.
+
+| Phase 1 work product | Required proposed content and review evidence |
+| --- | --- |
+| Ontology specification/release | Competency questions, term definitions, typed predicates/domain/range, scope/exceptions, stable IRI-to-PostgreSQL-version mapping, artifact/hash and reviewer decisions. Check consistency and intended traversals without deriving legal authority from logical entailment. |
+| Annotation protocol | Define exact tasks and label meanings, boundary/overlap/negation/exception rules, uncertainty/not-applicable handling and allowed authority categories. Candidate tasks include entity/span tagging, relation extraction or applicability classification; none is selected by naming examples. |
+| Source-linked annotation record | Dataset/item ID, exact source/version/section/span/hash, original language/text where permitted, concept/predicate/label-schema version, proposed label and applicability/authority context, annotator/reviewer/date/status and rationale. Preserve both original source and independent interpretation. |
+| Human review/adjudication | Separate draft, reviewed, disputed and accepted labels; independent review of labels claimed as accepted, with disagreements/adjudication and unavailable expertise recorded. Automated prelabels remain drafts. Accepted annotation means the reviewed task label, not approval/publication of an FDA rule. |
+| Rights and eligibility | Verify retention/display/annotation and training/fine-tuning rights separately from embedding rights. Exclude unknown/denied uses and protected ISO text without permission. No private factory records, Evidence Vault files, buyer content or conversations in training/evaluation corpora. |
+| Dataset release and splits | Immutable manifest linking permitted items, source/ontology/label-schema versions, reviews, exclusions and hashes. Separate train/development/held-out test by source/provision or justified grouping; detect duplicate passages, revisions and translated equivalents crossing splits. Retain missing-topic coverage and split rationale. |
+
+Phase 1 acceptance requires recorded originals/rights, ontology competency-query/type checks, source-span round trips, reviewed labels and resolved/disclosed disagreements, immutable release/split manifests and a coverage register. A provisional reviewed subset can proceed during consolidation; final unified coverage requires correction, duplicate/overlap reconciliation and applicable source/reviewer approval. The 42 structured research findings are not a deduplicated requirement count, accepted training labels or a finalized dataset; collection/source-checking completion does not implement the remaining Phase 1 artifacts.
+
+Phase 2 starts only after a sufficient rights-permitted reviewed subset and task-specific evaluation protocol are approved. Compare a simple task baseline with suitable Transformers, then evaluate/fine-tune under recorded data/model/tokenizer/license/configuration/seed/hardware and resource constraints. Training remains within the existing local confidential-processing boundary; downloading a permitted model is not approval to upload data to a training service. Specific architecture/checkpoint, library, tuning method, thresholds and schedule remain pending choices, not an automatic extension of D7's local-answer-model selection.
+
+Use frozen held-out data for task-appropriate precision/recall/F1 and error analysis, including negation, exception/applicability errors, unsupported labels, class imbalance, uncertain cases, source/generalization splits and each locale actually claimed. Evaluate calibration/abstention where relevant, resources and leakage; fix the protocol before comparing results. Fine-tuning must not memorize confidential/rights-restricted text or be described as legal verification. A multilingual model claim needs multilingual reviewed labels/results; English-only training does not prove Roman Urdu/Urdu support. Exact tasks and acceptance thresholds require review; no achieved metrics are claimed.
+
+Promote a model artifact only with dataset/split/model provenance and actual review/test evidence. Predictions return source-linked candidates to human review; they cannot enter rule execution, approved knowledge or saved assessments automatically. Updating a model or ontology creates a successor artifact and re-evaluation, not edits to historical rules/findings. This training track is distinct from E5 passage retrieval and E6 local answer generation; neither is silently replaced or made dependent on fine-tuning. Independent auth/onboarding and source capture continue while research gaps remain.
 
 ### Representation and identity
 
@@ -210,7 +245,7 @@ flowchart LR
 
 ## Proposed PostgreSQL entity and relationship model
 
-This is a conceptual schema work package, not executable SQL or final table selection. Stable identities have one-to-many version rows; immutable releases fix many-to-many membership and dependency versions. Prefer normalized typed relations for decisive data; bounded expression/configuration payloads can use reviewed JSON structures where appropriate. PostgreSQL JSONB does not replace foreign-key, type, ownership or version validation.
+The following full-family model remains conceptual, not executable SQL or final table selection. The implemented subset is the 12 tables in `backend/migrations/001_kb_foundation.sql`; broader ontology/annotation/release/training families require separately reviewed migrations. Stable identities have one-to-many version rows; immutable releases fix version membership. PostgreSQL JSONB does not replace key/type/ownership/version validation.
 
 | Proposed relational family | Principal records and relationships |
 | --- | --- |
@@ -440,7 +475,7 @@ Ontology relationships are reviewed symbolic assertions; semantic retrieval is r
 
 ## Security, privacy and recovery boundaries
 
-All controls below are **planned**, with no implementation/test evidence. Apply the existing threat model stages L/P/R and playbook gates rather than creating new release stages.
+These full-feature controls remain **planned/not fully accepted**. The bounded synthetic read slice implements some input, history, SQL and local-binding protections with historical package test reports; it does not satisfy tenant, publication, AI or private-file gates. No application tests are rerun by this review. Apply existing L/P/R stages and playbook gates.
 
 | Boundary/risk references | Required control and failure behavior |
 | --- | --- |
@@ -459,13 +494,13 @@ All controls below are **planned**, with no implementation/test evidence. Apply 
 
 Do not allow runtime model installation or network access from generated text. A confidential query accidentally containing factory details remains private local processing input and must not be echoed into shared diagnostics. Scope any answer-history read/download to current authorization. Public source citations must not load untrusted active resources automatically. Test crafted markup/links and mixed-direction text as well as injection wording.
 
-On a bad source/index release, hold affected uses immediately, retain audit/version evidence, and activate a reviewed successor or an eligible prior release. On suspected leak, contain access/egress, revoke/rotate compromised authority and follow authorized incident channels; no destructive history repair is implied. Security/source/citation integrity cannot be traded away for the seven-week date. All 24 existing risk records and ten feature gates retain their unverified state.
+On a bad source/index release, hold affected uses immediately, retain audit/version evidence, and activate a reviewed successor or eligible prior release. On suspected leak, contain access/egress, revoke/rotate compromised authority and follow authorized incident channels; no destructive history repair is implied. Security/source/citation integrity cannot be traded away for a deadline. Existing risks/gates remain open/not fully satisfied; new administration, external-AI, agreement and training risks/gates supplement them without renumbering prior records.
 
 ## First FDA source pilot
 
 ### Access result and candidate official locators
 
-**PENDING SOURCE ACCESS — checked 2026-11-13.** The initial pilot's web/search attempts and direct HTTPS requests to its four original URLs failed to connect. The classification locators below now distinguish LRW, GEN and the owner-supplied HTD addition; a subsequent live web lookup of all three classification URLs also failed. R1/R5/R6/R7 supply the original proposal locators; the targeted owner correction supplies HTD and the candidate classification labels. These are official source locators, not freshly verified page contents. Connection failure is not evidence that a source is unavailable publicly, current, repealed or unchanged. No official passage, live revision date, quote, snapshot hash, source right or regulatory interpretation was verified by this sprint.
+**HISTORICAL PILOT — source access was pending at the 2026-11-13 check.** The initial pilot's web/search attempts and direct HTTPS requests to its four original URLs failed to connect. The classification locators below distinguish LRW, GEN and the owner-supplied HTD addition; that pilot's subsequent lookup of all three classification URLs also failed. R1/R5/R6/R7 supply the proposal locators; the targeted owner correction supplies HTD and candidate labels. The pilot verified no official passage, live revision date, quote, snapshot hash, source right or interpretation. Connection failure did not establish public unavailability, currency, repeal or unchanged content. This is distinct from the later owner-reported completion of all four research/source-checking streams. The final V2.1 alignment consulted selected official FDA and Pakistan-side sources for contextual additions (proposal R1/R5/R14/R15); it does not complete the pilot worksheets, classification captures or external-dataset review.
 
 | Pilot source | Candidate official URL and exact next verification |
 | --- | --- |
@@ -481,7 +516,7 @@ The proposal reports specific classification and QMSR context, including referen
 
 ### Deferred source-to-rule worksheets
 
-Verified passages available: **none**. Draft source-to-rule mappings produced from verified passages: **zero**. The following three work items define what a curator must verify; they contain no asserted obligation and are not rule records ready for approval.
+At the 2026-11-13 pilot, verified passages available were **none** and draft mappings produced from verified passages were **zero**. Those historical counts do not describe the later four external datasets or their 42 structured draft findings. The following three worksheets retain their verification requirements; they contain no asserted obligation or approved rule.
 
 | Work item | Required verification package before drafting an interpretation |
 | --- | --- |
@@ -489,15 +524,15 @@ Verified passages available: **none**. Draft source-to-rule mappings produced fr
 | Import-alert pathway mapping | Read the current alert's scope and relevant pathway paragraphs together; preserve exceptions/alternatives and unresolved legacy-QMSR crosswalk. Draft an alert-instruction interpretation only after source review; do not map absent Green List evidence directly to an automatic BLOCKER. |
 | Product-classification applicability mapping | Read the distinct LRW, GEN and HTD entries and their referenced limitations with concrete intended-use descriptions. Record product-specific classification reviews and unresolved alternatives; draft any downstream condition only with the exact supporting provision and exemption analysis. |
 
-For each future draft retain source URL/title/section; publisher version or captured-version identity; publication/revision/effective dates or reviewed unknowns; retrieval time and permitted snapshot/hash; minimal verified support span; independently authored interpretation; authority; product/actor/process/time conditions and exceptions; evidence expectation versus evaluation-policy rationale; ambiguity/unresolved questions; author, independent reviewer and status. **Current reviewer identity: unassigned; status: PENDING SOURCE ACCESS/NOT REVIEWED; permissions: not yet verified; interpretation: not drafted.** Date of this access attempt is not the source revision date.
+For each draft retain source URL/title/section; publisher version or captured-version identity; publication/revision/effective dates or reviewed unknowns; retrieval time and permitted snapshot/hash; minimal verified support span; independently authored interpretation; authority; product/actor/process/time conditions and exceptions; evidence expectation versus evaluation-policy rationale; ambiguity/unresolved questions; author, independent reviewer and status. **Historical pilot metadata, 2026-11-13: reviewer unassigned; source access pending/not reviewed; permissions unverified; interpretation not drafted.** The access-attempt date is not a source revision date or the current status of external research collection.
 
-After access returns, compare current passages with the proposal, record conflicts, complete rights review and obtain D5 peer/applicability review. Only then may two or three clearly labelled DRAFT mappings be prepared; they remain excluded from decisive evaluation and approved retrieval until their applicable release gates pass. Continue source-independent contract/ontology work while access is unavailable. Never fabricate a quotation, legal threshold, ISO pointer or review signature to fill this pilot.
+When resuming these worksheets, reconcile them with the externally available research reports and exact original captures/passages, record conflicts/corrections, complete rights review and obtain D5 peer/applicability review. The earlier pilot's suggested two or three DRAFT mappings are not the current research inventory. Drafts remain excluded from decisive evaluation and approved retrieval until their release gates pass. Continue independent contract/ontology planning during consolidation; never fabricate a quotation, legal threshold, ISO pointer or review signature. Dataset import is outside this documentation task.
 
 ## First minimal end-to-end technical proof of concept
 
 ### First Implementation Vertical Slice
 
-Prioritize a small working **knowledge-registry slice** under E0/E1 before the broader RAG proof below. It complements the Implementation Plan's first secure profile slice; exposed knowledge endpoints still require E2 authorization and D1-D3 approval. Agree the relevant D5 provenance, authority, rights and draft-review contracts before dependent implementation; neither all approximately 25 rules nor unrelated verdict policies need be complete first.
+The following original checklist is retained as the registry-slice acceptance contract. Merged PR #4/#5 now supply its synthetic PostgreSQL/read-API/UI subset under the explicitly approved loopback-only exception; authentication, human publication, real-source review and private data remain absent. Do not rebuild that slice. Before broadening exposure or data, close E2/D2/D3 and applicable D5 gates. Neither all approximately 25 rules nor D6/D7 are prerequisites for the existing registry/traversal.
 
 Essential for this first slice:
 
@@ -509,7 +544,7 @@ Essential for this first slice:
 
 Retain private Evidence Vault isolation, untrusted-input controls and provenance from the outset. No private evidence ingestion, model write authority or historical-assessment mutation is introduced. Published-version payloads remain immutable by contract; this slice exposes no publication operation, and implementing publication later requires the existing human-review, authorization, atomicity and history gates.
 
-Implement automated acquisition/parsing, broader ontology/rule coverage, full review/publication UI, Guide V1 content, chunking, embeddings/indexing and local multilingual inference incrementally under their existing E1/E5/E6 and D5-D7 gates. They remain seven-week targets; D6/D7 choices are not prerequisites for this registry/traversal API. The broader proof below retains those later dependencies. This is implementation prioritization only: no code, new decision approval or feature completion is claimed.
+Implement remaining acquisition/parsing, broader ontology/rules, review/publication, guide, chunks/retrieval and local inference incrementally under E1/E5/E6 and D5-D7. Formal ontology/reviewed labels precede Transformer evaluation/fine-tuning on the separate research track above. This update supplies no new implementation or completed feature gate; the later RAG proof retains its own prerequisites.
 
 ### Later Local RAG Proof
 
@@ -523,7 +558,7 @@ Acceptance evidence must contain actual code revision/manifests/commands, record
 
 ## Acceptance and negative test work package
 
-The `KB-*` labels below are **local design scenario labels**, not new milestones, approved test IDs or existing scripts. Implemented tests must map to the existing VFY/SEC/ABUSE records and retain actual evidence under Milestone Traceability. All scenarios here are planned, NOT RUN; source/domain/language review is also pending. Thresholds require D5-D7 approval before testing.
+The `KB-*` labels below are **local design scenario labels**, not new milestones or claims of full script coverage. Existing tests cover only the bounded synthetic subset; map those real files/historical reports through Milestone Traceability. The complete scenarios and source/domain/language reviews remain pending; no test pass is established by this documentation review. Thresholds require approval before benchmark evaluation.
 
 | Scenario | Expected normal, boundary, failure or denial behavior | Existing traceability |
 | --- | --- | --- |
@@ -550,17 +585,18 @@ Evidence records require scenario/requirement IDs, revision/environment/configur
 
 | Existing gate/issue | Unresolved evidence and next action |
 | --- | --- |
-| D1-D3 | Approve concrete language/tooling/test baseline, sessions/provisioning and tenant integrity/isolation; this ontology does not select an ORM, RLS or package version. |
+| D1-D3 | Preserve approved backend/frontend tooling and the implemented synthetic schema; close remaining profile/session/provisioning, tenant and administration contracts. No new ORM/RLS or package choice is made here. |
 | D4 | Choose storage/scanning/temporary-artifact/rights-removal/retention, secrets/key access and consistent backup/restore controls before applicable files/private data. |
 | D5 | Assign curator, independent peer/domain/rights reviewers and publisher; resolve source access, selected exemplar classification, authority/scope and exact mappings. Approve predicate/condition semantics, blocker/expiry policies only for affected rules, guide branches, freshness and publication permissions. |
 | D6 | Agree representative permitted corpus and labels, compare local parsers/chunk/overlap strategies/embeddings/stores including candidate pgvector; approve configuration/thresholds and recovery model before dependent build. |
 | D7 | Inventory actual hardware; evaluate candidate Ollama/local artifacts and alternatives, support-verification approach, all three languages and egress/resource limits. Record results and choice; failed local-LLM targets require an owner-reviewed trade-off. |
 | D8 | Obtain rubric/template, agreed denominator/weights and acceptance evidence; documentation/source-rule count cannot establish achieved 30%. |
-| Source/reviewer blockers | FDA pilot pages inaccessible in this session; Pakistan authoritative passages, ISO authorized references/rights, later research papers and named language/domain reviewers remain unverified/unassigned. Continue independent work, keep affected content pending. |
-| Existing wording/snapshot issues | Preserve proposal 2.1/2.0 discrepancy, dated Project Status snapshot and older optional-LLM comparisons; seek separately scoped corrections rather than editing those files here. |
+| Source/reviewer blockers | All four collection/Gemini-assisted source-checking streams are owner-reported complete, with external reports and JSON/CSV findings not imported or inspected here. Reconcile corrections/duplicates/overlaps and retain source/rights/human-review evidence before a unified release or regulatory KB ingestion. The 2026-11-13 pilot access failure remains historical, not a claim that current research lacks sources. |
+| Formal ontology/training | Review OWL/PostgreSQL artifact mapping, optional SPARQL execution, annotation/adjudication/rights/splits and exact Transformer task/model/evaluation/resource protocol before dependent coding. See ONTOLOGY-TRAINING; receipt does not close D5. |
+| Existing wording/snapshot issues | Project Status/Decision Log supersede old no-code/pending-external wording. Actual working V2.1 DOCX alignment is authorized; the retained “Executive decisions carried into Version 2.0” heading still requires historical clarification. |
 
-**Recommended first implementation task: the minimal versioned FDA source-registry and ontology-traversal API/read-only UI slice above, after its D1-D3/E2 and relevant D5 contracts are approved.** Use synthetic non-regulatory rule fixtures while regulatory approval is pending. In parallel, restore official-source access, capture the five pilot locators including the distinct LRW/GEN/HTD entries, review concrete product applicability and prepare two or three DRAFT mappings plus a conditional guide-step example for human review. Keep D6-D7 benchmarks and the later RAG proof as separate increments; this recommendation authorizes no coding or changes to other files in the current documentation task.
+**Recommended next task: approve authentication/authorization, tenant/admin and onboarding/policy contracts, then a bounded two-factory secure profile slice.** Preserve the working synthetic registry/Explorer. In parallel, plan reconciliation of all four external datasets and formal ontology/annotations, retaining original-source and product-specific review, including distinct LRW/GEN/HTD locators. Draft mappings/guide examples are not approved rules; training follows reviewed-label sufficiency/protocol approval, while D6-D7 RAG benchmarks remain separate. No coding or research-file import is authorized by this review.
 
-Extend later through stable source/rule/concept/guide identities and immutable dependency manifests. M7 batch/provider evidence, M8 CAPA, M9/M10 time/fix planning, M11 OCR, M12 buyer NLP, M13 audits, M14 roadmaps, M6/M16/M17 reports/gating and advanced M15 factory-context retrieval each require their own authorized contracts and tests. Avoid building those workflows, private vector corpora or a graph platform now. No external General AI Assistant, official filing, approval, certification, ERP expansion or automated F18 monitoring is introduced.
+Extend later through stable identities and immutable manifests. M7 batch/provider evidence, M8 CAPA, M9/M10 time/fix planning, M11 OCR, M12 buyer NLP, M13 audits, M14 roadmaps, M6/M16/M17 reports/gating and advanced M15 retrieval retain their authorized contracts/tests. External assistant scope is separate, with no KB/private-data connector or local fallback; it is not implemented here. Official filing/approval/certification, ERP expansion and automated F18 monitoring remain excluded/deferred.
 
-This sprint ends at design/research readiness for owner review. No code, migrations, packages, selected architecture decision, source-verified rule or test pass is established by this document.
+This update ends at documentation/research planning for owner review. Existing merged code and scoped approvals are acknowledged; no new code, migration, package, trained model, approved regulatory rule or test pass is established by this update.

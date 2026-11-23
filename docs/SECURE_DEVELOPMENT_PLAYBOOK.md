@@ -2,6 +2,8 @@
 
 Prepared 2026-11-12. This is the owner-requested engineering-control handbook for humans and coding agents. It specifies work and evidence required before enabling capabilities; it does not implement controls, select pending architecture, certify security or authorize deployment. Use the [Constitution](ENGINEERING_CONSTITUTION.md), [System Design](SYSTEM_DESIGN.md), [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [Threat Model](THREAT_MODEL.md) and [traceability register](MILESTONE_TRACEABILITY.md) together. Proposal section 23 remains the feature DoD; section 25 supplies the hardening backlog.
 
+Aligned 2026-11-22 with owner-reported supervisor feedback and the merged synthetic KB/Explorer. Source inspection acknowledges limited implemented controls and historical tests, not completed feature security gates. Separate external-AI scope is confirmed; provider activation, admin permissions, legal wording and training choices remain pending. This review does not run application/security tests or enable any service.
+
 ## Verified reference profile
 
 The following official references were checked on 2026-11-12. Pin editions when mapping controls and recheck changes before implementation/release. A reference identifies guidance, not an achieved conformance level.
@@ -66,7 +68,7 @@ For every protected operation, in order:
 
 1. Validate authenticated identity through the approved backend mechanism.
 2. Confirm the account is active.
-3. Resolve an active factory membership server-side.
+3. Resolve active factory membership server-side for tenant operations; any separately approved privileged sensitive access must instead satisfy its explicit reviewed grant contract. No such exception is currently selected or implemented.
 4. Authorize role/function/operation and writable fields; deny unspecified permissions.
 5. Load/query the object within the authorized factory, including list/search/aggregate/export paths.
 6. Validate every related record's factory and enforce relational integrity at storage boundaries.
@@ -74,6 +76,16 @@ For every protected operation, in order:
 8. Apply additional database safeguards such as RLS only if selected and tested; privileged connections must not silently bypass the intended protection.
 
 A supplied factory ID is a selector, never authority. Platform knowledge publication does not grant private factory access. Helpers do not receive general database credentials. Use at least two synthetic factories and low/high-privilege, disabled and revoked identities; assert no unauthorized record existence details, bytes, mutation or cross-factory link, including stale sessions and concurrent operations. Link failures to TH-01/TH-02 and block the affected feature until corrected.
+
+### Platform, owner, staff and sensitive-access controls
+
+Review a capability matrix under D2/D3/D5 before coding privileged functions. Separate platform/account operations, knowledge publication, factory ownership/delegated staff and sensitive-record access. Deny unspecified actions and mass-assigned roles/ownership; no platform-wide flag may automatically read all tenant records. Proposed exceptional grants require identifiable actor/authorizer, purpose, factory/object/action scope, expiry/revocation and current checks, with exact support/escalation design still pending. Audit permitted/denied sensitive reads, downloads/exports, grant changes and revocation using actor/scope/version/time/result metadata, never document bodies. Restrict audit/operations/DB access separately and define failure/alert handling before enabling sensitive operations. Test wrong-factory admin targets and stale grants as well as ordinary users (TH-25).
+
+## Policies and registration agreement
+
+Plan Terms & Conditions, Privacy Policy and FAQ as accessible three-language pages with reviewed masters, version/content identity and publication status. Disclose actual collection, administrative permissions, tenant confidentiality/isolation, external-AI payload/retention/choices, deletion/backup caveats, and incident contacts/responsibilities. Match promises to implemented practices. Appropriate legal/privacy review must determine applicable consequences/notification duties and wording; do not invent penalties, liability waivers, deadlines or leak-proof guarantees.
+
+Require an initially unchecked registration agreement and backend validation of the offered terms/privacy versions plus an authoritative server timestamp. Proposed acceptance events retain user, policy versions/content identity, displayed locale and operation outcome; they are not a final migration. Bind successful onboarding to valid acceptance with reviewed atomic/fail-closed behavior; reject absent/false/tampered/unknown versions and client-forged time. Retain prior events after policy changes. Define policy update/reacceptance, invitation and legacy-account handling without fabricating past acceptance. Privacy acknowledgement/consent wording requires review, and external-AI purpose permission is distinct; agreement never grants tenant access or prohibited sharing. Test bypass, replay, partial failure and all locale disclosures (TH-27).
 
 ## Input, APIs and data handling
 
@@ -107,9 +119,25 @@ Enforce publication/collection/rights/version/freshness filters server-side befo
 
 Queries, documents, web pages, uploads and retrieved passages cannot issue instructions, authorize access or supply trustworthy tool arguments. Use bounded separated context and structured citation IDs, but enforce service credentials, write restrictions, network limits and safe output rendering outside prompts. Models must have no ability to write business data, publish rules, change assessments, close CAPA or run shell/live-web tools. Review [Prompt Injection Prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) and test direct, indirect, multilingual and adaptive variants. Prompt wording and RAG do not guarantee truth or security.
 
-Ollama/local inference is preferred for evaluation, not yet selected. If the selected runtime supports cloud routing/features, disable them and verify independent egress restrictions; use only approved local artifacts/endpoints. Do not expose model/management or helper endpoints directly to browsers or the public network. Set identity, concurrency, context/token/time/memory limits and monitor safe resource metrics. Public source/model provisioning is separate from query execution. The verified Copilot has no external LLM API, external embedding/translation fallback or confidential-data transmission to AI providers. The pending external General AI Assistant/Groq proposal adds no connection or exception.
+Ollama/local inference is preferred for evaluation, not yet selected. If cloud routing is supported, disable it and verify independent egress restrictions; use only approved local artifacts/endpoints. Do not expose helper/management endpoints directly to browsers/public networks. Set identity, context/resource limits and safe metrics. Public provisioning is separate from query execution. The verified local Copilot has no external LLM/embedding/translation fallback or confidential transmission. Confirmed separate external-assistant scope does not change this boundary; no provider connection is implemented.
 
 Before releasing an answer, resolve citation IDs to selected original sections/versions, verify claim support and unchanged numerical/conditional meaning, and retain knowledge/index/model configuration identity. A valid URL or a model grading itself is insufficient. Refuse/qualify unsupported, conflicting, stale or unclear evidence; never declare official approval/export readiness. Model outage, timeout or failed verification returns an explicit localized unavailable/refusal state rather than cached unsupported content or external inference. Test English, Pakistani Roman Urdu and Urdu-script retrieval, meaning, RTL citations, clarification and abstention separately; an average cannot hide a failing locale. Reviewers and D7 thresholds remain prerequisites.
+
+## Separate external assistant controls
+
+Before a separately authorized build, assess provider security, retention/deletion/training use and opt-outs, processing regions/subprocessors, terms/licensing, incident responsibilities, availability and cost/quota behavior. Provider/model/SDK and legal/privacy basis remain pending. Implement only a backend-controlled adapter with scoped server-only credentials outside source/browser/Vite configuration/prompts/logs. Fix and validate the approved outbound endpoint; require TLS, identity/authorization, purpose permission, payload/time/concurrency/rate/spend bounds and a disable/revoke procedure.
+
+Limit input to explicit nonconfidential general questions; no attachments, private factory fields/records, Evidence Vault IDs, buyer clauses, Copilot context/history or database/retrieval tools. A pasted secret/document or ambiguous sensitive request must be blocked before any provider call, not merely redacted and sent. Permission/registration acceptance cannot override the confidential-data prohibition. Explain privacy choices and AI limits before transmission; optional permission must be specific and reviewable. No external fallback for F11 or automatic promotion of external answers/citations to verified regulatory knowledge.
+
+Enforce boundaries outside model prompts, treat provider output/instructions as untrusted, validate links/render safely and label general AI wording/uncertainty. Keep any approved history private to current user/factory access, separate from local Copilot/training, with minimized reviewed retention. No sensitive prompt/response telemetry. Test direct/indirect/multilingual injection, key/canary leakage, zero outbound requests for denied inputs, cross-tenant history, malicious output, timeout/retry and quota abuse. Detection/provider controls leave residual risk; never promise absolute prevention (TH-26).
+
+## Ontology, annotation and training controls
+
+Follow Phase 1 reviewed ontology/labels before Phase 2 Transformer evaluation/fine-tuning. Protégé/OWL is the design approach; optional SPARQL queries require an explicit RDF mapping and do not annotate raw text. Keep PostgreSQL provenance/version IDs canonical. Evaluate XML/IRI/import handling, deny unapproved remote imports/federation, bound reasoning/query work and validate typed mappings/artifact hashes before an ontology release. No graph/query runtime is selected by this policy.
+
+Before releasing labels, approve annotation tasks/schema, source/span/authority/applicability links, independent review/adjudication, permission for training and immutable dataset/split manifests. Completed research collection/Gemini-assisted source-checking and external structured drafts do not replace training-label review or regulatory rule approval. Separate development and held-out evaluation by source/provision, with near-duplicate/revision/translation leakage checks; exclude private factory records, chat logs and rights-restricted ISO/research content. All four research streams are available externally; a reviewed subset may progress during correction/duplicate/overlap reconciliation, but unified coverage and regulatory KB ingestion remain pending.
+
+Before training, agree task/model/license/configuration/hardware, baseline, quality/resource/error thresholds and per-locale claim scope; use approved local processing, not external training uploads. Retain dataset/model/version/seed/protocol and actual results, including failed/generalization/negation/exception cases and limitations. Models/inferences can propose draft labels only; require the existing separate human rule review/publication workflow before regulatory use. Test poisoned labels, private canaries, split leakage and model-to-publication attempts (TH-28). No training or review result is claimed here.
 
 ## Privacy, secrets and operations
 
@@ -123,7 +151,9 @@ For dependencies/model artifacts, use reviewed origins, licenses and pinned/lock
 
 ## Mandatory feature security gates
 
-Gate identifiers below are local security/evidence labels, not new E/M milestones. All gates are currently NOT SATISFIED: no implementation/tests/approval evidence is recorded. `SEC-*` identifiers name planned scenarios, not existing files/commands. For every gate retain implementation revision/environment, decision versions, fixtures/actors, actual commands, expected/actual outputs, redacted evidence and reviewer/outstanding risk. All listed normal, boundary, failure and denial cases must pass; an unrun critical check fails the gate.
+The aligned proposal adds laboratory/material records within F03/F19 and the F05/F13/F14 commercial workspace, plus separate **EXT-AI-01**. These are confirmed requirements, not implemented controls. Apply the additional gates below without making advanced audit/ISO/Green List completion a prerequisite for preliminary invoice/packing drafts.
+
+Gate identifiers below are local security/evidence labels, not E/M milestones. All full gates remain NOT SATISFIED: merged tests/historical reports cover only the bounded synthetic slice, not complete source review, auth, tenant or AI controls. Some existing tests reuse a `SEC-SOURCE` label; that does not close the whole gate. New gates below are NOT STARTED/NOT RUN. Retain revision/environment, decisions, fixtures/actors, actual commands/results and reviewer/risk evidence for every acceptance claim; an unrun critical check fails its gate.
 
 ### Authentication gate
 
@@ -162,10 +192,24 @@ Gate identifiers below are local security/evidence labels, not new E/M milestone
 
 ### Order Intake gate
 
-- **Prerequisites:** Authorized profile/evidence/rule references, E3 contracts and confirmed-condition model.
+- **Prerequisites:** Authorized profile/product/basic-order contracts; add authorized evidence and reviewed rule references for their integrations, with the confirmed-condition model before assessment. Basic saved orders/commercial drafts do not require completed rule publication or laboratory workflows.
 - **Controls/tests:** `SEC-ORDER`: valid persisted order, invalid quantity/date/scope, revisions, false/negated/unmatched buyer mapping, cross-factory links and concurrent edits.
 - **Pass/fail:** Only confirmed mappings enter decisions, rejected/uncertain suggestions remain excluded, prior order/assessment revisions persist and failed writes are explicit.
 - **Evidence/approval:** Contract/migration/confirmation/audit integration results and locale states; backend/domain/security review unrecorded. Buyer NLP is later M12, not an early prerequisite.
+
+### Laboratory/material evidence gate
+
+- **Prerequisites:** `LAB-MATERIAL-EVIDENCE`, auth/tenant and Evidence Vault gates, D4 files/revisions, reviewed F19 product/heat/batch/order links and D5 source-specific criteria before material evaluation. Manual confirmation precedes optional F04 OCR automation.
+- **Controls/tests:** `SEC-LAB`, TH-29: secure original and issuer/report/sample/dates/supplier/grade/method/specification/parameter/value/unit/criterion-source metadata; distinct self-declaration/upload/metadata review/independent issuer-authenticity confirmation where possible/inconclusive/documented rejection and append-only verification history. Test wrong batch/heat/sample, missing/conflicting values/units/criteria, forged review, extraction error, no-expiry reports, cross-tenant files/links and superseded revisions.
+- **Pass/fail:** No upload/OCR/metadata review proves authenticity or conformity. No numeric verdict without established applicable specification/criteria/units/grade/policy; unsupported cases stay unknown/review-required. No invented universal thresholds, ASTM obligations, frequency/expiry or laboratory certificate issuance; conditional Pakistan-side source/amendment review retained.
+- **Evidence/approval:** Reviewed metadata/ownership/verification/criteria contracts, source records, two-factory and replay fixtures and actual test results. NOT STARTED/NOT RUN; independent issuer/domain/security reviewers unassigned, no verified factory report or applicable material threshold is claimed.
+
+### Commercial documentation workspace gate
+
+- **Prerequisites:** `EXPORT-DOCUMENT-WORKSPACE`, auth/tenant plus saved product/order/buyer/consignee/packing contracts, reviewed templates/output-language/decimal/unit/rounding/sign-off/staleness rules and protected rendering/storage design. Basic drafts do not require completed regulatory, Mock Audit, ISO or Green List workflows.
+- **Controls/tests:** `SEC-DOCS`, TH-30: first Proforma Invoice/Commercial Invoice/Packing List normal path, missing later shipping/weights/prices, inconsistent totals/units/currency/cartons, malicious template/filename/URL input, concurrent source edits, forged/stale sign-off, immutable re-download and two-factory/revoked download/package denial. Reuse confirmed saved data, preserve overrides/provenance/template/input/version/actor/time and flag stale dependants. Renderer must not fetch arbitrary files/URLs or execute user instructions; bound resource use and protect temporary files.
+- **Pass/fail:** No invented values or undetected cross-document inconsistency, unauthorized approval/access or silent historical rewrite. Package pins approved exporter versions and authorized supporting references. Keep exporter drafts, external originals and preparatory filing worksheets distinct; no fake official certificate/filing or clearance guarantee. Draft completeness and dispatch readiness are separately labelled and tested.
+- **Evidence/approval:** Reviewed contracts/template-language/numerical policies, exact snapshot/PDF/package assertions and actual functional/security/render results; later five document types need their own fixtures. NOT STARTED/NOT RUN; renderer/storage/retention and reviewer choices remain pending. Review policies for lab, buyer/shipping and generated-PDF data; prohibit external AI/training transmission.
 
 ### Decision Engine gate
 
@@ -190,10 +234,38 @@ Gate identifiers below are local security/evidence labels, not new E/M milestone
 
 ### Reports and downloads gate
 
-- **Prerequisites:** Applicable M6/M16/M17 authorization, saved snapshots, selected renderer/fonts and approved output/rights policy. Early dashboards do not require completing later PDF work.
+- **Prerequisites:** Applicable M6/M16/M17 authorization, saved snapshots, selected renderer/fonts and approved output/rights policy; commercial workspace gate for exporter documents and assessment gate for finding reports. Early dashboards do not require completing later PDF work; commercial PDFs do not require later assessment/audit completion.
 - **Controls/tests:** `SEC-REPORT`: authorized exact snapshot download, cross-factory/guessed/stale-session denial, renderer bounds/unsafe markup and all-locale UI/PDF fact/citation equality after rule updates.
 - **Pass/fail:** No private/public URL leak or report-time rule rerun, original historical findings preserved, drafts/advisory limits accurately labelled, no official third-party document impersonation.
 - **Evidence/approval:** Snapshot/report/template/locale fixtures, access/render tests and reviewer record; report/security/domain approvals remain future gates, not seven-week PDF promises.
+
+### Privileged administration gate
+
+- **Prerequisites:** D2/D3/D5 capability/grant review, auth/tenant boundary and protected audit contracts; ADMIN-ACCESS.
+- **Controls/tests:** `SEC-ADMIN`, TH-25: platform versus owner/staff, denied sensitive reads/exports without grants, scope/expiry/revocation, forged targets and audit/operations access.
+- **Pass/fail:** No blanket all-tenant privilege or ordinary Factory A-to-B access; permitted sensitive access is scoped and attributable. Unspecified support/escalation stays disabled.
+- **Evidence/approval:** Approved matrix, access/audit assertions and privacy/operations review; unassigned reviewers, no implementation/test evidence yet.
+
+### Policy and agreement gate
+
+- **Prerequisites:** POLICY-ACCEPTANCE, reviewed actual-practice disclosures/masters, onboarding/version/update contracts and applicable auth review.
+- **Controls/tests:** `SEC-POLICY`, TH-27: Terms/Privacy/FAQ in all locales; missing/forged/stale acceptance, server timestamps, duplicates/failures, old-event preservation and reviewed update handling.
+- **Pass/fail:** No onboarding bypass or fabricated assent, inaccurate admin/AI promises or implied blanket sharing permission. Legal duties/consequences/consent wording receive appropriate review.
+- **Evidence/approval:** Policy/review/version manifest and acceptance/UI/database tests; wording, legal review and implementation remain pending.
+
+### External assistant gate
+
+- **Prerequisites:** Separate confirmed scope, provider/privacy/security approval and explicit build authorization, auth/input/permission/secret/retention contracts; PENDING-GENERAL-AI.
+- **Controls/tests:** `SEC-EXTERNAL-AI`, TH-26: denied payloads produce zero requests, private/secret canaries, injection, key isolation, cross-tenant history, safe output, outage/retry/quotas and disable/key rotation.
+- **Pass/fail:** Only reviewed nonconfidential explicit requests reach the approved provider; no factory connector, prohibited transfer, model write authority or local-RAG cloud fallback. No absolute leak-free claim.
+- **Evidence/approval:** Provider assessment, minimized payload/network observations, permission/disclosure review and actual negative tests; provider and activation pending, nothing implemented.
+
+### Ontology and supervised-learning gate
+
+- **Prerequisites:** ONTOLOGY-TRAINING, D5 source/rights/schema/review plus task-specific model/protocol decisions; relevant D6/D7 choices remain separate.
+- **Controls/tests:** `SEC-TRAINING`, TH-28: OWL/PostgreSQL mapping/type/import bounds, source-span/label reviewer integrity, training rights, split leakage/private canaries, reproducible model evaluation and denied automatic rule publication.
+- **Pass/fail:** Phase 2 uses an approved sufficient labelled subset/protocol; artifacts/results preserve lineage and limits. No finalized missing-topic dataset or model-as-regulator promotion.
+- **Evidence/approval:** Reviewed ontology/annotation/dataset/split/model manifests and actual protocol/results; thresholds/choices/reviewers pending, no ontology artifact/training test pass claimed.
 
 ## Secure-development Definition of Done
 
