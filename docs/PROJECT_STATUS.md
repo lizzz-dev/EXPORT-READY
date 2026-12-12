@@ -1,5 +1,63 @@
 # ExportReady Project Status
 
+Current status reviewed 2026-12-12, Asia/Karachi, for owner-authorized Sprint 1C controlled Git preservation. **Technical closure: PASS WITH LIMITATIONS.** This supersedes the current-state claims in the preserved 2026-11-22 snapshot below; product scope, architecture and unresolved D1-D8 decisions remain unchanged. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md) and [Milestone Traceability](MILESTONE_TRACEABILITY.md) before selecting subsequent work.
+
+## Current repository and technical closure
+
+- Authorized branch: `feat/regulatory-ontology-foundation`, from PR #6 merge `611a5186e7db65742a8ae22d1571decfde08dc58`. Controlled preservation records are `ab59f34` (consolidation/quality gates) and `0b791c7` (correction overlays). The status refresh is a separate commit; Git history and the preservation report identify the final branch and PR state. No merge or deployment is part of this closure.
+- Sprint 1A offline consolidation and Sprint 1B quality-gate hardening are technically complete within their bounded research-tool scope. The tools preserve original records, citations, metadata, review strings and hashes, classify warnings and rank possible overlaps without automatic legal resolution. See [consolidator operation and limits](../backend/RESEARCH_CONSOLIDATOR.md).
+- Sprint 1C reconciliation/correction implementation is technically closed with documented regulatory limitations. The hash-bound [correction tool](../backend/RESEARCH_CORRECTIONS.md) separates current draft amendments, held assertions and historical originals. It does not approve rules, fetch sources, ingest the research into PostgreSQL or publish retrieval content.
+- Existing PostgreSQL/Express synthetic read APIs and the three-language React Knowledge Explorer remain intact. Authentication, tenant/private-data workflows, deterministic assessments, approved regulatory ingestion, local RAG, external AI, formal OWL/SPARQL and training remain unimplemented. No full E0-E7/M0-M17 checkpoint or official implementation percentage is declared complete.
+
+## Current research status and remaining review gates
+
+All four research collection/Gemini-assisted source-checking streams are complete. Their original reports and JSON/CSV datasets remain external: IA76-01 **10**, CLS **9**, QMS **8**, REG **15**. The corrected external release retains **42 unique DRAFT research findings**, not 42 finalized or executable regulatory requirements.
+
+| Technical result | Remaining boundary |
+| --- | --- |
+| Consolidated and corrected external JSON/CSV releases exist; original records and provenance are preserved. | No real research dataset has been imported into the application KB or committed as a fixture. |
+| Ten correction dispositions: RC-01/03/04 `APPLIED_DRAFT`; RC-02/05/06/07/08/09/10 `PARTIAL_DRAFT_UNRESOLVED`. | These are draft-edit dispositions, not independent regulatory approval. |
+| 108 affected-field dispositions: 29 replacements and 79 held dependent fields. | Held text cannot become an active conclusion; selective source, applicability and translation review remains necessary. |
+| Eleven unresolved questions and two unresolved QSR/QMSR overlap pairs are retained. | Pairs: `IA76-01-006` / `QMS-007` and `IA76-01-007` / `QMS-007`. No authoritative crosswalk or automatic audit equivalence is established. |
+| Historical sources, reference normalization and access/capture failures are recorded. | Canonical citation identity does not prove successful durable capture, source currency, original version or historical access. |
+| Approved/executable regulatory rules: zero. | Independent regulatory and translation approval remains pending, including source/ISO rights and per-product/actor/jurisdiction applicability. |
+
+The eleven open question IDs remain `ACTIVE-ALERT-CROSSWALK`, `PRODUCT-CODE-AND-SKU`, `ORIGINAL-SOURCE-VERSIONS`, `MATERIAL-COVERAGE`, `LANGUAGE-REVIEW`, `ISO-RIGHTS`, `UDI-AND-LABEL-DETAIL`, `PAKISTAN-CURRENT-LAW`, `FEE-ELIGIBILITY`, `OWN-OPERATIONS` and `COVERAGE-AND-ATOMIZATION`. Corrected wording does not close them. Approximately 25 verified rules remains a research target, not a quota or coverage/training-sufficiency measure.
+
+## Current evidence and external artifact recovery
+
+The owner accepted the 2026-12-10 environment verification: backend build and **63 backend tests passed** (32 consolidator, 17 correction, 14 PostgreSQL/API); frontend build and **13 browser tests passed**. Retained database preservation passed with 12 KB tables and 24 immutability triggers intact, and no real regulatory publication. These are prior executed results, not tests rerun during this closure. The preservation preflight/current checks matched all 62 repository hashes against that evidence; the prior environment report records 266 earlier protected-file hash matches.
+
+The evidence package is `D:\fyp\exportready-environment-verification-20261210-534fa702`. Its original `evidence-manifest.json` has an invalid empty-file self-hash. The separately created `EVIDENCE_INTEGRITY_ADDENDUM_20261212.json` records the original manifest's actual SHA-256 and verifies all 13 other evidence payload hashes; it does not hash itself. Original logs and historical evidence remain unchanged.
+
+Independent backup is **pending**, not established by these D: working copies. Preserve all six directories under `D:\fyp\` together with manifests, originals, input snapshots and reproduction recipes:
+
+| Directory | Preserved purpose |
+| --- | --- |
+| `fda websites` | Original research reports and four JSON/CSV pairs. |
+| `exportready-research-quality-gate-20261124-final` | Accepted consolidation, originals and quality diagnostics. |
+| `exportready-reconciliation-sprint-1c-20261207` | Reconciliation, source review/capture records and provisional mapping. |
+| `exportready-research-sprint-1c-corrected` | Corrected drafts, overlay, questions and preserved inputs. |
+| `exportready-sprint1c-correction-validation-20261210` | Validation baseline, relocated recipe and reproducibility evidence. |
+| `exportready-environment-verification-20261210-534fa702` | Accepted application/database checks, logs and integrity addendum. |
+
+Git preserves the reusable implementation and documentation; external inputs/overlays are also needed to reproduce the real research release. The historical C: temporary baseline remains absent, as previously documented; retained D: artifacts and available hashes support the accepted verification. Independent backup and recovery validation require a separately approved destination/process; no research transfer or backup was performed by this closure task.
+
+Docker engine-management API timeouts remain a deferred infrastructure limitation. Direct PostgreSQL connectivity and application workflows passed the accepted verification. No Docker restart, reset, relocation or new infrastructure investigation occurred here.
+
+## Next bounded milestone
+
+**Sprint 1D: Regulatory Requirements Register** is the next research milestone under E1/D5, after owner authorization of its bounded task. It has **not started**. Use the corrected draft release and preserved provenance to prepare reviewable atomic candidate requirements, applicability and explicit holds; do not import drafts as approved rules or silently settle the eleven questions, two pairs or 79 held fields. This sprint label does not replace E0-E7/M0-M17 or close D5.
+
+Formal Protégé/OWL implementation, formal Transformer annotation and training-dataset preparation, evaluation/fine-tuning and regulatory KB ingestion have not started. Preserve the approved ontology-and-human-reviewed-labels-before-Transformer sequence. Independent auth/tenant/policy work retains its existing prerequisites and scope; this closure does not begin Sprint 1D, select tooling or authorize a new application build.
+
+## Historical snapshot: 2026-11-22
+
+The following original snapshot is retained as a historical record. Its branch, next-task, pending-consolidation and test-count statements describe that date, not the current status above.
+
+<details>
+<summary>Preserved 2026-11-22 repository and planning snapshot</summary>
+
 Last repository inspection: 2026-11-22, Asia/Karachi. This documentation review checks source structure and Git history, not a running deployment or a fresh application test pass. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [backend instructions](../backend/README.md) and [frontend/joint run instructions](../frontend/README.md) before selecting work.
 
 ## Repository and delivery state
@@ -102,3 +160,5 @@ Owner reviews this documentation diff, assigns reviewers and approves the next b
 ## End-of-task update template
 
 Record: verification date/timezone; branch/HEAD and complete status; authorized task/files; decisions changed with authority; documentation completed versus code implemented, tests actually run and deployment evidence; requirement/test IDs and real evidence locations; failed/skipped checks with reasons; remaining blockers/owners; and the next authorized/recommended action. Preserve prior evidence references and explicitly mark unknown or unreviewed claims. Never store credentials or private factory content in this status summary.
+
+</details>
