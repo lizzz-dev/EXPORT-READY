@@ -12,7 +12,9 @@
     "db:seed": "node --env-file=../.env dist/scripts/database.js seed",
     "db:reader": "node --env-file=../.env dist/scripts/database.js reader",
     "test": "npm run build && node --env-file=../.env --test --test-concurrency=1 dist/test/*.test.js",
-    "check": "npm run build"
+    "check": "npm run build",
+    "research:consolidate": "node dist/scripts/consolidate-research.js",
+    "test:research": "npm run build && node --test dist/test/research.test.js"
   },
   "dependencies": { "express": "5.3.0", "pg": "8.23.1" },
   "devDependencies": {
