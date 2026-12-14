@@ -1,5 +1,62 @@
 # ExportReady Project Status
 
+Current status reviewed **2026-12-14, Asia/Karachi**, for owner-authorized Sprint 1D controlled Git preservation. **Technical closure: PASS WITH LIMITATIONS.** This supersedes current-state claims in the historical snapshots below; approved feature scope, architecture and unresolved D1-D8 gates remain unchanged. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [Milestone Traceability](MILESTONE_TRACEABILITY.md) and the [Pending Verification Register](PENDING_VERIFICATION_REGISTER.md) before subsequent work.
+
+## Current repository and technical closure
+
+- Authorized branch: `feat/regulatory-requirements-register`, based on PR #7 merge `7f151008e9a2bc014b796951f407057abaab5346`. Implementation commit: `4d847fe8f553cb8080f910e5bee32d3ac170f15f`. Documentation preservation is a separate commit; Git history identifies the final revision and PR state. No merge or deployment is part of this closure.
+- Sprint 1A consolidation, Sprint 1B quality hardening, Sprint 1C draft correction and Sprint 1D offline register generation/validation are technically complete within their bounded research scope. See [consolidator](../backend/RESEARCH_CONSOLIDATOR.md), [corrections](../backend/RESEARCH_CORRECTIONS.md) and [register methodology and operation](../backend/REGULATORY_REQUIREMENTS_REGISTER.md). All real research inputs, authoring recipes, source captures and generated outputs remain outside Git.
+- Requirements extraction methodology is completed and preserved with the register. Formal Transformer annotation methodology, entity/relation annotations, training-dataset preparation and fine-tuning have **not started**; extraction methodology is not an annotation protocol.
+- The synthetic PostgreSQL/Express read APIs and three-language React Explorer remain intact. Authentication, tenant/private-data workflows, approved regulatory ingestion, executable assessments, local RAG, external AI and formal OWL/SPARQL remain unimplemented. No full E0-E7/M0-M17 checkpoint or implementation percentage is declared complete.
+
+## Current research status and remaining review gates
+
+All four research collection/Gemini-assisted source-checking streams are complete: IA76-01 **10**, CLS **9**, QMS **8**, REG **15**. Original reports and JSON/CSV pairs remain external. The corrected release retains **42 unique DRAFT findings**; Sprint 1D maps them to **73 draft regulatory knowledge items**, not 73 approved legal requirements.
+
+| Accepted technical result | Remaining boundary |
+| --- | --- |
+| 73 unique record IDs/semantic keys; 42 finding coverage entries; 31 source identities and 91 valid record-to-passage links. | The independent artifact review passed with limitations; structural consistency is not independent regulatory approval or proof of complete coverage. |
+| 25 obligation candidates: 11 `BINDING_OBLIGATION` and 14 `CONDITIONAL_OBLIGATION`; eight separate `EVIDENCE_REQUIREMENT` candidates. | They remain drafts and cannot execute. They do not establish attainment of the approximately 25 verified-rule target. Other item types retain their authority and normative force. |
+| All 79 held fields have individual review dispositions: 20 supported draft-restoration proposals, 32 qualified rewrites, 23 context-only, two redundant and two unresolved. | Dispositions are AI-assisted review proposals, not automatic resolution or restoration of held source text. Independent source/applicability/translation review and versioned adoption remain necessary. |
+| Ten correction dispositions, eleven questions and both QSR/QMSR overlap pairs remain preserved. | Pairs: `IA76-01-006` / `QMS-007` and `IA76-01-007` / `QMS-007`. No audit equivalence or question closure is inferred. |
+| Source register: 21 text-inspected, six text-inspected with currency limits, two inaccessible, one locator-only and one project reference. | Source origin, passage support, durable capture, amendment currency, actual factory/SKU applicability and legal approval remain separate. |
+| Four supporting-passage improvements are documented for `RR_US_AGENT_CONTACT`, `RR_US_ANNUAL_LISTING`, `RR_US_LABEL_PREUSE` and `RR_US_IMPORT_PRECONDITION`. | The inspected provisions support the current statements; proposed references/qualified wording are in the owner-review addendum and are **not applied** to the immutable register. |
+| Electromed supplemental observation is preserved, including category 79 and the displayed 2026-12-09 publication date. | Dated manufacturer status is not a universal rule, product approval, shipment clearance or permanent exemption. Page/list dates do not establish a substantive guidance amendment. |
+| All 73 items remain DRAFT, non-executable, NOT_APPROVED and publication/approved-retrieval/assessment-disabled. | Independent qualified regulatory and translation approval remains pending. No real research dataset is populated into PostgreSQL or published as approved knowledge. |
+
+The eleven question IDs remain `ACTIVE-ALERT-CROSSWALK`, `PRODUCT-CODE-AND-SKU`, `ORIGINAL-SOURCE-VERSIONS`, `MATERIAL-COVERAGE`, `LANGUAGE-REVIEW`, `ISO-RIGHTS`, `UDI-AND-LABEL-DETAIL`, `PAKISTAN-CURRENT-LAW`, `FEE-ELIGIBILITY`, `OWN-OPERATIONS` and `COVERAGE-AND-ATOMIZATION`. Their details and the two pairs remain in the immutable external question register. The [pending register](PENDING_VERIFICATION_REGISTER.md) tracks closure work without duplicating that detailed regulatory record.
+
+## Current evidence and external artifact recovery
+
+- Accepted Sprint 1D evidence dated **2026-12-13**: backend build and **80 backend tests passed** (17 register tests, 49 consolidation/correction regressions, 14 PostgreSQL/API tests). The six implementation files match the accepted validation hashes, and the prior execution logs match their pinned SHA-256 values.
+- The **13 browser regression tests** and frontend build passed in the earlier **2026-12-10** verification. They were **not rerun in Sprint 1D** or this preservation task.
+- Self-contained replay matched all **54 release files** by relative path, size and SHA-256. The owner reports an independent nine-artifact review PASS WITH LIMITATIONS; the focused owner-review addendum records source-support findings and preservation readiness. These checks do not replace regulatory or translation approval.
+- Prior Sprint 1D tests used their isolated synthetic test database; retained database fingerprints/publication safeguards were unchanged. This closure task performs **no database operation**, test rerun, Docker operation or dataset regeneration.
+
+New external groups below are under the owner's `D:/fyp/` workspace. Counts/sizes and integrity anchors are preservation references, not Git contents or independent backups.
+
+| External directory | Files / bytes | Preserve and recovery anchor |
+| --- | ---: | --- |
+| `exportready-requirements-sprint-1d` | 54 / 5,100,668 | Immutable register, typed exports, methodology, authoring recipe, input snapshots and captures. `preservation-manifest.json`: SHA-256 `b33b0486c7a2cf5c2b26cfaea2bbc062d75fcfc3cd8c3768c733c91cb99ecb9d`. |
+| `exportready-sprint1d-preparation-20261213` | 108 / 7,177,256 | Preparation/source observations, accepted test receipts/logs, baselines and replay. `FINAL_SPRINT_1D_VALIDATION.json`: SHA-256 `b210b6a9d162692a1dc281e597452f46e2029f77872cc34e0f95e7c9018cefbd`. |
+| `exportready-sprint1d-supplement-electromed-20261213` | 4 / 22,697 | Dated FDA observation, excerpt/review and integrity metadata. `integrity-manifest.json`: SHA-256 `c07bc8aee01d3b20cf483f1e43d56ab80df619e58e51fc113c2db74cfc11e401`. |
+| `exportready-sprint1d-owner-review-addendum-20261214` | 3 / 41,107 | Focused addendum, proposed supporting passages and preflight. `integrity-manifest.json`: SHA-256 `d12bb2275b331107c5292fdd56d78b105379e4fdc2bc088836563027e6ac5817`. |
+
+For draft ontology preparation, consume the immutable 73-item register **together with** its source/capture manifest, original corrected/reconciliation provenance, the Electromed observation and the focused addendum. Preserve source/record IDs and review uncertainty. Layer the four passage proposals and dated observations as separate, versioned mapping/review evidence; do not patch or regenerate the original register, captures or manifests. Any adopted correction belongs in a new reviewed artifact/version with links to the original.
+
+The owner reports a separate physical external-drive backup of the pre-Sprint-1D project/research. Its integrity was not independently verified here, and inclusion of these four newer groups is not established. [PV-OPS-001 through PV-OPS-003](PENDING_VERIFICATION_REGISTER.md#infrastructure-and-preservation) track backup verification, additional backup and secure recovery. Preserve the older six research/verification groups listed in the 2026-12-12 snapshot too. No artifact transfer, copy or backup occurs in this task.
+
+## Next bounded milestone
+
+**Sprint 2: bounded draft OWL ontology development** is the next research milestone under E1/ONTOLOGY-TRAINING, using the preserved register and addenda as candidate evidence. Start with a separately authorized scope, traceable source/record mapping, competency questions and explicit uncertainty/review states. The [pending register](PENDING_VERIFICATION_REGISTER.md) distinguishes affected-claim blockers from later publication, SPARQL, training and infrastructure prerequisites. Draft modeling cannot promote unresolved assertions to accepted legal axioms.
+
+Formal OWL implementation, SPARQL execution, formal Transformer annotation methodology/data preparation and training remain **NOT STARTED**. PostgreSQL remains the application datastore; no new graph store, reasoner, Python environment, model or dependency is selected here. D5/publication and D1-D8 gates remain open as applicable; independent auth/tenant/policy work retains its own prerequisites. This closure does not begin Sprint 2 or authorize a database import.
+
+## Historical snapshot: 2026-12-12 Sprint 1C closure
+
+<details>
+<summary>Preserved pre-Sprint-1D status and recovery evidence; not current execution status</summary>
+
 Current status reviewed 2026-12-12, Asia/Karachi, for owner-authorized Sprint 1C controlled Git preservation. **Technical closure: PASS WITH LIMITATIONS.** This supersedes the current-state claims in the preserved 2026-11-22 snapshot below; product scope, architecture and unresolved D1-D8 decisions remain unchanged. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md) and [Milestone Traceability](MILESTONE_TRACEABILITY.md) before selecting subsequent work.
 
 ## Current repository and technical closure
@@ -50,6 +107,9 @@ Docker engine-management API timeouts remain a deferred infrastructure limitatio
 **Sprint 1D: Regulatory Requirements Register** is the next research milestone under E1/D5, after owner authorization of its bounded task. It has **not started**. Use the corrected draft release and preserved provenance to prepare reviewable atomic candidate requirements, applicability and explicit holds; do not import drafts as approved rules or silently settle the eleven questions, two pairs or 79 held fields. This sprint label does not replace E0-E7/M0-M17 or close D5.
 
 Formal Protégé/OWL implementation, formal Transformer annotation and training-dataset preparation, evaluation/fine-tuning and regulatory KB ingestion have not started. Preserve the approved ontology-and-human-reviewed-labels-before-Transformer sequence. Independent auth/tenant/policy work retains its existing prerequisites and scope; this closure does not begin Sprint 1D, select tooling or authorize a new application build.
+
+
+</details>
 
 ## Historical snapshot: 2026-11-22
 
