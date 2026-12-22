@@ -66,6 +66,48 @@ The evaluation requires at least 30% working implementation, but feature counts 
 
 The owner-authorized V2.1 pass corrected three stale current-version references (document control, section 3 and title metadata). The heading “Executive decisions carried into Version 2.0” remains unchanged because its historical intent is ambiguous; see [version audit](docs/DECISION_LOG.md#proposal-version). Use the current E6 local-LLM target; no model/runtime or external assistant provider is selected.
 
+## Local Setup (Current Synthetic Slice)
+
+Requires Node.js 24 (`>=24.18.0 <25`), npm 11, and a running Docker Desktop for PostgreSQL 18.7. Both the backend and frontend bind strictly to loopback (`127.0.0.1`) with synthetic-only records; authentication and private factory data are not implemented. See [backend setup](backend/README.md) and [frontend setup](frontend/README.md) for full details and caveats.
+
+From the repository root on a **fresh checkout** (skip `configure-dev.mjs` if `.env` and `backend/.env` already exist — it refuses to overwrite them):
+
+```powershell
+node backend/scripts/configure-dev.mjs
+docker compose up -d --wait postgres
+Set-Location backend
+npm.cmd ci --ignore-scripts --no-fund --no-audit
+npm.cmd run build
+npm.cmd run db:migrate
+npm.cmd run db:reader
+npm.cmd run db:seed
+npm.cmd test
+npm.cmd start
+```
+
+In a second terminal from the repository root:
+
+```powershell
+Set-Location frontend
+npm.cmd ci --ignore-scripts --no-fund --no-audit
+npm.cmd run build
+npm.cmd run dev
+```
+
+- Frontend: `http://127.0.0.1:5173/library`
+- Backend API: `http://127.0.0.1:3001` (`/health`, `/api/v1/sources`, `/api/v1/concepts`, `/api/v1/relationships`)
+- PostgreSQL: `127.0.0.1:55432`
+
+Environment templates live in [.env.example](.env.example) (maintenance credentials for root `.env`) and [backend/.env.example](backend/.env.example) (restricted reader credentials for `backend/.env`). Both real `.env` files are ignored by Git and must never be committed or shared.
+
+## Academic Ownership & Contribution Restrictions
+
+ExportReady is a Final Year Project (FYP) academic repository owned and maintained by `lizzz-dev`.
+
+- **No open-source license:** No open-source license is granted for this repository. All rights are reserved by the project owner unless explicitly authorized in writing.
+- **Usage restriction:** Viewing is permitted for academic review and evaluation. Unauthorized copying, redistribution, derivative works, or commercial reuse are not permitted.
+- **Contribution restriction:** Direct pushes, unsolicited pull requests, branch/tag modifications, and force pushes are restricted. Repository protections are configured for academic integrity and review.
+
 ## Development Workflow
 
 1. Read the repository instructions and current engineering sources; select an authorized task from the Implementation Plan and identify its acceptance criteria and unresolved dependencies.
