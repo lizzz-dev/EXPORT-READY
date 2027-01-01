@@ -1,0 +1,1278 @@
+{
+  "version": "2a.2",
+  "status": "PROPOSED_DESIGN_ONLY",
+  "profile": "bounded OWL 2 RL",
+  "classes": [
+    {
+      "id": "Entity",
+      "parent": null,
+      "englishLabel": "Entity",
+      "definition": "Shared schema resource."
+    },
+    {
+      "id": "VersionedEntity",
+      "parent": "Entity",
+      "englishLabel": "Versioned entity",
+      "definition": "Immutable snapshot with stable identity and scoped version."
+    },
+    {
+      "id": "ConceptVersion",
+      "parent": "TranslatableVersion",
+      "englishLabel": "Concept version",
+      "definition": "Versioned reusable terminology independent of real tenant instances."
+    },
+    {
+      "id": "RegulatoryAuthority",
+      "parent": "Entity",
+      "englishLabel": "Regulatory authority",
+      "definition": "Authority exercising a scoped regulatory function."
+    },
+    {
+      "id": "RegulatoryDocument",
+      "parent": "Entity",
+      "englishLabel": "Regulatory document",
+      "definition": "Stable document or official registry identity."
+    },
+    {
+      "id": "DocumentVersion",
+      "parent": "VersionedEntity",
+      "englishLabel": "Document version",
+      "definition": "Immutable observed or captured document state."
+    },
+    {
+      "id": "ImportAlertVersion",
+      "parent": "DocumentVersion",
+      "englishLabel": "Import Alert version",
+      "definition": "Version of alert guidance and its associated published view."
+    },
+    {
+      "id": "SourcePassage",
+      "parent": "Entity",
+      "englishLabel": "Source passage",
+      "definition": "Locator within one immutable document version."
+    },
+    {
+      "id": "RegulatoryKnowledgeRecord",
+      "parent": "TranslatableVersion",
+      "englishLabel": "Regulatory knowledge record",
+      "definition": "Source-linked record envelope with independent workflow and epistemic attributes."
+    },
+    {
+      "id": "ObligationCandidate",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Obligation candidate",
+      "definition": "Candidate legal action with source and scope."
+    },
+    {
+      "id": "ConditionalObligationCandidate",
+      "parent": "ObligationCandidate",
+      "englishLabel": "Conditional obligation candidate",
+      "definition": "Candidate legal action qualified by a trigger."
+    },
+    {
+      "id": "GuidanceRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Guidance record",
+      "definition": "Nonbinding source guidance or process explanation."
+    },
+    {
+      "id": "EnforcementConditionRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Enforcement condition record",
+      "definition": "Scoped enforcement guidance condition."
+    },
+    {
+      "id": "ClassificationCriterionRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Classification criterion record",
+      "definition": "Draft rule or criterion concerning classification or other scope."
+    },
+    {
+      "id": "ExemptionRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Exemption record",
+      "definition": "Source-linked candidate relief with limitations and exceptions."
+    },
+    {
+      "id": "EvidenceRequirementRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Evidence requirement record",
+      "definition": "Draft record describing a source-derived evidence expectation."
+    },
+    {
+      "id": "BuyerConditionRecord",
+      "parent": "TenantBoundRecord",
+      "englishLabel": "Buyer condition record",
+      "definition": "Schema boundary for private contractual criteria."
+    },
+    {
+      "id": "EngineeringRecommendation",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Engineering recommendation",
+      "definition": "Project recommendation or policy context."
+    },
+    {
+      "id": "ContextRecord",
+      "parent": "RegulatoryKnowledgeRecord",
+      "englishLabel": "Context record",
+      "definition": "Explanatory, comparison, unresolved or out-of-scope material."
+    },
+    {
+      "id": "DeviceCategory",
+      "parent": "ConceptVersion",
+      "englishLabel": "Device category",
+      "definition": "Reusable category independent of a specific SKU."
+    },
+    {
+      "id": "IntendedUse",
+      "parent": "ConceptVersion",
+      "englishLabel": "Intended use",
+      "definition": "Purpose or use context used by classification review."
+    },
+    {
+      "id": "CandidateClassification",
+      "parent": "ConceptVersion",
+      "englishLabel": "Candidate classification",
+      "definition": "Jurisdiction-specific candidate code and class with support and scope."
+    },
+    {
+      "id": "ActorRole",
+      "parent": "ConceptVersion",
+      "englishLabel": "Actor role",
+      "definition": "Reusable role such as manufacturer, importer or US agent."
+    },
+    {
+      "id": "Organization",
+      "parent": "Entity",
+      "englishLabel": "Organization",
+      "definition": "Organization identity in an authorized context."
+    },
+    {
+      "id": "ManufacturerOrganization",
+      "parent": "Organization",
+      "englishLabel": "Manufacturer organization",
+      "definition": "Organization identified in a scoped manufacturer context."
+    },
+    {
+      "id": "ManufacturingProcess",
+      "parent": "ConceptVersion",
+      "englishLabel": "Manufacturing process",
+      "definition": "Versioned activity or operation vocabulary."
+    },
+    {
+      "id": "QualityConcept",
+      "parent": "ConceptVersion",
+      "englishLabel": "Quality management concept",
+      "definition": "QMS terminology with source provenance."
+    },
+    {
+      "id": "EvidenceKind",
+      "parent": "ConceptVersion",
+      "englishLabel": "Evidence kind",
+      "definition": "Type of evidence or supporting document."
+    },
+    {
+      "id": "ISOClausePointer",
+      "parent": "VersionedEntity",
+      "englishLabel": "ISO clause pointer",
+      "definition": "Reference-only standard edition and clause identifier as supplied by permitted evidence; independent review required."
+    },
+    {
+      "id": "RegulatoryPathway",
+      "parent": "ConceptVersion",
+      "englishLabel": "Regulatory pathway",
+      "definition": "Conditional route with scoped provenance."
+    },
+    {
+      "id": "GuidanceStep",
+      "parent": "ConceptVersion",
+      "englishLabel": "Guidance step",
+      "definition": "Reviewed instructional step within a guidance release."
+    },
+    {
+      "id": "ApplicabilityCriterion",
+      "parent": "Entity",
+      "englishLabel": "Applicability criterion",
+      "definition": "General predicate describing relevant role, jurisdiction, product, material or activity."
+    },
+    {
+      "id": "Condition",
+      "parent": "ApplicabilityCriterion",
+      "englishLabel": "Condition",
+      "definition": "Trigger or qualification in a bounded expression."
+    },
+    {
+      "id": "Exception",
+      "parent": "ApplicabilityCriterion",
+      "englishLabel": "Exception",
+      "definition": "Source-scoped exception with reviewed precedence."
+    },
+    {
+      "id": "ApplicabilityDecision",
+      "parent": "TenantBoundRecord",
+      "englishLabel": "Applicability decision",
+      "definition": "Private dated evaluation of criteria against specific inputs."
+    },
+    {
+      "id": "EvidenceExpectation",
+      "parent": "Entity",
+      "englishLabel": "Evidence expectation",
+      "definition": "Scoped expected supporting item with authority, review and justification."
+    },
+    {
+      "id": "LegalEvidenceExpectation",
+      "parent": "EvidenceExpectation",
+      "englishLabel": "Legal evidence expectation",
+      "definition": "Candidate evidence duty supported by binding text."
+    },
+    {
+      "id": "GuidanceEvidenceExpectation",
+      "parent": "EvidenceExpectation",
+      "englishLabel": "Guidance evidence expectation",
+      "definition": "Item the guidance requests or lists as appropriate."
+    },
+    {
+      "id": "SuggestedEvidenceExpectation",
+      "parent": "EvidenceExpectation",
+      "englishLabel": "Suggested evidence expectation",
+      "definition": "Engineering or reviewer suggestion."
+    },
+    {
+      "id": "AuditTopic",
+      "parent": "ConceptVersion",
+      "englishLabel": "Audit topic",
+      "definition": "An individually identifiable topic of qualified audit guidance."
+    },
+    {
+      "id": "FirmListingObservation",
+      "parent": "VersionedEntity",
+      "englishLabel": "Firm listing observation",
+      "definition": "Dated observation of a firm and facility as displayed in one alert view."
+    },
+    {
+      "id": "ListingCategoryObservation",
+      "parent": "Entity",
+      "englishLabel": "Listing category observation",
+      "definition": "Category row within a single firm observation."
+    },
+    {
+      "id": "TranslationLabel",
+      "parent": "VersionedEntity",
+      "englishLabel": "Translation label",
+      "definition": "Immutable locale label or record wording tied to an exact English master version and digest."
+    },
+    {
+      "id": "TemporalValue",
+      "parent": "Entity",
+      "englishLabel": "Temporal value",
+      "definition": "One date dimension with state, precision and provenance."
+    },
+    {
+      "id": "ReviewEvent",
+      "parent": "Entity",
+      "englishLabel": "Review event",
+      "definition": "Hash-bound scoped review with responsible reviewer and rationale."
+    },
+    {
+      "id": "SourceLink",
+      "parent": "VersionedEntity",
+      "englishLabel": "Source link",
+      "definition": "Traceable assertion-level relation to a source passage."
+    },
+    {
+      "id": "RelationshipAssertion",
+      "parent": "VersionedEntity",
+      "englishLabel": "Relationship assertion",
+      "definition": "Qualified versioned directed edge with provenance and review status."
+    },
+    {
+      "id": "ResearchFinding",
+      "parent": "Entity",
+      "englishLabel": "Research finding",
+      "definition": "External corrected research identity."
+    },
+    {
+      "id": "OpenIssue",
+      "parent": "Entity",
+      "englishLabel": "Open issue",
+      "definition": "Unresolved question or overlap pair with linked dependencies."
+    },
+    {
+      "id": "HeldFieldBoundary",
+      "parent": "Entity",
+      "englishLabel": "Held field boundary",
+      "definition": "Original-value hash and versioned disposition keyed by finding and field."
+    },
+    {
+      "id": "TranslatableVersion",
+      "parent": "VersionedEntity",
+      "englishLabel": "Translatable version",
+      "definition": "Immutable English-master resource whose displayed label or wording may have reviewed locale versions."
+    },
+    {
+      "id": "TenantBoundRecord",
+      "parent": "VersionedEntity",
+      "englishLabel": "Tenant-bound record",
+      "definition": "Private versioned application data. Its instances and references are excluded from shared knowledge graphs."
+    },
+    {
+      "id": "ConfidentialEvidenceRecord",
+      "parent": "TenantBoundRecord",
+      "englishLabel": "Confidential evidence record",
+      "definition": "Private source or evidence file, revision, extracted content or identifying metadata."
+    },
+    {
+      "id": "ISOReferenceAttachment",
+      "parent": "VersionedEntity",
+      "englishLabel": "ISO reference attachment",
+      "definition": "An exact record-version association to a reference-only standard locator and its public-source provenance."
+    }
+  ],
+  "objectProperties": [
+    {
+      "id": "issuedBy",
+      "domain": "RegulatoryDocument",
+      "range": "RegulatoryAuthority",
+      "assertedCardinality": "0..*",
+      "constraint": "Publisher and legal authority roles require independent evidence.",
+      "inverse": null
+    },
+    {
+      "id": "versionOfDocument",
+      "domain": "DocumentVersion",
+      "range": "RegulatoryDocument",
+      "assertedCardinality": "1",
+      "constraint": "Immutable version to its stable document.",
+      "inverse": null
+    },
+    {
+      "id": "containsPassage",
+      "domain": "DocumentVersion",
+      "range": "SourcePassage",
+      "assertedCardinality": "0..*",
+      "constraint": "Passage containment within this version.",
+      "inverse": "passageInVersion"
+    },
+    {
+      "id": "passageInVersion",
+      "domain": "SourcePassage",
+      "range": "DocumentVersion",
+      "assertedCardinality": "1",
+      "constraint": "Exact version parent.",
+      "inverse": "containsPassage"
+    },
+    {
+      "id": "hasSourceLink",
+      "domain": "VersionedEntity",
+      "range": "SourceLink",
+      "assertedCardinality": "0..*",
+      "constraint": "Reviewed legal claims and rights-sensitive observations require exact supported links.",
+      "inverse": null
+    },
+    {
+      "id": "citesPassage",
+      "domain": "SourceLink",
+      "range": "SourcePassage",
+      "assertedCardinality": "1",
+      "constraint": "Resolve version and passage before release.",
+      "inverse": null
+    },
+    {
+      "id": "derivedFromFinding",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "ResearchFinding",
+      "assertedCardinality": "0..*",
+      "constraint": "Research lineage only.",
+      "inverse": null
+    },
+    {
+      "id": "hasCondition",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "Condition",
+      "assertedCardinality": "0..*",
+      "constraint": "Qualification must be versioned and preserve tagged state.",
+      "inverse": null
+    },
+    {
+      "id": "hasException",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "Exception",
+      "assertedCardinality": "0..*",
+      "constraint": "Scoped qualified exception, with missing-state semantics.",
+      "inverse": null
+    },
+    {
+      "id": "hasApplicabilityCriterion",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "ApplicabilityCriterion",
+      "assertedCardinality": "0..*",
+      "constraint": "General criteria only.",
+      "inverse": null
+    },
+    {
+      "id": "decisionEvaluatesCriterion",
+      "domain": "ApplicabilityDecision",
+      "range": "ApplicabilityCriterion",
+      "assertedCardinality": "1..*",
+      "constraint": "Private evaluation with pinned input and criteria versions.",
+      "inverse": null
+    },
+    {
+      "id": "addressesActorRole",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "ActorRole",
+      "assertedCardinality": "0..*",
+      "constraint": "Explicit roles and qualification required.",
+      "inverse": null
+    },
+    {
+      "id": "hasCandidateUse",
+      "domain": "DeviceCategory",
+      "range": "IntendedUse",
+      "assertedCardinality": "0..*",
+      "constraint": "Candidate association.",
+      "inverse": null
+    },
+    {
+      "id": "hasCandidateClassification",
+      "domain": "DeviceCategory",
+      "range": "CandidateClassification",
+      "assertedCardinality": "0..*",
+      "constraint": "Qualified candidate association with evidence, jurisdiction and time.",
+      "inverse": null
+    },
+    {
+      "id": "hasEvidenceExpectation",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "EvidenceExpectation",
+      "assertedCardinality": "0..*",
+      "constraint": "Requires explicit evidence category and support status.",
+      "inverse": null
+    },
+    {
+      "id": "expectsEvidenceKind",
+      "domain": "EvidenceExpectation",
+      "range": "EvidenceKind",
+      "assertedCardinality": "0..*",
+      "constraint": "Can remain unknown until reviewed.",
+      "inverse": null
+    },
+    {
+      "id": "hasAuditTopic",
+      "domain": "GuidanceRecord",
+      "range": "AuditTopic",
+      "assertedCardinality": "0..*",
+      "constraint": "Only qualified source-backed guidance topics.",
+      "inverse": null
+    },
+    {
+      "id": "topicHasEvidenceExpectation",
+      "domain": "AuditTopic",
+      "range": "GuidanceEvidenceExpectation",
+      "assertedCardinality": "0..*",
+      "constraint": "Preserve report context; separate any proposed document mappings.",
+      "inverse": null
+    },
+    {
+      "id": "observedInAlert",
+      "domain": "FirmListingObservation",
+      "range": "ImportAlertVersion",
+      "assertedCardinality": "1",
+      "constraint": "Pin the observed alert view.",
+      "inverse": null
+    },
+    {
+      "id": "observedOrganization",
+      "domain": "FirmListingObservation",
+      "range": "ManufacturerOrganization",
+      "assertedCardinality": "0..1",
+      "constraint": "Optional reviewed identity link; source display text alone can be preserved.",
+      "inverse": null
+    },
+    {
+      "id": "hasListedCategory",
+      "domain": "FirmListingObservation",
+      "range": "ListingCategoryObservation",
+      "assertedCardinality": "1..*",
+      "constraint": "Bound to exact firm/facility view; category code is alert scoped.",
+      "inverse": null
+    },
+    {
+      "id": "hasTemporalValue",
+      "domain": "Entity",
+      "range": "TemporalValue",
+      "assertedCardinality": "0..*",
+      "constraint": "One per relevant dimension and scope, with explicit states.",
+      "inverse": null
+    },
+    {
+      "id": "hasTranslation",
+      "domain": "TranslatableVersion",
+      "range": "TranslationLabel",
+      "assertedCardinality": "0..*",
+      "constraint": "Pin exact master version and digest; no reverse materialization or propagation across master revisions.",
+      "inverse": null
+    },
+    {
+      "id": "hasReview",
+      "domain": "VersionedEntity",
+      "range": "ReviewEvent",
+      "assertedCardinality": "0..*",
+      "constraint": "Each event has exactly one incoming reviewed VersionedEntity, pinned by stable ID, version and digest.",
+      "inverse": null
+    },
+    {
+      "id": "hasOpenIssue",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "OpenIssue",
+      "assertedCardinality": "0..*",
+      "constraint": "Preserve direct and inherited dependency paths distinctly.",
+      "inverse": null
+    },
+    {
+      "id": "hasHeldBoundary",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "HeldFieldBoundary",
+      "assertedCardinality": "0..*",
+      "constraint": "Selective release, keyed by finding and field.",
+      "inverse": null
+    },
+    {
+      "id": "edgeSubject",
+      "domain": "RelationshipAssertion",
+      "range": "VersionedEntity",
+      "assertedCardinality": "1",
+      "constraint": "Pin subject version.",
+      "inverse": null
+    },
+    {
+      "id": "edgeObject",
+      "domain": "RelationshipAssertion",
+      "range": "VersionedEntity",
+      "assertedCardinality": "1",
+      "constraint": "Pin object version.",
+      "inverse": null
+    },
+    {
+      "id": "hasISOReference",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "ISOReferenceAttachment",
+      "assertedCardinality": "0..*",
+      "constraint": "Preserve each record-scoped Sprint 1D reference and its reviewed scope as applicable.",
+      "inverse": null
+    },
+    {
+      "id": "identifiesISOClause",
+      "domain": "ISOReferenceAttachment",
+      "range": "ISOClausePointer",
+      "assertedCardinality": "1",
+      "constraint": "Reference-only locator, no binding force or equivalence.",
+      "inverse": null
+    },
+    {
+      "id": "referencesDocument",
+      "domain": "ISOReferenceAttachment",
+      "range": "DocumentVersion",
+      "assertedCardinality": "0..1",
+      "constraint": "Pin the captured public supporting source; keep the verbatim locator and linkage status.",
+      "inverse": null
+    }
+  ],
+  "datatypeProperties": [
+    {
+      "id": "stableId",
+      "domain": "Entity",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Stable within a named resource family; preserve exact original keys and scope composite identifiers."
+    },
+    {
+      "id": "versionId",
+      "domain": "VersionedEntity",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Immutable and unique within family and stable identity."
+    },
+    {
+      "id": "contentDigest",
+      "domain": "VersionedEntity",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "SHA-256 digest of defined canonical payload."
+    },
+    {
+      "id": "authorityCategory",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Exact register enum, independent of record type."
+    },
+    {
+      "id": "normativeForce",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Exact register enum, independent of approval."
+    },
+    {
+      "id": "jurisdictionCode",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1..*",
+      "constraint": "Explicit jurisdiction scope."
+    },
+    {
+      "id": "statementText",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Permitted source-derived draft paraphrase separate from interpretation."
+    },
+    {
+      "id": "verificationState",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Preserve original evidence-verification state."
+    },
+    {
+      "id": "workflowState",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "DRAFT for Sprint 1D mappings."
+    },
+    {
+      "id": "reviewState",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Independent review status."
+    },
+    {
+      "id": "approvalState",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "NOT_APPROVED in current mappings."
+    },
+    {
+      "id": "epistemicState",
+      "domain": "Entity",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "KNOWN, UNKNOWN, UNRESOLVED or NOT_APPLICABLE at the relevant field or node."
+    },
+    {
+      "id": "locator",
+      "domain": "SourcePassage",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Exact section and span/display locator when available."
+    },
+    {
+      "id": "sourceUri",
+      "domain": "RegulatoryDocument",
+      "range": "xsd:anyURI",
+      "assertedCardinality": "0..1",
+      "constraint": "Canonical locator alone establishes no verification."
+    },
+    {
+      "id": "englishMasterLabel",
+      "domain": "TranslatableVersion",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Use the English concept label or regulatory record title; preserve full original English wording separately."
+    },
+    {
+      "id": "localeCode",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "ur-Latn-PK or ur-PK in this scope."
+    },
+    {
+      "id": "labelText",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Locale-specific label or reviewed wording. Missing or held content stays outside approved display."
+    },
+    {
+      "id": "translationReviewState",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "MISSING, UNREVIEWED, HELD, REVIEWED or REJECTED. Only scoped, independently approved, version-and-digest-matched content is eligible."
+    },
+    {
+      "id": "dateDimension",
+      "domain": "TemporalValue",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Controlled five-dimension vocabulary."
+    },
+    {
+      "id": "dateLexicalValue",
+      "domain": "TemporalValue",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Day or timestamp using ISO lexical form; omit when the state is unknown, unresolved or inapplicable."
+    },
+    {
+      "id": "datePrecision",
+      "domain": "TemporalValue",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Day or timestamp; never invent time of day."
+    },
+    {
+      "id": "stateReason",
+      "domain": "Entity",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Required for unknown, unresolved or inapplicable states; separate from evidence basis."
+    },
+    {
+      "id": "classificationCode",
+      "domain": "CandidateClassification",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Scoped to system, use and jurisdiction."
+    },
+    {
+      "id": "displayedFirmName",
+      "domain": "FirmListingObservation",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Literal name as shown in observed listing."
+    },
+    {
+      "id": "displayedFacility",
+      "domain": "FirmListingObservation",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Literal facility as shown in observed listing."
+    },
+    {
+      "id": "listingCategoryCode",
+      "domain": "ListingCategoryObservation",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Alert category code, distinct from a device product code."
+    },
+    {
+      "id": "listingNotes",
+      "domain": "ListingCategoryObservation",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Exact observed wording, scoped to row."
+    },
+    {
+      "id": "predicateKey",
+      "domain": "RelationshipAssertion",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Allowlisted relation metadata; no RDF predicate minting from input."
+    },
+    {
+      "id": "reviewedAt",
+      "domain": "ReviewEvent",
+      "range": "xsd:dateTime",
+      "assertedCardinality": "1",
+      "constraint": "Review time scoped to review event, separate from source dates."
+    },
+    {
+      "id": "reviewedDigest",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Digest of reviewed assertion plus pinned dependencies."
+    },
+    {
+      "id": "temporalBasis",
+      "domain": "TemporalValue",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Source field, observation or documented reason why no date was established."
+    },
+    {
+      "id": "permittedUse",
+      "domain": "DocumentVersion",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Preserve scoped source rights verbatim; recorded permission is not review approval."
+    },
+    {
+      "id": "translationKind",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "LABEL or RECORD_WORDING; only record masters may carry RECORD_WORDING."
+    },
+    {
+      "id": "masterVersionId",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Exact version of the owning TranslatableVersion."
+    },
+    {
+      "id": "masterDigest",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Digest of the reviewed English master and its source dependencies."
+    },
+    {
+      "id": "reviewScope",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "One explicit scope: LANGUAGE, REGULATORY, SOURCE_RIGHTS or STRUCTURAL."
+    },
+    {
+      "id": "reviewDecision",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "APPROVED, REJECTED, or CHANGES_REQUIRED. Pending work has no completed review event."
+    },
+    {
+      "id": "reviewerRole",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Authorized reviewer role; independent language review is required for locale display."
+    },
+    {
+      "id": "reviewerId",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Traceable responsible reviewer ID; protect personal data in public projections."
+    },
+    {
+      "id": "reviewRationale",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Reason for the decision, with scope and review evidence."
+    },
+    {
+      "id": "reviewedVersionId",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Exact version of incoming reviewed entity."
+    },
+    {
+      "id": "isoEdition",
+      "domain": "ISOClausePointer",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Exact edition label as recorded; unknown is explicit and has no fabricated value."
+    },
+    {
+      "id": "isoClause",
+      "domain": "ISOClausePointer",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Exact reference identifier as recorded; no standard text."
+    },
+    {
+      "id": "isoSourceSection",
+      "domain": "ISOReferenceAttachment",
+      "range": "xsd:string",
+      "assertedCardinality": "0..1",
+      "constraint": "Exact public-source section as recorded; a pinpoint need not match a registered passage label."
+    },
+    {
+      "id": "reviewedStableId",
+      "domain": "ReviewEvent",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Stable identity of incoming reviewed entity; pair with reviewedVersionId and reviewedDigest."
+    }
+  ],
+  "postgresConceptKinds": {
+    "device_category": "DeviceCategory",
+    "intended_use": "IntendedUse",
+    "classification": "CandidateClassification",
+    "actor_role": "ActorRole",
+    "manufacturing_process": "ManufacturingProcess",
+    "qms_concept": "QualityConcept",
+    "evidence_kind": "EvidenceKind",
+    "iso_clause_reference": "ISOClausePointer",
+    "import_alert": "ImportAlertVersion",
+    "pathway": "RegulatoryPathway",
+    "applicability_condition": "ApplicabilityCriterion",
+    "guidance_step": "GuidanceStep",
+    "knowledge_term": "ConceptVersion"
+  },
+  "sprint1dRecordTypes": {
+    "BINDING_OBLIGATION": "ObligationCandidate",
+    "CONDITIONAL_OBLIGATION": "ConditionalObligationCandidate",
+    "ENFORCEMENT_CONDITION": "EnforcementConditionRecord",
+    "CLASSIFICATION_CRITERION": "ClassificationCriterionRecord",
+    "EXEMPTION": "ExemptionRecord",
+    "EVIDENCE_REQUIREMENT": "EvidenceRequirementRecord",
+    "ADVISORY_GUIDANCE": "GuidanceRecord",
+    "BUYER_REQUIREMENT": "BuyerConditionRecord",
+    "ENGINEERING_RECOMMENDATION": "EngineeringRecommendation",
+    "CONTEXTUAL_INFORMATION": "ContextRecord"
+  },
+  "recordRelationshipKinds": [
+    {
+      "id": "EXCEPTION_TO",
+      "domain": "ConditionalObligationCandidate",
+      "range": "ExemptionRecord",
+      "meaning": "Trigger limits the exemption under its exact provision."
+    },
+    {
+      "id": "RELATED_TO",
+      "domain": "RegulatoryKnowledgeRecord",
+      "range": "RegulatoryKnowledgeRecord",
+      "meaning": "Directed context reference only."
+    },
+    {
+      "id": "EVIDENCE_FOR",
+      "domain": "EvidenceRequirementRecord",
+      "range": "ObligationCandidate",
+      "meaning": "Scoped candidate evidence relevance."
+    },
+    {
+      "id": "DEPENDS_ON",
+      "domain": "ObligationCandidate",
+      "range": "ClassificationCriterionRecord",
+      "meaning": "Review an obligation candidate against the referenced operational-scope criterion. The single preserved pairing supplies no broader executable dependency."
+    }
+  ],
+  "temporalDimensions": [
+    "GUIDANCE_REVISION",
+    "PAGE_PUBLICATION",
+    "LIST_ENTRY_PUBLICATION",
+    "REGULATORY_EFFECTIVENESS",
+    "SOURCE_RETRIEVAL"
+  ],
+  "epistemicStates": [
+    "KNOWN",
+    "UNKNOWN",
+    "UNRESOLVED",
+    "NOT_APPLICABLE"
+  ],
+  "partitions": {
+    "schema": {
+      "tboxImports": [],
+      "approvedRead": false,
+      "dataBoundary": "SCHEMA_ONLY",
+      "allowedOriginPartitions": [
+        "schema"
+      ]
+    },
+    "quarantine": {
+      "tboxImports": [],
+      "approvedRead": false,
+      "dataBoundary": "PUBLIC_KNOWLEDGE_DRAFT",
+      "allowedOriginPartitions": [
+        "quarantine"
+      ]
+    },
+    "synthetic": {
+      "tboxImports": [
+        "schema"
+      ],
+      "approvedRead": false,
+      "dataBoundary": "SYNTHETIC_TEST",
+      "allowedOriginPartitions": [
+        "synthetic"
+      ]
+    },
+    "approved": {
+      "tboxImports": [
+        "schema"
+      ],
+      "approvedRead": true,
+      "dataBoundary": "PUBLIC_KNOWLEDGE_APPROVED",
+      "allowedOriginPartitions": [
+        "approved"
+      ]
+    }
+  },
+  "partitionExclusions": {
+    "privateRootClass": "TenantBoundRecord",
+    "excludedFromAllSharedPartitions": [
+      "schema",
+      "quarantine",
+      "synthetic",
+      "approved"
+    ],
+    "rejectWhen": [
+      "TENANT_CLASS_OR_DESCENDANT",
+      "TENANT_ORIGIN",
+      "TENANT_BINDING",
+      "DATA_BOUNDARY_MISMATCH",
+      "UNRESOLVED_REFERENCE",
+      "TENANT_REFERENCE"
+    ],
+    "trustedClassification": "Resolve explicit types, data boundary, storage origin and tenant binding from canonical records. Check nodes and reference endpoints before serialization. Reject unresolved classifications."
+  },
+  "reviewContract": {
+    "scopes": [
+      "LANGUAGE",
+      "REGULATORY",
+      "SOURCE_RIGHTS",
+      "STRUCTURAL"
+    ],
+    "decisions": [
+      "APPROVED",
+      "REJECTED",
+      "CHANGES_REQUIRED"
+    ],
+    "requiredFields": [
+      "stableId",
+      "reviewScope",
+      "reviewDecision",
+      "reviewerId",
+      "reviewerRole",
+      "reviewRationale",
+      "reviewedStableId",
+      "reviewedVersionId",
+      "reviewedDigest",
+      "reviewedAt"
+    ],
+    "translationEligibility": {
+      "localeCodes": [
+        "ur-Latn-PK",
+        "ur-PK"
+      ],
+      "scope": "LANGUAGE",
+      "decision": "APPROVED",
+      "role": "INDEPENDENT_LANGUAGE_REVIEWER",
+      "status": "REVIEWED",
+      "masterAndTranslationDigestsMustMatch": true
+    }
+  },
+  "provenanceCrosswalk": {
+    "standard": "https://www.w3.org/TR/prov-o/",
+    "projectionOnly": true,
+    "mappings": [
+      {
+        "local": "VersionedEntity, SourcePassage, ResearchFinding",
+        "term": "prov:Entity",
+        "when": "Identify the versioned artifact or source evidence resource."
+      },
+      {
+        "local": "derivedFromFinding",
+        "term": "prov:wasDerivedFrom",
+        "when": "Trace the mapped draft record to its actual research finding."
+      },
+      {
+        "local": "verified version predecessor",
+        "term": "prov:wasRevisionOf",
+        "when": "Exact version lineage is explicit."
+      },
+      {
+        "local": "ReviewEvent",
+        "term": "prov:Activity",
+        "when": "A completed, identified review activity occurred."
+      },
+      {
+        "local": "ReviewEvent reviewed payload",
+        "term": "prov:used",
+        "when": "Project from review activity to the hash-bound input version."
+      },
+      {
+        "local": "ReviewEvent reviewer and role",
+        "term": "prov:qualifiedAssociation / prov:agent / prov:hadRole",
+        "when": "Reviewer identity and role are recorded."
+      }
+    ]
+  },
+  "nonRecordMappingPaths": [
+    {
+      "start": "DocumentVersion",
+      "steps": [
+        [
+          "versionOfDocument",
+          "RegulatoryDocument"
+        ],
+        [
+          "stableId",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "DocumentVersion",
+      "steps": [
+        [
+          "containsPassage",
+          "SourcePassage"
+        ],
+        [
+          "locator",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "DocumentVersion",
+      "steps": [
+        [
+          "permittedUse",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "DocumentVersion",
+      "steps": [
+        [
+          "hasTemporalValue",
+          "TemporalValue"
+        ],
+        [
+          "temporalBasis",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "TemporalValue",
+      "steps": [
+        [
+          "stateReason",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "TranslatableVersion",
+      "steps": [
+        [
+          "englishMasterLabel",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "TranslatableVersion",
+      "steps": [
+        [
+          "hasTranslation",
+          "TranslationLabel"
+        ],
+        [
+          "localeCode",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "TranslationLabel",
+      "steps": [
+        [
+          "hasReview",
+          "ReviewEvent"
+        ],
+        [
+          "reviewedDigest",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "TranslationLabel",
+      "steps": [
+        [
+          "hasReview",
+          "ReviewEvent"
+        ],
+        [
+          "reviewScope",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "AuditTopic",
+      "steps": [
+        [
+          "topicHasEvidenceExpectation",
+          "GuidanceEvidenceExpectation"
+        ]
+      ]
+    },
+    {
+      "start": "AuditTopic",
+      "steps": [
+        [
+          "hasSourceLink",
+          "SourceLink"
+        ],
+        [
+          "citesPassage",
+          "SourcePassage"
+        ]
+      ]
+    },
+    {
+      "start": "FirmListingObservation",
+      "steps": [
+        [
+          "observedInAlert",
+          "ImportAlertVersion"
+        ]
+      ]
+    },
+    {
+      "start": "FirmListingObservation",
+      "steps": [
+        [
+          "hasListedCategory",
+          "ListingCategoryObservation"
+        ],
+        [
+          "listingCategoryCode",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "FirmListingObservation",
+      "steps": [
+        [
+          "hasListedCategory",
+          "ListingCategoryObservation"
+        ],
+        [
+          "hasTemporalValue",
+          "TemporalValue"
+        ],
+        [
+          "dateLexicalValue",
+          "xsd:string"
+        ]
+      ]
+    },
+    {
+      "start": "RelationshipAssertion",
+      "steps": [
+        [
+          "edgeSubject",
+          "RegulatoryKnowledgeRecord"
+        ]
+      ]
+    },
+    {
+      "start": "RelationshipAssertion",
+      "steps": [
+        [
+          "edgeObject",
+          "RegulatoryKnowledgeRecord"
+        ]
+      ]
+    }
+  ]
+}
