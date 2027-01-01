@@ -1,5 +1,9 @@
 # Sprint 2A quality gate and Sprint 2B handoff
 
+For the subsequent targeted hardening and finding dispositions, see [Sprint 2B validation status](../../ontology/STATUS.md).
+
+This is the historical 2A.2 handoff. The owner subsequently authorized the scoped Sprint 2B tooling and implementation in the [local semantic guide](../../ontology/README.md). Technical evidence from 2B applies to schema and synthetic validation only.
+
 The corrected `2a.2` design is ready for owner review. Sprint 2B requires owner authorization and scoped tooling choices under D1. The existing PostgreSQL synthetic read slice remains the only implemented application knowledge interface. D5, independent regulatory review, rights and language review govern future real-data use.
 
 ## Deliverable inventory

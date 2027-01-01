@@ -1,0 +1,883 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty" />
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:schema">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology" />
+    <rdfs:label>ExportReady regulatory ontology</rdfs:label>
+    <owl:versionIRI rdf:resource="urn:exportready:ontology:release:2b.2" />
+    <owl:versionInfo>2b.2</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ActorRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Actor role</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Reusable role such as manufacturer, importer or US agent.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ApplicabilityCriterion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Applicability criterion</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>General predicate describing relevant role, jurisdiction, product, material or activity.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ApplicabilityDecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Applicability decision</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:TenantBoundRecord" />
+    <skos:definition>Private dated evaluation of criteria against specific inputs.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:AuditTopic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Audit topic</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>An individually identifiable topic of qualified audit guidance.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:BuyerConditionRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Buyer condition record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:TenantBoundRecord" />
+    <skos:definition>Schema boundary for private contractual criteria.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:CandidateClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Candidate classification</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Jurisdiction-specific candidate code and class with support and scope.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ClassificationCriterionRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Classification criterion record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Draft rule or criterion concerning classification or other scope.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ConceptVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Concept version</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:TranslatableVersion" />
+    <skos:definition>Versioned reusable terminology independent of real tenant instances.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:Condition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Condition</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ApplicabilityCriterion" />
+    <skos:definition>Trigger or qualification in a bounded expression.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ConditionalObligationCandidate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Conditional obligation candidate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ObligationCandidate" />
+    <skos:definition>Candidate legal action qualified by a trigger.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ConfidentialEvidenceRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Confidential evidence record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:TenantBoundRecord" />
+    <skos:definition>Private source or evidence file, revision, extracted content or identifying metadata.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ContextRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Context record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Explanatory, comparison, unresolved or out-of-scope material.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:DeviceCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Device category</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Reusable category independent of a specific SKU.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:DocumentVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Document version</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Immutable observed or captured document state.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:EnforcementConditionRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Enforcement condition record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Scoped enforcement guidance condition.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:EngineeringRecommendation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Engineering recommendation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Project recommendation or policy context.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:Entity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Entity</rdfs:label>
+    <skos:definition>Shared schema resource.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:EvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Evidence expectation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Scoped expected supporting item with authority, review and justification.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:EvidenceKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Evidence kind</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Type of evidence or supporting document.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:EvidenceRequirementRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Evidence requirement record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Draft record describing a source-derived evidence expectation.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:Exception">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Exception</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ApplicabilityCriterion" />
+    <skos:definition>Source-scoped exception with reviewed precedence.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ExemptionRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Exemption record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Source-linked candidate relief with limitations and exceptions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:FirmListingObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Firm listing observation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Dated observation of a firm and facility as displayed in one alert view.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:GuidanceEvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Guidance evidence expectation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:EvidenceExpectation" />
+    <skos:definition>Item the guidance requests or lists as appropriate.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:GuidanceRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Guidance record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Nonbinding source guidance or process explanation.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:GuidanceStep">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Guidance step</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Reviewed instructional step within a guidance release.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:HeldFieldBoundary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Held field boundary</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Original-value hash and versioned disposition keyed by finding and field.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ISOClausePointer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>ISO clause pointer</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Reference-only standard edition and clause identifier as supplied by permitted evidence; independent review required.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ISOReferenceAttachment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>ISO reference attachment</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>An exact record-version association to a reference-only standard locator and its public-source provenance.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ImportAlertVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Import Alert version</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <skos:definition>Version of alert guidance and its associated published view.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:IntendedUse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Intended use</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Purpose or use context used by classification review.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:LegalEvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Legal evidence expectation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:EvidenceExpectation" />
+    <owl:disjointWith rdf:resource="urn:exportready:ontology:term:GuidanceEvidenceExpectation" />
+    <skos:definition>Candidate evidence duty supported by binding text.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ListingCategoryObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Listing category observation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Category row within a single firm observation.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ManufacturerOrganization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Manufacturer organization</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Organization" />
+    <skos:definition>Organization identified in a scoped manufacturer context.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ManufacturingProcess">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Manufacturing process</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Versioned activity or operation vocabulary.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ObligationCandidate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Obligation candidate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <skos:definition>Candidate legal action with source and scope.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:OpenIssue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Open issue</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Unresolved question or overlap pair with linked dependencies.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:Organization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Organization</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Organization identity in an authorized context.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:QualityConcept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Quality management concept</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>QMS terminology with source provenance.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:RegulatoryAuthority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Regulatory authority</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Authority exercising a scoped regulatory function.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:RegulatoryDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Regulatory document</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Stable document or official registry identity.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:RegulatoryKnowledgeRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Regulatory knowledge record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:TranslatableVersion" />
+    <skos:definition>Source-linked record envelope with independent workflow and epistemic attributes.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:RegulatoryPathway">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Regulatory pathway</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:ConceptVersion" />
+    <skos:definition>Conditional route with scoped provenance.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:RelationshipAssertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Relationship assertion</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Qualified versioned directed edge with provenance and review status.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ResearchFinding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Research finding</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>External corrected research identity.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:ReviewEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Review event</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Hash-bound scoped review with responsible reviewer and rationale.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:SourceLink">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Source link</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Traceable assertion-level relation to a source passage.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:SourcePassage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Source passage</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Locator within one immutable document version.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:SuggestedEvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Suggested evidence expectation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:EvidenceExpectation" />
+    <skos:definition>Engineering or reviewer suggestion.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:TemporalValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Temporal value</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>One date dimension with state, precision and provenance.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:TenantBoundRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Tenant-bound record</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Private versioned application data. Its instances and references are excluded from shared knowledge graphs.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:TranslatableVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Translatable version</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Immutable English-master resource whose displayed label or wording may have reviewed locale versions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:TranslationLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Translation label</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Immutable locale label or record wording tied to an exact English master version and digest.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:VersionedEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <rdfs:label>Versioned entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="urn:exportready:ontology:term:Entity" />
+    <skos:definition>Immutable snapshot with stable identity and scoped version.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:addressesActorRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>addresses Actor Role</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ActorRole" />
+    <skos:definition>Explicit roles and qualification required.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:approvalState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>approval State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>NOT_APPROVED in current mappings.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:authorityCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>authority Category</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact register enum, independent of record type.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:citesPassage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:SourceLink" />
+    <rdfs:label>cites Passage</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:SourcePassage" />
+    <skos:definition>Resolve version and passage before release.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:classificationCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:CandidateClassification" />
+    <rdfs:label>classification Code</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Scoped to system, use and jurisdiction.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:containsPassage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <rdfs:label>contains Passage</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:SourcePassage" />
+    <owl:inverseOf rdf:resource="urn:exportready:ontology:term:passageInVersion" />
+    <skos:definition>Passage containment within this version.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:contentDigest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <rdfs:label>content Digest</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>SHA-256 digest of defined canonical payload.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:dateDimension">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TemporalValue" />
+    <rdfs:label>date Dimension</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Controlled five-dimension vocabulary.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:dateLexicalValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TemporalValue" />
+    <rdfs:label>date Lexical Value</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Day or timestamp using ISO lexical form; omit when the state is unknown, unresolved or inapplicable.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:datePrecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TemporalValue" />
+    <rdfs:label>date Precision</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Day or timestamp; never invent time of day.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:decisionEvaluatesCriterion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ApplicabilityDecision" />
+    <rdfs:label>decision Evaluates Criterion</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ApplicabilityCriterion" />
+    <skos:definition>Private evaluation with pinned input and criteria versions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:derivedFromFinding">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>derived From Finding</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ResearchFinding" />
+    <skos:definition>Research lineage only.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:displayedFacility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:FirmListingObservation" />
+    <rdfs:label>displayed Facility</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Literal facility as shown in observed listing.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:displayedFirmName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:FirmListingObservation" />
+    <rdfs:label>displayed Firm Name</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Literal name as shown in observed listing.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:edgeObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RelationshipAssertion" />
+    <rdfs:label>edge Object</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Pin object version.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:edgeSubject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RelationshipAssertion" />
+    <rdfs:label>edge Subject</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <skos:definition>Pin subject version.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:englishMasterLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslatableVersion" />
+    <rdfs:label>english Master Label</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Use the English concept label or regulatory record title; preserve full original English wording separately.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:epistemicState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:Entity" />
+    <rdfs:label>epistemic State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>KNOWN, UNKNOWN, UNRESOLVED or NOT_APPLICABLE at the relevant field or node.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:expectsEvidenceKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:EvidenceExpectation" />
+    <rdfs:label>expects Evidence Kind</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:EvidenceKind" />
+    <skos:definition>Can remain unknown until reviewed.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasApplicabilityCriterion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Applicability Criterion</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ApplicabilityCriterion" />
+    <skos:definition>General criteria only.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasAuditTopic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:GuidanceRecord" />
+    <rdfs:label>has Audit Topic</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:AuditTopic" />
+    <skos:definition>Only qualified source-backed guidance topics.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasCandidateClassification">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:DeviceCategory" />
+    <rdfs:label>has Candidate Classification</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:CandidateClassification" />
+    <skos:definition>Qualified candidate association with evidence, jurisdiction and time.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasCandidateUse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:DeviceCategory" />
+    <rdfs:label>has Candidate Use</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:IntendedUse" />
+    <skos:definition>Candidate association.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Condition</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:Condition" />
+    <skos:definition>Qualification must be versioned and preserve tagged state.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasEvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Evidence Expectation</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:EvidenceExpectation" />
+    <skos:definition>Requires explicit evidence category and support status.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasException">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Exception</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:Exception" />
+    <skos:definition>Scoped qualified exception, with missing-state semantics.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasHeldBoundary">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Held Boundary</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:HeldFieldBoundary" />
+    <skos:definition>Selective release, keyed by finding and field.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasISOReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has ISO Reference</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ISOReferenceAttachment" />
+    <skos:definition>Preserve each record-scoped Sprint 1D reference and its reviewed scope as applicable.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasListedCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:FirmListingObservation" />
+    <rdfs:label>has Listed Category</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ListingCategoryObservation" />
+    <skos:definition>Bound to exact firm/facility view; category code is alert scoped.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasOpenIssue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>has Open Issue</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:OpenIssue" />
+    <skos:definition>Preserve direct and inherited dependency paths distinctly.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasReview">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <rdfs:label>has Review</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <skos:definition>Each event has exactly one incoming reviewed VersionedEntity, pinned by stable ID, version and digest.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasSourceLink">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <rdfs:label>has Source Link</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:SourceLink" />
+    <skos:definition>Reviewed legal claims and rights-sensitive observations require exact supported links.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasTemporalValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:Entity" />
+    <rdfs:label>has Temporal Value</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:TemporalValue" />
+    <skos:definition>One per relevant dimension and scope, with explicit states.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:hasTranslation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslatableVersion" />
+    <rdfs:label>has Translation</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <skos:definition>Pin exact master version and digest; no reverse materialization or propagation across master revisions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:identifiesISOClause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ISOReferenceAttachment" />
+    <rdfs:label>identifies ISO Clause</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ISOClausePointer" />
+    <skos:definition>Reference-only locator, no binding force or equivalence.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:isoClause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ISOClausePointer" />
+    <rdfs:label>iso Clause</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact reference identifier as recorded; no standard text.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:isoEdition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ISOClausePointer" />
+    <rdfs:label>iso Edition</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact edition label as recorded; unknown is explicit and has no fabricated value.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:isoSourceSection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ISOReferenceAttachment" />
+    <rdfs:label>iso Source Section</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact public-source section as recorded; a pinpoint need not match a registered passage label.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:issuedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryDocument" />
+    <rdfs:label>issued By</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:RegulatoryAuthority" />
+    <skos:definition>Publisher and legal authority roles require independent evidence.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:jurisdictionCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>jurisdiction Code</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Explicit jurisdiction scope.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:labelText">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>label Text</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Locale-specific label or reviewed wording. Missing or held content stays outside approved display.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:listingCategoryCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ListingCategoryObservation" />
+    <rdfs:label>listing Category Code</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Alert category code, distinct from a device product code.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:listingNotes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ListingCategoryObservation" />
+    <rdfs:label>listing Notes</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact observed wording, scoped to row.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:localeCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>locale Code</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>ur-Latn-PK or ur-PK in this scope.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:locator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:SourcePassage" />
+    <rdfs:label>locator</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact section and span/display locator when available.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:masterDigest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>master Digest</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Digest of the reviewed English master and its source dependencies.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:masterStableId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>master Stable Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Stable identity of the owning English master; pin it with masterVersionId and masterDigest.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:masterVersionId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>master Version Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact version of the owning TranslatableVersion.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:normativeForce">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>normative Force</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact register enum, independent of approval.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:observedInAlert">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:FirmListingObservation" />
+    <rdfs:label>observed In Alert</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ImportAlertVersion" />
+    <skos:definition>Pin the observed alert view.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:observedOrganization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:FirmListingObservation" />
+    <rdfs:label>observed Organization</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:ManufacturerOrganization" />
+    <skos:definition>Optional reviewed identity link; source display text alone can be preserved.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:passageInVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:SourcePassage" />
+    <rdfs:label>passage In Version</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <skos:definition>Exact version parent.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:permittedUse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <rdfs:label>permitted Use</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Preserve scoped source rights verbatim; recorded permission is not review approval.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:predicateKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RelationshipAssertion" />
+    <rdfs:label>predicate Key</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Allowlisted relation metadata; no RDF predicate minting from input.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:referencesDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ISOReferenceAttachment" />
+    <rdfs:label>references Document</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <skos:definition>Pin the captured public supporting source; keep the verbatim locator and linkage status.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewDecision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>review Decision</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>APPROVED, REJECTED, or CHANGES_REQUIRED. Pending work has no completed review event.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewRationale">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>review Rationale</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Reason for the decision, with scope and review evidence.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewScope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>review Scope</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>One explicit scope: LANGUAGE, REGULATORY, SOURCE_RIGHTS or STRUCTURAL.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>review State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Independent review status.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewed At</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime" />
+    <skos:definition>Review time scoped to review event, separate from source dates.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewedDigest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewed Digest</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Digest of reviewed assertion plus pinned dependencies.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewedStableId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewed Stable Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Stable identity of incoming reviewed entity; pair with reviewedVersionId and reviewedDigest.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewedVersionId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewed Version Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Exact version of incoming reviewed entity.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewerId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewer Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Traceable responsible reviewer ID; protect personal data in public projections.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:reviewerRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:ReviewEvent" />
+    <rdfs:label>reviewer Role</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Authorized reviewer role; independent language review is required for locale display.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:sourceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryDocument" />
+    <rdfs:label>source Uri</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI" />
+    <skos:definition>Canonical locator alone establishes no verification.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:stableId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:Entity" />
+    <rdfs:label>stable Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Stable within a named resource family; preserve exact original keys and scope composite identifiers.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:stateReason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:Entity" />
+    <rdfs:label>state Reason</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Required for unknown, unresolved or inapplicable states; separate from evidence basis.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:statementText">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>statement Text</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Permitted source-derived draft paraphrase separate from interpretation.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:temporalBasis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TemporalValue" />
+    <rdfs:label>temporal Basis</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Source field, observation or documented reason why no date was established.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:topicHasEvidenceExpectation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:AuditTopic" />
+    <rdfs:label>topic Has Evidence Expectation</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:GuidanceEvidenceExpectation" />
+    <skos:definition>Preserve report context; separate any proposed document mappings.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:translationKind">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>translation Kind</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>LABEL or RECORD_WORDING; only record masters may carry RECORD_WORDING.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:translationReviewState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>translation Review State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>MISSING, UNREVIEWED, HELD, REVIEWED or REJECTED. Only scoped, independently approved, version-and-digest-matched content is eligible.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:translatorId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:TranslationLabel" />
+    <rdfs:label>translator Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Traceable author identifier for the exact translation version; distinct from an independent language reviewer.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:verificationState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>verification State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Preserve original evidence-verification state.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:versionId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:VersionedEntity" />
+    <rdfs:label>version Id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>Immutable and unique within family and stable identity.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:versionOfDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:DocumentVersion" />
+    <rdfs:label>version Of Document</rdfs:label>
+    <rdfs:range rdf:resource="urn:exportready:ontology:term:RegulatoryDocument" />
+    <skos:definition>Immutable version to its stable document.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="urn:exportready:ontology:term:workflowState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <rdfs:domain rdf:resource="urn:exportready:ontology:term:RegulatoryKnowledgeRecord" />
+    <rdfs:label>workflow State</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <skos:definition>DRAFT for Sprint 1D mappings.</skos:definition>
+  </rdf:Description>
+</rdf:RDF>

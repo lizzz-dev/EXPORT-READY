@@ -1,0 +1,49 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX g: <urn:exportready:ontology:graph:>
+
+SELECT DISTINCT ?violation WHERE {
+  { GRAPH g:approved { ?s ?p ?o } BIND("PI-001" AS ?violation) }
+  UNION { ?x a er:ApplicabilityDecision BIND("PI-002" AS ?violation) }
+  UNION {
+    ?e a er:LegalEvidenceExpectation ; a ?other .
+    FILTER (?other IN (er:GuidanceEvidenceExpectation, er:SuggestedEvidenceExpectation))
+    BIND("PI-003" AS ?violation)
+  }
+  UNION { ?x a er:FirmListingObservation ; er:approvalState "APPROVED" BIND("PI-004" AS ?violation) }
+  UNION {
+    ?x owl:sameAs|owl:equivalentClass ?y .
+    FILTER (?x != ?y)
+    BIND("PI-005" AS ?violation)
+  }
+  UNION {
+    ?x a er:OpenIssue .
+    FILTER (NOT EXISTS { ?x er:epistemicState ?state } ||
+            EXISTS { ?x er:epistemicState ?bad FILTER (?bad NOT IN ("UNKNOWN", "UNRESOLVED")) })
+    BIND("PI-006" AS ?violation)
+  }
+  UNION {
+    ?x er:dateDimension "REGULATORY_EFFECTIVENESS" ; er:dateLexicalValue ?date .
+    BIND("PI-007" AS ?violation)
+  }
+  UNION {
+    ?a er:edgeSubject ?s ; er:edgeObject ?m .
+    { ?reverse er:edgeSubject ?m ; er:edgeObject ?s }
+    UNION {
+      ?b er:edgeSubject ?m ; er:edgeObject ?end .
+      ?derived er:edgeSubject ?s ; er:edgeObject ?end .
+    }
+    BIND("PI-008" AS ?violation)
+  }
+  UNION {
+    ?x a/rdfs:subClassOf* ?kind ; er:approvalState "APPROVED" .
+    FILTER (?kind IN (er:FirmListingObservation, er:CandidateClassification, er:RegulatoryKnowledgeRecord))
+    BIND("PI-009" AS ?violation)
+  }
+  UNION {
+    ?x a/rdfs:subClassOf* er:TenantBoundRecord .
+    BIND("PI-010" AS ?violation)
+  }
+}
+ORDER BY ?violation

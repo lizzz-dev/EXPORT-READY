@@ -1,0 +1,12 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX s: <urn:exportready:ontology:version:synthetic:>
+PREFIX g: <urn:exportready:ontology:graph:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# Resolve the current asserted SourceLink and the exact capture owning its passage.
+# Proposed additions have their own graph and never supply this query's bindings.
+SELECT ?source ?version ?locator WHERE { GRAPH g:synthetic {
+  <urn:exportready:ontology:version:synthetic:guide:v1> er:hasSourceLink/er:citesPassage ?passage .
+  ?capture er:containsPassage ?passage ; er:versionOfDocument/er:stableId ?source ; er:versionId ?version .
+  ?passage er:locator ?locator .
+} }

@@ -1,0 +1,175 @@
+@prefix er: <urn:exportready:ontology:term:> .
+@prefix ex: <urn:exportready:ontology:shape:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:identity a sh:NodeShape ;
+    sh:targetClass er:Entity ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+ex:version a sh:NodeShape ;
+    sh:targetClass er:VersionedEntity ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:contentDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+ex:master a sh:NodeShape ;
+    sh:targetClass er:TranslatableVersion ;
+    sh:property [ sh:path er:englishMasterLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+ex:draft a sh:NodeShape ;
+    sh:targetClass er:RegulatoryKnowledgeRecord ;
+    sh:property [ sh:path er:workflowState ; sh:hasValue "DRAFT" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:approvalState ; sh:hasValue "NOT_APPROVED" ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:reviewState ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:verificationState ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:authorityCategory ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:normativeForce ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:jurisdictionCode ; sh:minCount 1 ] .
+
+ex:sourceVersion a sh:NodeShape ;
+    sh:targetClass er:DocumentVersion ;
+    sh:property [ sh:path er:versionOfDocument ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:permittedUse ; sh:hasValue "SYNTHETIC_TEST_ONLY" ; sh:maxCount 1 ] .
+
+ex:sourceLink a sh:NodeShape ;
+    sh:targetClass er:SourceLink ;
+    sh:property [ sh:path er:citesPassage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasSourceLink ] ; sh:minCount 1 ] .
+
+ex:passage a sh:NodeShape ;
+    sh:targetClass er:SourcePassage ;
+    sh:property [ sh:path er:locator ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:containsPassage ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path er:passageInVersion ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path [ sh:inversePath er:containsPassage ] ; sh:equals er:passageInVersion ] ]
+    ) .
+
+ex:criteria a sh:NodeShape ;
+    sh:targetClass er:ApplicabilityCriterion, er:EvidenceExpectation, er:OpenIssue ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "KNOWN" "UNKNOWN" "UNRESOLVED" "NOT_APPLICABLE" ) ] ;
+    sh:or (
+        [ sh:property [ sh:path er:epistemicState ; sh:hasValue "KNOWN" ] ]
+        [ sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) .
+
+ex:legalEvidence a sh:NodeShape ;
+    sh:targetClass er:LegalEvidenceExpectation ;
+    sh:property [ sh:path [ sh:inversePath er:hasEvidenceExpectation ] ;
+                  sh:minCount 1 ; sh:class er:ObligationCandidate ] ;
+    sh:property [ sh:path ( [ sh:inversePath er:hasEvidenceExpectation ] er:hasSourceLink ) ;
+                  sh:minCount 1 ] ;
+    sh:not [ sh:or ( [ sh:class er:GuidanceEvidenceExpectation ] [ sh:class er:SuggestedEvidenceExpectation ] ) ] .
+
+ex:openIssue a sh:NodeShape ;
+    sh:targetClass er:OpenIssue ;
+    sh:property [ sh:path er:epistemicState ; sh:in ( "UNKNOWN" "UNRESOLVED" ) ] .
+
+ex:auditTopic a sh:NodeShape ;
+    sh:targetClass er:AuditTopic ;
+    sh:property [ sh:path er:hasSourceLink ; sh:minCount 1 ] .
+
+ex:listing a sh:NodeShape ;
+    sh:targetClass er:FirmListingObservation ;
+    sh:property [ sh:path er:displayedFirmName ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:displayedFacility ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:observedInAlert ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:hasListedCategory ; sh:minCount 1 ] .
+
+ex:isoReference a sh:NodeShape ;
+    sh:targetClass er:ISOReferenceAttachment ;
+    sh:property [ sh:path er:identifiesISOClause ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:referencesDocument ; sh:maxCount 1 ] .
+
+ex:temporal a sh:NodeShape ;
+    sh:targetClass er:TemporalValue ;
+    sh:property [ sh:path [ sh:inversePath er:hasTemporalValue ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:dateDimension ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "GUIDANCE_REVISION" "PAGE_PUBLICATION" "LIST_ENTRY_PUBLICATION"
+                          "REGULATORY_EFFECTIVENESS" "SOURCE_RETRIEVAL" ) ] ;
+    sh:property [ sh:path er:temporalBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path er:epistemicState ; sh:hasValue "KNOWN" ] ;
+          sh:property [ sh:path er:datePrecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "day" "timestamp" ) ] ;
+          sh:property [ sh:path er:dateLexicalValue ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path er:epistemicState ; sh:in ( "UNKNOWN" "UNRESOLVED" "NOT_APPLICABLE" ) ] ;
+          sh:property [ sh:path er:dateLexicalValue ; sh:maxCount 0 ] ;
+          sh:property [ sh:path er:datePrecision ; sh:maxCount 0 ] ;
+          sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) ;
+    sh:sparql [
+        sh:message "A known date must parse at its recorded precision." ;
+        sh:select """
+            PREFIX er: <urn:exportready:ontology:term:>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this WHERE {
+              $this er:datePrecision ?precision ; er:dateLexicalValue ?value .
+              BIND(IF(?precision = "day", xsd:date(?value), xsd:dateTime(?value)) AS ?date)
+              FILTER(!BOUND(?date) ||
+                (?precision = "day" && !REGEX(?value, "^[0-9]{4}-[0-9]{2}-[0-9]{2}$")) ||
+                (?precision = "timestamp" && !REGEX(?value, "(Z|[+-][0-9]{2}:[0-9]{2})$")))
+            } """ ] .
+
+ex:translation a sh:NodeShape ;
+    sh:targetClass er:TranslationLabel ;
+    sh:property [ sh:path [ sh:inversePath er:hasTranslation ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:localeCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "ur-Latn-PK" "ur-PK" ) ] ;
+    sh:property [ sh:path er:translationKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "LABEL" "RECORD_WORDING" ) ] ;
+    sh:property [ sh:path er:translationReviewState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "MISSING" "UNREVIEWED" "HELD" "REVIEWED" "REJECTED" ) ] ;
+    sh:property [ sh:path er:masterStableId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:masterVersionId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:masterDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path er:translatorId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:sparql [
+        sh:message "Translation must bind to its exact master and a reviewed label needs an independent language approval." ;
+        sh:select """
+            PREFIX er: <urn:exportready:ontology:term:>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            SELECT $this WHERE {
+              $this er:masterStableId ?key ; er:masterVersionId ?version ; er:masterDigest ?digest ;
+                    er:translationReviewState ?status ; er:translatorId ?author ;
+                    er:translationKind ?kind ; er:stableId ?own ; er:versionId ?ov ; er:contentDigest ?od .
+              FILTER (NOT EXISTS {
+                ?master er:hasTranslation $this ; er:stableId ?key ; er:versionId ?version ; er:contentDigest ?digest .
+                FILTER (?kind = "LABEL" || EXISTS { ?master a/rdfs:subClassOf* er:RegulatoryKnowledgeRecord })
+              } || (?status = "REVIEWED" && NOT EXISTS {
+                $this er:hasReview ?review ; er:labelText ?label .
+                ?review er:reviewScope "LANGUAGE" ; er:reviewDecision "APPROVED" ;
+                        er:reviewerRole "INDEPENDENT_LANGUAGE_REVIEWER" ; er:reviewerId ?reviewer ;
+                        er:reviewedStableId ?own ; er:reviewedVersionId ?ov ; er:reviewedDigest ?od .
+                FILTER (?reviewer != ?author && STRLEN(?label) > 0)
+              }))
+            } """ ] .
+
+ex:review a sh:NodeShape ;
+    sh:targetClass er:ReviewEvent ;
+    sh:property [ sh:path [ sh:inversePath er:hasReview ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:reviewScope ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "LANGUAGE" "REGULATORY" "SOURCE_RIGHTS" "STRUCTURAL" ) ] ;
+    sh:property [ sh:path er:reviewDecision ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "APPROVED" "REJECTED" "CHANGES_REQUIRED" ) ] ;
+    sh:property [ sh:path er:reviewerId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:reviewerRole ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:reviewRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:reviewedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+                  sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ;
+    sh:property [ sh:path er:reviewedStableId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:reviewedVersionId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:reviewedDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:sparql [
+        sh:message "Review must bind to the exact reviewed payload." ;
+        sh:select """
+            PREFIX er: <urn:exportready:ontology:term:>
+            SELECT $this WHERE {
+              $this er:reviewedStableId ?id ; er:reviewedVersionId ?version ; er:reviewedDigest ?digest .
+              FILTER NOT EXISTS {
+                ?target er:hasReview $this ; er:stableId ?id ; er:versionId ?version ; er:contentDigest ?digest .
+              }
+            } """ ] .
+
+ex:private a sh:NodeShape ;
+    sh:targetClass er:TenantBoundRecord ;
+    sh:not [ sh:class er:TenantBoundRecord ] .

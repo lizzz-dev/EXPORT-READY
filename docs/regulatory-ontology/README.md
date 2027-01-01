@@ -1,5 +1,7 @@
 # Sprint 2A regulatory ontology
 
+The accepted 2A.2 design is the baseline for the [Sprint 2B implementation and local validation guide](../../ontology/README.md). The working catalog adds the two owner-authorized translation metadata properties for 2B. The external 2A.2 release retains its original hashes.
+
 Proposed conceptual specification (revision `2a.2`) for owner review under E1, REQ-SEMANTICS and D5. The accepted input checkpoint is `612c06e`. The [catalog](catalog.json) defines vocabulary, typed mapping paths and export constraints for later implementation. The [handoff](HANDOFF.md) records targeted correction evidence and pending implementation checks.
 
 | Deliverable | Location |

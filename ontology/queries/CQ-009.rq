@@ -1,0 +1,18 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX s: <urn:exportready:ontology:version:synthetic:>
+PREFIX g: <urn:exportready:ontology:graph:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?owner ?locale ?status ?display WHERE { GRAPH g:synthetic {
+  ?master er:hasTranslation ?text ; er:stableId ?owner ; er:versionId ?mv ; er:contentDigest ?md ; er:englishMasterLabel ?english .
+  ?text er:masterStableId ?owner ; er:masterVersionId ?mv ; er:masterDigest ?md ;
+        er:localeCode ?locale ; er:translationReviewState ?status ;
+        er:stableId ?tid ; er:versionId ?tv ; er:contentDigest ?td ; er:translatorId ?author .
+  OPTIONAL {
+    ?text er:hasReview ?review ; er:labelText ?localized .
+    ?review er:reviewScope "LANGUAGE" ; er:reviewDecision "APPROVED" ; er:reviewerRole "INDEPENDENT_LANGUAGE_REVIEWER" ;
+            er:reviewerId ?reviewer ; er:reviewedStableId ?tid ; er:reviewedVersionId ?tv ; er:reviewedDigest ?td .
+    FILTER (?status = "REVIEWED" && ?reviewer != ?author)
+  }
+  BIND(COALESCE(?localized, ?english) AS ?display)
+} } ORDER BY ?owner

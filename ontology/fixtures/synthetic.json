@@ -1,0 +1,474 @@
+[
+  {
+    "id": "guide",
+    "class": "GuidanceRecord",
+    "data": {
+      "workflowState": "DRAFT",
+      "approvalState": "NOT_APPROVED",
+      "reviewState": "PENDING",
+      "verificationState": "SYNTHETIC",
+      "jurisdictionCode": "SYNTHETIC-JURISDICTION",
+      "normativeForce": "GUIDANCE",
+      "authorityCategory": "SYNTHETIC",
+      "englishMasterLabel": "Synthetic example"
+    },
+    "links": {
+      "hasSourceLink": [
+        "citation"
+      ],
+      "hasAuditTopic": [
+        "topic"
+      ],
+      "hasEvidenceExpectation": [
+        "guidance",
+        "suggested"
+      ],
+      "hasTranslation": [
+        "translation-held"
+      ],
+      "hasOpenIssue": [
+        "issue"
+      ]
+    }
+  },
+  {
+    "id": "obligation",
+    "class": "ConditionalObligationCandidate",
+    "data": {
+      "workflowState": "DRAFT",
+      "approvalState": "NOT_APPROVED",
+      "reviewState": "PENDING",
+      "verificationState": "SYNTHETIC",
+      "jurisdictionCode": "SYNTHETIC-JURISDICTION",
+      "normativeForce": "CONDITIONAL",
+      "authorityCategory": "SYNTHETIC",
+      "englishMasterLabel": "Synthetic example"
+    },
+    "links": {
+      "hasSourceLink": [
+        "citation"
+      ],
+      "hasEvidenceExpectation": [
+        "legal"
+      ],
+      "hasCondition": [
+        "condition"
+      ],
+      "hasException": [
+        "exception"
+      ],
+      "hasApplicabilityCriterion": [
+        "criterion"
+      ],
+      "hasISOReference": [
+        "iso-reference"
+      ],
+      "addressesActorRole": [
+        "role"
+      ]
+    }
+  },
+  {
+    "id": "context",
+    "class": "ContextRecord",
+    "data": {
+      "workflowState": "DRAFT",
+      "approvalState": "NOT_APPROVED",
+      "reviewState": "PENDING",
+      "verificationState": "SYNTHETIC",
+      "jurisdictionCode": "SYNTHETIC-JURISDICTION",
+      "normativeForce": "GUIDANCE",
+      "authorityCategory": "SYNTHETIC",
+      "englishMasterLabel": "Synthetic example"
+    },
+    "links": {
+      "hasOpenIssue": [
+        "issue"
+      ]
+    }
+  },
+  {
+    "id": "criterion-record",
+    "class": "ClassificationCriterionRecord",
+    "data": {
+      "workflowState": "DRAFT",
+      "approvalState": "NOT_APPROVED",
+      "reviewState": "PENDING",
+      "verificationState": "SYNTHETIC",
+      "jurisdictionCode": "SYNTHETIC-JURISDICTION",
+      "normativeForce": "GUIDANCE",
+      "authorityCategory": "SYNTHETIC",
+      "englishMasterLabel": "Synthetic example"
+    }
+  },
+  {
+    "id": "citation",
+    "class": "SourceLink",
+    "links": {
+      "citesPassage": [
+        "passage"
+      ]
+    }
+  },
+  {
+    "id": "topic-citation",
+    "class": "SourceLink",
+    "links": {
+      "citesPassage": [
+        "passage"
+      ]
+    }
+  },
+  {
+    "id": "document",
+    "class": "RegulatoryDocument",
+    "links": {
+      "issuedBy": [
+        "authority"
+      ]
+    }
+  },
+  {
+    "id": "authority",
+    "class": "RegulatoryAuthority"
+  },
+  {
+    "id": "document-version",
+    "class": "ImportAlertVersion",
+    "data": {
+      "permittedUse": "SYNTHETIC_TEST_ONLY"
+    },
+    "links": {
+      "versionOfDocument": [
+        "document"
+      ],
+      "containsPassage": [
+        "passage"
+      ],
+      "hasTemporalValue": [
+        "page-date",
+        "revision-date",
+        "retrieval-date",
+        "effective-date"
+      ]
+    }
+  },
+  {
+    "id": "passage",
+    "class": "SourcePassage",
+    "data": {
+      "locator": "SYNTHETIC section 1"
+    }
+  },
+  {
+    "id": "category",
+    "class": "DeviceCategory",
+    "data": {
+      "englishMasterLabel": "Synthetic instrument"
+    },
+    "links": {
+      "hasCandidateUse": [
+        "intended-use"
+      ],
+      "hasCandidateClassification": [
+        "classification"
+      ],
+      "hasTranslation": [
+        "translation"
+      ]
+    }
+  },
+  {
+    "id": "intended-use",
+    "class": "IntendedUse",
+    "data": {
+      "englishMasterLabel": "Synthetic use"
+    }
+  },
+  {
+    "id": "classification",
+    "class": "CandidateClassification",
+    "data": {
+      "englishMasterLabel": "Synthetic candidate",
+      "classificationCode": "SYN-CODE"
+    }
+  },
+  {
+    "id": "role",
+    "class": "ActorRole",
+    "data": {
+      "englishMasterLabel": "Synthetic role"
+    }
+  },
+  {
+    "id": "condition",
+    "class": "Condition",
+    "data": {
+      "epistemicState": "KNOWN"
+    }
+  },
+  {
+    "id": "exception",
+    "class": "Exception",
+    "data": {
+      "epistemicState": "UNRESOLVED",
+      "stateReason": "Synthetic exception scope pending"
+    }
+  },
+  {
+    "id": "criterion",
+    "class": "ApplicabilityCriterion",
+    "data": {
+      "epistemicState": "UNKNOWN",
+      "stateReason": "Synthetic material unspecified"
+    }
+  },
+  {
+    "id": "topic",
+    "class": "AuditTopic",
+    "data": {
+      "englishMasterLabel": "Synthetic topic"
+    },
+    "links": {
+      "topicHasEvidenceExpectation": [
+        "guidance"
+      ],
+      "hasSourceLink": [
+        "topic-citation"
+      ]
+    }
+  },
+  {
+    "id": "legal",
+    "class": "LegalEvidenceExpectation",
+    "data": {
+      "epistemicState": "KNOWN"
+    }
+  },
+  {
+    "id": "guidance",
+    "class": "GuidanceEvidenceExpectation",
+    "data": {
+      "epistemicState": "KNOWN"
+    }
+  },
+  {
+    "id": "suggested",
+    "class": "SuggestedEvidenceExpectation",
+    "data": {
+      "epistemicState": "UNKNOWN",
+      "stateReason": "Synthetic evidence unavailable"
+    }
+  },
+  {
+    "id": "listing",
+    "class": "FirmListingObservation",
+    "data": {
+      "displayedFirmName": "Synthetic firm",
+      "displayedFacility": "Synthetic facility"
+    },
+    "links": {
+      "observedInAlert": [
+        "document-version"
+      ],
+      "hasListedCategory": [
+        "listing-category"
+      ]
+    }
+  },
+  {
+    "id": "listing-category",
+    "class": "ListingCategoryObservation",
+    "data": {
+      "listingCategoryCode": "SYN-CAT",
+      "listingNotes": "Synthetic scope"
+    },
+    "links": {
+      "hasTemporalValue": [
+        "entry-date"
+      ]
+    }
+  },
+  {
+    "id": "page-date",
+    "class": "TemporalValue",
+    "data": {
+      "dateDimension": "PAGE_PUBLICATION",
+      "temporalBasis": "Synthetic observation",
+      "epistemicState": "KNOWN",
+      "dateLexicalValue": "2000-01-03",
+      "datePrecision": "day"
+    }
+  },
+  {
+    "id": "revision-date",
+    "class": "TemporalValue",
+    "data": {
+      "dateDimension": "GUIDANCE_REVISION",
+      "temporalBasis": "Synthetic observation",
+      "epistemicState": "KNOWN",
+      "dateLexicalValue": "2000-01-02",
+      "datePrecision": "day"
+    }
+  },
+  {
+    "id": "retrieval-date",
+    "class": "TemporalValue",
+    "data": {
+      "dateDimension": "SOURCE_RETRIEVAL",
+      "temporalBasis": "Synthetic observation",
+      "epistemicState": "KNOWN",
+      "dateLexicalValue": "2000-01-04",
+      "datePrecision": "day"
+    }
+  },
+  {
+    "id": "entry-date",
+    "class": "TemporalValue",
+    "data": {
+      "dateDimension": "LIST_ENTRY_PUBLICATION",
+      "temporalBasis": "Synthetic observation",
+      "epistemicState": "KNOWN",
+      "dateLexicalValue": "2000-01-03",
+      "datePrecision": "day"
+    }
+  },
+  {
+    "id": "effective-date",
+    "class": "TemporalValue",
+    "data": {
+      "dateDimension": "REGULATORY_EFFECTIVENESS",
+      "temporalBasis": "Synthetic observation",
+      "epistemicState": "UNKNOWN",
+      "stateReason": "Synthetic effectiveness not established"
+    }
+  },
+  {
+    "id": "issue",
+    "class": "OpenIssue",
+    "data": {
+      "epistemicState": "UNRESOLVED",
+      "stateReason": "Synthetic coverage gap"
+    }
+  },
+  {
+    "id": "edge",
+    "class": "RelationshipAssertion",
+    "data": {
+      "predicateKey": "DEPENDS_ON"
+    },
+    "links": {
+      "edgeSubject": [
+        "obligation"
+      ],
+      "edgeObject": [
+        "criterion-record"
+      ]
+    }
+  },
+  {
+    "id": "iso-reference",
+    "class": "ISOReferenceAttachment",
+    "data": {
+      "isoSourceSection": "SYNTHETIC section 1"
+    },
+    "links": {
+      "identifiesISOClause": [
+        "iso-pointer"
+      ],
+      "referencesDocument": [
+        "document-version"
+      ]
+    }
+  },
+  {
+    "id": "iso-pointer",
+    "class": "ISOClausePointer",
+    "data": {
+      "isoEdition": "SYNTHETIC edition",
+      "isoClause": "SYNTHETIC clause"
+    }
+  },
+  {
+    "id": "translation",
+    "class": "TranslationLabel",
+    "data": {
+      "localeCode": "ur-Latn-PK",
+      "translationKind": "LABEL",
+      "translationReviewState": "REVIEWED",
+      "labelText": "Synthetic test label",
+      "masterStableId": "SYNTHETIC-category",
+      "masterVersionId": "v1",
+      "masterDigest": "@digest:category",
+      "translatorId": "SYNTHETIC-translator"
+    },
+    "links": {
+      "hasReview": [
+        "language-review"
+      ]
+    }
+  },
+  {
+    "id": "translation-held",
+    "class": "TranslationLabel",
+    "data": {
+      "localeCode": "ur-PK",
+      "translationKind": "RECORD_WORDING",
+      "translationReviewState": "HELD",
+      "masterStableId": "SYNTHETIC-guide",
+      "masterVersionId": "v1",
+      "masterDigest": "@digest:guide",
+      "translatorId": "SYNTHETIC-translator"
+    }
+  },
+  {
+    "id": "language-review",
+    "class": "ReviewEvent",
+    "data": {
+      "reviewedStableId": "SYNTHETIC-translation",
+      "reviewedVersionId": "v1",
+      "reviewedDigest": "@digest:translation",
+      "reviewScope": "LANGUAGE",
+      "reviewDecision": "APPROVED",
+      "reviewerRole": "INDEPENDENT_LANGUAGE_REVIEWER",
+      "reviewerId": "SYNTHETIC-reviewer",
+      "reviewRationale": "Synthetic demonstration only",
+      "reviewedAt": "2000-01-05T00:00:00Z"
+    }
+  },
+  {
+    "id": "edge-related",
+    "class": "RelationshipAssertion",
+    "data": {
+      "predicateKey": "RELATED_TO"
+    },
+    "links": {
+      "edgeSubject": [
+        "criterion-record"
+      ],
+      "edgeObject": [
+        "context"
+      ]
+    }
+  },
+  {
+    "id": "alternate-capture",
+    "class": "ImportAlertVersion",
+    "data": {
+      "permittedUse": "SYNTHETIC_TEST_ONLY"
+    },
+    "links": {
+      "versionOfDocument": [
+        "document"
+      ]
+    }
+  },
+  {
+    "id": "organization-a",
+    "class": "ManufacturerOrganization"
+  },
+  {
+    "id": "organization-b",
+    "class": "ManufacturerOrganization"
+  }
+]

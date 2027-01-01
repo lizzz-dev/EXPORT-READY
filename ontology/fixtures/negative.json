@@ -1,0 +1,315 @@
+[
+  {
+    "id": "direct-record-citation",
+    "subject": "guide",
+    "predicate": "citesPassage",
+    "values": [
+      "@passage"
+    ]
+  },
+  {
+    "id": "wrong-citation-target",
+    "subject": "citation",
+    "predicate": "citesPassage",
+    "values": [
+      "@document-version"
+    ]
+  },
+  {
+    "id": "missing-citation",
+    "subject": "citation",
+    "predicate": "citesPassage",
+    "values": []
+  },
+  {
+    "id": "invalid-digest",
+    "subject": "guide",
+    "predicate": "contentDigest",
+    "values": [
+      "bad"
+    ]
+  },
+  {
+    "id": "stale-master",
+    "subject": "translation",
+    "predicate": "masterStableId",
+    "values": [
+      "SYNTHETIC-stale"
+    ]
+  },
+  {
+    "id": "missing-translator",
+    "subject": "translation",
+    "predicate": "translatorId",
+    "values": []
+  },
+  {
+    "id": "self-review",
+    "subject": "language-review",
+    "focus": "translation",
+    "predicate": "reviewerId",
+    "values": [
+      "SYNTHETIC-translator"
+    ]
+  },
+  {
+    "id": "stale-review",
+    "subject": "language-review",
+    "predicate": "reviewedVersionId",
+    "values": [
+      "v0"
+    ]
+  },
+  {
+    "id": "inadequate-rights",
+    "subject": "document-version",
+    "predicate": "permittedUse",
+    "values": [
+      "UNKNOWN"
+    ]
+  },
+  {
+    "id": "draft-false-approval",
+    "subject": "guide",
+    "predicate": "approvalState",
+    "values": [
+      "APPROVED"
+    ]
+  },
+  {
+    "id": "fabricated-unknown-date",
+    "subject": "effective-date",
+    "predicate": "dateLexicalValue",
+    "values": [
+      "2000-01-03"
+    ]
+  },
+  {
+    "id": "impossible-known-date",
+    "subject": "page-date",
+    "predicate": "dateLexicalValue",
+    "values": [
+      "2000-02-30"
+    ]
+  },
+  {
+    "id": "wrong-exception-type",
+    "subject": "obligation",
+    "predicate": "hasException",
+    "values": [
+      "@criterion"
+    ]
+  },
+  {
+    "id": "unqualified-evidence",
+    "subject": "guide",
+    "focus": "legal",
+    "predicate": "hasEvidenceExpectation",
+    "values": [
+      "@legal"
+    ]
+  },
+  {
+    "id": "private-assertion",
+    "subject": "guide",
+    "predicate": "@type",
+    "values": [
+      "#BuyerConditionRecord"
+    ],
+    "append": true
+  },
+  {
+    "id": "wrong-evidence-topic",
+    "subject": "topic",
+    "predicate": "topicHasEvidenceExpectation",
+    "values": [
+      "@legal"
+    ]
+  },
+  {
+    "id": "missing-edgeSubject",
+    "subject": "edge",
+    "predicate": "edgeSubject",
+    "values": []
+  },
+  {
+    "id": "excess-edgeSubject",
+    "subject": "edge",
+    "predicate": "edgeSubject",
+    "values": [
+      "@obligation",
+      "@guide"
+    ]
+  },
+  {
+    "id": "missing-edgeObject",
+    "subject": "edge",
+    "predicate": "edgeObject",
+    "values": []
+  },
+  {
+    "id": "excess-edgeObject",
+    "subject": "edge",
+    "predicate": "edgeObject",
+    "values": [
+      "@criterion-record",
+      "@context"
+    ]
+  },
+  {
+    "id": "missing-predicateKey",
+    "subject": "edge",
+    "predicate": "predicateKey",
+    "values": []
+  },
+  {
+    "id": "excess-predicateKey",
+    "subject": "edge",
+    "predicate": "predicateKey",
+    "values": [
+      "DEPENDS_ON",
+      "RELATED_TO"
+    ]
+  },
+  {
+    "id": "missing-listingCategoryCode",
+    "subject": "listing-category",
+    "predicate": "listingCategoryCode",
+    "values": []
+  },
+  {
+    "id": "excess-listingCategoryCode",
+    "subject": "listing-category",
+    "predicate": "listingCategoryCode",
+    "values": [
+      "SYN-CAT",
+      "SYN-OTHER"
+    ]
+  },
+  {
+    "id": "excess-observedOrganization",
+    "subject": "listing",
+    "predicate": "observedOrganization",
+    "values": [
+      "@organization-a",
+      "@organization-b"
+    ]
+  },
+  {
+    "id": "excess-statementText",
+    "subject": "guide",
+    "predicate": "statementText",
+    "values": [
+      "Synthetic text A",
+      "Synthetic text B"
+    ]
+  },
+  {
+    "id": "excess-sourceUri",
+    "subject": "document",
+    "predicate": "sourceUri",
+    "values": [
+      "urn:synthetic:a",
+      "urn:synthetic:b"
+    ],
+    "datatype": "anyURI"
+  },
+  {
+    "id": "excess-classificationCode",
+    "subject": "classification",
+    "predicate": "classificationCode",
+    "values": [
+      "SYN-A",
+      "SYN-B"
+    ]
+  },
+  {
+    "id": "excess-listingNotes",
+    "subject": "listing-category",
+    "predicate": "listingNotes",
+    "values": [
+      "Synthetic A",
+      "Synthetic B"
+    ]
+  },
+  {
+    "id": "excess-isoEdition",
+    "subject": "iso-pointer",
+    "predicate": "isoEdition",
+    "values": [
+      "Synthetic edition A",
+      "Synthetic edition B"
+    ]
+  },
+  {
+    "id": "excess-isoClause",
+    "subject": "iso-pointer",
+    "predicate": "isoClause",
+    "values": [
+      "Synthetic clause A",
+      "Synthetic clause B"
+    ]
+  },
+  {
+    "id": "excess-isoSourceSection",
+    "subject": "iso-reference",
+    "predicate": "isoSourceSection",
+    "values": [
+      "Synthetic section A",
+      "Synthetic section B"
+    ]
+  },
+  {
+    "id": "passage-missing-owner",
+    "subject": "document-version",
+    "predicate": "containsPassage",
+    "values": [],
+    "focus": "passage"
+  },
+  {
+    "id": "passage-excess-owner",
+    "subject": "alternate-capture",
+    "predicate": "containsPassage",
+    "values": [
+      "@passage"
+    ],
+    "focus": "passage"
+  },
+  {
+    "id": "passage-wrong-materialized-inverse",
+    "subject": "passage",
+    "predicate": "passageInVersion",
+    "values": [
+      "@alternate-capture"
+    ]
+  },
+  {
+    "id": "passage-excess-materialized-inverse",
+    "subject": "passage",
+    "predicate": "passageInVersion",
+    "values": [
+      "@document-version",
+      "@alternate-capture"
+    ]
+  },
+  {
+    "id": "closed-open-issue",
+    "subject": "issue",
+    "predicate": "epistemicState",
+    "values": [
+      "NOT_APPLICABLE"
+    ]
+  },
+  {
+    "id": "missing-open-issue-status",
+    "subject": "issue",
+    "predicate": "epistemicState",
+    "values": []
+  },
+  {
+    "id": "missing-iso-pointer",
+    "subject": "iso-reference",
+    "predicate": "identifiesISOClause",
+    "values": []
+  }
+]
