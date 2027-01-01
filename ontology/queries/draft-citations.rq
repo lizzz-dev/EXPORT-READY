@@ -1,0 +1,8 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT (COUNT(?link) AS ?count) WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record er:hasSourceLink ?link .
+    ?link er:citesPassage ?passage .
+    ?capture er:containsPassage ?passage ; er:versionOfDocument ?document .
+  }
+}

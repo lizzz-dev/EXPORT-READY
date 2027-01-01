@@ -1,0 +1,19 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX d: <urn:exportready:ontology:draft:>
+SELECT ?kind ?itemId ?state (COUNT(DISTINCT ?recordId) AS ?recordCount) WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    {
+      ?record er:stableId ?recordId ; er:hasOpenIssue ?item .
+      ?item a er:OpenIssue ; er:stableId ?itemId ; er:epistemicState ?state .
+      BIND("OpenIssue" AS ?kind)
+    }
+    UNION
+    {
+      ?record er:stableId ?recordId ; er:hasHeldBoundary ?item .
+      ?item a er:HeldFieldBoundary ; er:stableId ?itemId ; er:epistemicState ?state .
+      BIND("HeldFieldBoundary" AS ?kind)
+    }
+  }
+}
+GROUP BY ?kind ?itemId ?state
+ORDER BY ?kind ?itemId

@@ -1,0 +1,12 @@
+PREFIX er: <urn:exportready:ontology:term:>
+ASK {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    VALUES ?directPredicate {
+      er:EXCEPTION_TO
+      er:RELATED_TO
+      er:EVIDENCE_FOR
+      er:DEPENDS_ON
+    }
+    ?s ?directPredicate ?o .
+  }
+}

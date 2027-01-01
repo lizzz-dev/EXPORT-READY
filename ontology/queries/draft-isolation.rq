@@ -1,0 +1,5 @@
+ASK {
+  { ?s ?p ?o }
+  UNION { GRAPH ?g { ?s ?p ?o }
+          FILTER (?g != <urn:exportready:ontology:graph:quarantine>) }
+}

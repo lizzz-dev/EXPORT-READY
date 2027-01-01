@@ -1,0 +1,18 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?docId ?authorityId ?docVersionId ?dimension ?state ?dateValue WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?doc a er:RegulatoryDocument ;
+         er:stableId ?docId ;
+         er:issuedBy ?authority .
+    ?authority a er:RegulatoryAuthority ;
+               er:stableId ?authorityId .
+    ?capture er:versionOfDocument ?doc ;
+             er:stableId ?docVersionId ;
+             er:hasTemporalValue ?temporal .
+    ?temporal a er:TemporalValue ;
+              er:dateDimension ?dimension ;
+              er:epistemicState ?state .
+    OPTIONAL { ?temporal er:dateLexicalValue ?dateValue }
+  }
+}
+ORDER BY ?docId ?dimension

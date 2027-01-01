@@ -1,0 +1,17 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?recordId ?label ?linkId ?docId ?docVersionId ?locator ?permittedUse WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record er:stableId ?recordId ;
+            er:englishMasterLabel ?label ;
+            er:hasSourceLink ?link .
+    ?link er:stableId ?linkId ;
+          er:citesPassage ?passage .
+    ?passage er:locator ?locator .
+    ?capture er:containsPassage ?passage ;
+             er:stableId ?docVersionId ;
+             er:permittedUse ?permittedUse ;
+             er:versionOfDocument ?doc .
+    ?doc er:stableId ?docId .
+  }
+}
+ORDER BY ?recordId ?linkId

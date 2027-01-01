@@ -1,0 +1,35 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?wrapperClass ?state (COUNT(DISTINCT ?wrapper) AS ?count) WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    {
+      ?record er:hasApplicabilityCriterion ?wrapper .
+      ?wrapper a er:ApplicabilityCriterion ; er:epistemicState ?state .
+      BIND("ApplicabilityCriterion" AS ?wrapperClass)
+    }
+    UNION
+    {
+      ?record er:hasCondition ?wrapper .
+      ?wrapper a er:Condition ; er:epistemicState ?state .
+      BIND("Condition" AS ?wrapperClass)
+    }
+    UNION
+    {
+      ?record er:hasException ?wrapper .
+      ?wrapper a er:Exception ; er:epistemicState ?state .
+      BIND("Exception" AS ?wrapperClass)
+    }
+    UNION
+    {
+      VALUES ?wrapperClassName {
+        er:LegalEvidenceExpectation
+        er:GuidanceEvidenceExpectation
+        er:SuggestedEvidenceExpectation
+      }
+      ?record er:hasEvidenceExpectation ?wrapper .
+      ?wrapper a ?wrapperClassName ; er:epistemicState ?state .
+      BIND(REPLACE(STR(?wrapperClassName), "^urn:exportready:ontology:term:", "") AS ?wrapperClass)
+    }
+  }
+}
+GROUP BY ?wrapperClass ?state
+ORDER BY ?wrapperClass ?state
