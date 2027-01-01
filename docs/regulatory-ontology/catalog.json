@@ -2,6 +2,9 @@
   "version": "2a.2",
   "status": "PROPOSED_DESIGN_ONLY",
   "profile": "bounded OWL 2 RL",
+  "disjointClasses": [
+    ["LegalEvidenceExpectation", "GuidanceEvidenceExpectation"]
+  ],
   "classes": [
     {
       "id": "Entity",
@@ -893,6 +896,20 @@
       "range": "xsd:string",
       "assertedCardinality": "1",
       "constraint": "Stable identity of incoming reviewed entity; pair with reviewedVersionId and reviewedDigest."
+    },
+    {
+      "id": "masterStableId",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Stable identity of the owning English master; pin it with masterVersionId and masterDigest."
+    },
+    {
+      "id": "translatorId",
+      "domain": "TranslationLabel",
+      "range": "xsd:string",
+      "assertedCardinality": "1",
+      "constraint": "Traceable author identifier for the exact translation version; distinct from an independent language reviewer."
     }
   ],
   "postgresConceptKinds": {

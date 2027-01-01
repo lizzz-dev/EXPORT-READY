@@ -1,0 +1,266 @@
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ImportAlertVersion> .
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <urn:exportready:ontology:term:contentDigest> "d9c075ab7bec1b294be11a56c8bcc0e8d1aea464b1e91a88a6efbc867fd8760b" .
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <urn:exportready:ontology:term:permittedUse> "SYNTHETIC_TEST_ONLY" .
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-alternate-capture" .
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:alternate-capture:v1> <urn:exportready:ontology:term:versionOfDocument> <urn:exportready:ontology:version:synthetic:document:v1> .
+<urn:exportready:ontology:version:synthetic:authority:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:RegulatoryAuthority> .
+<urn:exportready:ontology:version:synthetic:authority:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-authority" .
+<urn:exportready:ontology:version:synthetic:category:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:DeviceCategory> .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:contentDigest> "dc2d971cf82474cc8dc47bcbf4f80726a3475ae35a65d73a2f9e931dac79b709" .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic instrument" .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:hasCandidateClassification> <urn:exportready:ontology:version:synthetic:classification:v1> .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:hasCandidateUse> <urn:exportready:ontology:version:synthetic:intended-use:v1> .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:hasTranslation> <urn:exportready:ontology:version:synthetic:translation:v1> .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-category" .
+<urn:exportready:ontology:version:synthetic:category:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:citation:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:SourceLink> .
+<urn:exportready:ontology:version:synthetic:citation:v1> <urn:exportready:ontology:term:citesPassage> <urn:exportready:ontology:version:synthetic:passage:v1> .
+<urn:exportready:ontology:version:synthetic:citation:v1> <urn:exportready:ontology:term:contentDigest> "c6dea65b09241e96d875a8c41330363b353f65e2efc4def767f0028025fc40ee" .
+<urn:exportready:ontology:version:synthetic:citation:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-citation" .
+<urn:exportready:ontology:version:synthetic:citation:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:classification:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:CandidateClassification> .
+<urn:exportready:ontology:version:synthetic:classification:v1> <urn:exportready:ontology:term:classificationCode> "SYN-CODE" .
+<urn:exportready:ontology:version:synthetic:classification:v1> <urn:exportready:ontology:term:contentDigest> "da42f89a919aa0c8f24ce3598ba716ed81d9f8a13f17f344b5c3257932115b85" .
+<urn:exportready:ontology:version:synthetic:classification:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic candidate" .
+<urn:exportready:ontology:version:synthetic:classification:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-classification" .
+<urn:exportready:ontology:version:synthetic:classification:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:condition:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:Condition> .
+<urn:exportready:ontology:version:synthetic:condition:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:condition:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-condition" .
+<urn:exportready:ontology:version:synthetic:context:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ContextRecord> .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:approvalState> "NOT_APPROVED" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:authorityCategory> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:contentDigest> "efeb7acd04f37970bd86152d5d6741323b22dfee7f86cf4a52ca8b514de70b62" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic example" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:hasOpenIssue> <urn:exportready:ontology:version:synthetic:issue:v1> .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:jurisdictionCode> "SYNTHETIC-JURISDICTION" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:normativeForce> "GUIDANCE" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:reviewState> "PENDING" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-context" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:verificationState> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:context:v1> <urn:exportready:ontology:term:workflowState> "DRAFT" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ClassificationCriterionRecord> .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:approvalState> "NOT_APPROVED" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:authorityCategory> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:contentDigest> "de0c524fed60db830b55861ded762fbbae7fb7443c04fc25ca1eba27eddb9b3c" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic example" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:jurisdictionCode> "SYNTHETIC-JURISDICTION" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:normativeForce> "GUIDANCE" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:reviewState> "PENDING" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-criterion-record" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:verificationState> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:criterion-record:v1> <urn:exportready:ontology:term:workflowState> "DRAFT" .
+<urn:exportready:ontology:version:synthetic:criterion:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ApplicabilityCriterion> .
+<urn:exportready:ontology:version:synthetic:criterion:v1> <urn:exportready:ontology:term:epistemicState> "UNKNOWN" .
+<urn:exportready:ontology:version:synthetic:criterion:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-criterion" .
+<urn:exportready:ontology:version:synthetic:criterion:v1> <urn:exportready:ontology:term:stateReason> "Synthetic material unspecified" .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ImportAlertVersion> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:containsPassage> <urn:exportready:ontology:version:synthetic:passage:v1> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:contentDigest> "2fb703f6435bc5b3726289bdf01f2a17777529ffaa5d378270f500ac94ef1f5d" .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:hasTemporalValue> <urn:exportready:ontology:version:synthetic:effective-date:v1> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:hasTemporalValue> <urn:exportready:ontology:version:synthetic:page-date:v1> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:hasTemporalValue> <urn:exportready:ontology:version:synthetic:retrieval-date:v1> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:hasTemporalValue> <urn:exportready:ontology:version:synthetic:revision-date:v1> .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:permittedUse> "SYNTHETIC_TEST_ONLY" .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-document-version" .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:document-version:v1> <urn:exportready:ontology:term:versionOfDocument> <urn:exportready:ontology:version:synthetic:document:v1> .
+<urn:exportready:ontology:version:synthetic:document:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:RegulatoryDocument> .
+<urn:exportready:ontology:version:synthetic:document:v1> <urn:exportready:ontology:term:issuedBy> <urn:exportready:ontology:version:synthetic:authority:v1> .
+<urn:exportready:ontology:version:synthetic:document:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-document" .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:RelationshipAssertion> .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:contentDigest> "085f5d975af6665cb6fed58bdd22009eee5675192383e1ad46addc6d21590d79" .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:edgeObject> <urn:exportready:ontology:version:synthetic:context:v1> .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:edgeSubject> <urn:exportready:ontology:version:synthetic:criterion-record:v1> .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:predicateKey> "RELATED_TO" .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-edge-related" .
+<urn:exportready:ontology:version:synthetic:edge-related:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:edge:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:RelationshipAssertion> .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:contentDigest> "36a1a7c2af048c787538728ca20317ecb0f4fcd48f6195ec4181c1ea1f9394d6" .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:edgeObject> <urn:exportready:ontology:version:synthetic:criterion-record:v1> .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:edgeSubject> <urn:exportready:ontology:version:synthetic:obligation:v1> .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:predicateKey> "DEPENDS_ON" .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-edge" .
+<urn:exportready:ontology:version:synthetic:edge:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TemporalValue> .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <urn:exportready:ontology:term:dateDimension> "REGULATORY_EFFECTIVENESS" .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <urn:exportready:ontology:term:epistemicState> "UNKNOWN" .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-effective-date" .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <urn:exportready:ontology:term:stateReason> "Synthetic effectiveness not established" .
+<urn:exportready:ontology:version:synthetic:effective-date:v1> <urn:exportready:ontology:term:temporalBasis> "Synthetic observation" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TemporalValue> .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:dateDimension> "LIST_ENTRY_PUBLICATION" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:dateLexicalValue> "2000-01-03" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:datePrecision> "day" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-entry-date" .
+<urn:exportready:ontology:version:synthetic:entry-date:v1> <urn:exportready:ontology:term:temporalBasis> "Synthetic observation" .
+<urn:exportready:ontology:version:synthetic:exception:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:Exception> .
+<urn:exportready:ontology:version:synthetic:exception:v1> <urn:exportready:ontology:term:epistemicState> "UNRESOLVED" .
+<urn:exportready:ontology:version:synthetic:exception:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-exception" .
+<urn:exportready:ontology:version:synthetic:exception:v1> <urn:exportready:ontology:term:stateReason> "Synthetic exception scope pending" .
+<urn:exportready:ontology:version:synthetic:guidance:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:GuidanceEvidenceExpectation> .
+<urn:exportready:ontology:version:synthetic:guidance:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:guidance:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-guidance" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:GuidanceRecord> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:approvalState> "NOT_APPROVED" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:authorityCategory> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:contentDigest> "7cb7bd1ffb6775ff78da3d8b3c976e8dbb36193261288c13ec3c3747e0f5a282" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic example" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasAuditTopic> <urn:exportready:ontology:version:synthetic:topic:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasEvidenceExpectation> <urn:exportready:ontology:version:synthetic:guidance:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasEvidenceExpectation> <urn:exportready:ontology:version:synthetic:suggested:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasOpenIssue> <urn:exportready:ontology:version:synthetic:issue:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasSourceLink> <urn:exportready:ontology:version:synthetic:citation:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:hasTranslation> <urn:exportready:ontology:version:synthetic:translation-held:v1> .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:jurisdictionCode> "SYNTHETIC-JURISDICTION" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:normativeForce> "GUIDANCE" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:reviewState> "PENDING" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-guide" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:verificationState> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:guide:v1> <urn:exportready:ontology:term:workflowState> "DRAFT" .
+<urn:exportready:ontology:version:synthetic:intended-use:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:IntendedUse> .
+<urn:exportready:ontology:version:synthetic:intended-use:v1> <urn:exportready:ontology:term:contentDigest> "6ad678999f179b536a1aa5bd367b58e17d145e0bb420c9cd1748da87a4e8bda0" .
+<urn:exportready:ontology:version:synthetic:intended-use:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic use" .
+<urn:exportready:ontology:version:synthetic:intended-use:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-intended-use" .
+<urn:exportready:ontology:version:synthetic:intended-use:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ISOClausePointer> .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <urn:exportready:ontology:term:contentDigest> "adbb2d4ea6729a7f9d03616b42bf19ac5c5465f74ec2e3011df8a6c9c5a69ce2" .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <urn:exportready:ontology:term:isoClause> "SYNTHETIC clause" .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <urn:exportready:ontology:term:isoEdition> "SYNTHETIC edition" .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-iso-pointer" .
+<urn:exportready:ontology:version:synthetic:iso-pointer:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ISOReferenceAttachment> .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:contentDigest> "65e89da9141d4b57ad3270d5cf9d5b63a824ddac238e7896e04ba7dce487123c" .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:identifiesISOClause> <urn:exportready:ontology:version:synthetic:iso-pointer:v1> .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:isoSourceSection> "SYNTHETIC section 1" .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:referencesDocument> <urn:exportready:ontology:version:synthetic:document-version:v1> .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-iso-reference" .
+<urn:exportready:ontology:version:synthetic:iso-reference:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:issue:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:OpenIssue> .
+<urn:exportready:ontology:version:synthetic:issue:v1> <urn:exportready:ontology:term:epistemicState> "UNRESOLVED" .
+<urn:exportready:ontology:version:synthetic:issue:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-issue" .
+<urn:exportready:ontology:version:synthetic:issue:v1> <urn:exportready:ontology:term:stateReason> "Synthetic coverage gap" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ReviewEvent> .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewDecision> "APPROVED" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewRationale> "Synthetic demonstration only" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewScope> "LANGUAGE" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewedAt> "2000-01-05T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewedDigest> "aa1cbbf0561b1d0a92f842a21d1c5d0e3374bb0d0698efab899b4cacc6c03489" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewedStableId> "SYNTHETIC-translation" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewedVersionId> "v1" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewerId> "SYNTHETIC-reviewer" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:reviewerRole> "INDEPENDENT_LANGUAGE_REVIEWER" .
+<urn:exportready:ontology:version:synthetic:language-review:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-language-review" .
+<urn:exportready:ontology:version:synthetic:legal:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:LegalEvidenceExpectation> .
+<urn:exportready:ontology:version:synthetic:legal:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:legal:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-legal" .
+<urn:exportready:ontology:version:synthetic:listing-category:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ListingCategoryObservation> .
+<urn:exportready:ontology:version:synthetic:listing-category:v1> <urn:exportready:ontology:term:hasTemporalValue> <urn:exportready:ontology:version:synthetic:entry-date:v1> .
+<urn:exportready:ontology:version:synthetic:listing-category:v1> <urn:exportready:ontology:term:listingCategoryCode> "SYN-CAT" .
+<urn:exportready:ontology:version:synthetic:listing-category:v1> <urn:exportready:ontology:term:listingNotes> "Synthetic scope" .
+<urn:exportready:ontology:version:synthetic:listing-category:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-listing-category" .
+<urn:exportready:ontology:version:synthetic:listing:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:FirmListingObservation> .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:contentDigest> "252800969dc6e4d616e1d4c63cdece31390fadd4cb7902aecacfcb62f95a4aae" .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:displayedFacility> "Synthetic facility" .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:displayedFirmName> "Synthetic firm" .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:hasListedCategory> <urn:exportready:ontology:version:synthetic:listing-category:v1> .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:observedInAlert> <urn:exportready:ontology:version:synthetic:document-version:v1> .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-listing" .
+<urn:exportready:ontology:version:synthetic:listing:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ConditionalObligationCandidate> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:addressesActorRole> <urn:exportready:ontology:version:synthetic:role:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:approvalState> "NOT_APPROVED" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:authorityCategory> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:contentDigest> "69aabd8eeddf1f7a750cd51572bc0d4b4c278aff8f9ad6b8c44c49099e312765" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic example" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasApplicabilityCriterion> <urn:exportready:ontology:version:synthetic:criterion:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasCondition> <urn:exportready:ontology:version:synthetic:condition:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasEvidenceExpectation> <urn:exportready:ontology:version:synthetic:legal:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasException> <urn:exportready:ontology:version:synthetic:exception:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasISOReference> <urn:exportready:ontology:version:synthetic:iso-reference:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:hasSourceLink> <urn:exportready:ontology:version:synthetic:citation:v1> .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:jurisdictionCode> "SYNTHETIC-JURISDICTION" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:normativeForce> "CONDITIONAL" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:reviewState> "PENDING" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-obligation" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:verificationState> "SYNTHETIC" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:obligation:v1> <urn:exportready:ontology:term:workflowState> "DRAFT" .
+<urn:exportready:ontology:version:synthetic:organization-a:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ManufacturerOrganization> .
+<urn:exportready:ontology:version:synthetic:organization-a:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-organization-a" .
+<urn:exportready:ontology:version:synthetic:organization-b:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ManufacturerOrganization> .
+<urn:exportready:ontology:version:synthetic:organization-b:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-organization-b" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TemporalValue> .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:dateDimension> "PAGE_PUBLICATION" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:dateLexicalValue> "2000-01-03" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:datePrecision> "day" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-page-date" .
+<urn:exportready:ontology:version:synthetic:page-date:v1> <urn:exportready:ontology:term:temporalBasis> "Synthetic observation" .
+<urn:exportready:ontology:version:synthetic:passage:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:SourcePassage> .
+<urn:exportready:ontology:version:synthetic:passage:v1> <urn:exportready:ontology:term:locator> "SYNTHETIC section 1" .
+<urn:exportready:ontology:version:synthetic:passage:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-passage" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TemporalValue> .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:dateDimension> "SOURCE_RETRIEVAL" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:dateLexicalValue> "2000-01-04" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:datePrecision> "day" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-retrieval-date" .
+<urn:exportready:ontology:version:synthetic:retrieval-date:v1> <urn:exportready:ontology:term:temporalBasis> "Synthetic observation" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TemporalValue> .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:dateDimension> "GUIDANCE_REVISION" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:dateLexicalValue> "2000-01-02" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:datePrecision> "day" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:epistemicState> "KNOWN" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-revision-date" .
+<urn:exportready:ontology:version:synthetic:revision-date:v1> <urn:exportready:ontology:term:temporalBasis> "Synthetic observation" .
+<urn:exportready:ontology:version:synthetic:role:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:ActorRole> .
+<urn:exportready:ontology:version:synthetic:role:v1> <urn:exportready:ontology:term:contentDigest> "04d375ebba2abcb58a2790e0e796c00878579f1411f6c6696743425ee8101a18" .
+<urn:exportready:ontology:version:synthetic:role:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic role" .
+<urn:exportready:ontology:version:synthetic:role:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-role" .
+<urn:exportready:ontology:version:synthetic:role:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:suggested:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:SuggestedEvidenceExpectation> .
+<urn:exportready:ontology:version:synthetic:suggested:v1> <urn:exportready:ontology:term:epistemicState> "UNKNOWN" .
+<urn:exportready:ontology:version:synthetic:suggested:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-suggested" .
+<urn:exportready:ontology:version:synthetic:suggested:v1> <urn:exportready:ontology:term:stateReason> "Synthetic evidence unavailable" .
+<urn:exportready:ontology:version:synthetic:topic-citation:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:SourceLink> .
+<urn:exportready:ontology:version:synthetic:topic-citation:v1> <urn:exportready:ontology:term:citesPassage> <urn:exportready:ontology:version:synthetic:passage:v1> .
+<urn:exportready:ontology:version:synthetic:topic-citation:v1> <urn:exportready:ontology:term:contentDigest> "ba3c0ce677f10215f8bb5ccd243ffa8eee5d125ee637b78474dcf833f8be0dd6" .
+<urn:exportready:ontology:version:synthetic:topic-citation:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-topic-citation" .
+<urn:exportready:ontology:version:synthetic:topic-citation:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:topic:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:AuditTopic> .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:contentDigest> "4e95b21d735040b97b8c73af10656841bc90ea4bf666ff9f7757fe25d9b53c2c" .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:englishMasterLabel> "Synthetic topic" .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:hasSourceLink> <urn:exportready:ontology:version:synthetic:topic-citation:v1> .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-topic" .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:topicHasEvidenceExpectation> <urn:exportready:ontology:version:synthetic:guidance:v1> .
+<urn:exportready:ontology:version:synthetic:topic:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TranslationLabel> .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:contentDigest> "16530c42a950cb8fb8bcdf02357b4393c07a58e41e253a3e7318a0bbc2329d3d" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:localeCode> "ur-PK" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:masterDigest> "7cb7bd1ffb6775ff78da3d8b3c976e8dbb36193261288c13ec3c3747e0f5a282" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:masterStableId> "SYNTHETIC-guide" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:masterVersionId> "v1" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-translation-held" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:translationKind> "RECORD_WORDING" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:translationReviewState> "HELD" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:translatorId> "SYNTHETIC-translator" .
+<urn:exportready:ontology:version:synthetic:translation-held:v1> <urn:exportready:ontology:term:versionId> "v1" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:exportready:ontology:term:TranslationLabel> .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:contentDigest> "aa1cbbf0561b1d0a92f842a21d1c5d0e3374bb0d0698efab899b4cacc6c03489" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:hasReview> <urn:exportready:ontology:version:synthetic:language-review:v1> .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:labelText> "Synthetic test label" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:localeCode> "ur-Latn-PK" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:masterDigest> "dc2d971cf82474cc8dc47bcbf4f80726a3475ae35a65d73a2f9e931dac79b709" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:masterStableId> "SYNTHETIC-category" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:masterVersionId> "v1" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:stableId> "SYNTHETIC-translation" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:translationKind> "LABEL" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:translationReviewState> "REVIEWED" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:translatorId> "SYNTHETIC-translator" .
+<urn:exportready:ontology:version:synthetic:translation:v1> <urn:exportready:ontology:term:versionId> "v1" .

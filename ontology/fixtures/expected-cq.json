@@ -1,0 +1,148 @@
+{
+  "CQ-001": [
+    [
+      "SYNTHETIC-document",
+      "v1",
+      "SYNTHETIC section 1"
+    ]
+  ],
+  "CQ-002": [
+    [
+      "SYN-CODE",
+      "Synthetic use"
+    ]
+  ],
+  "CQ-003": [
+    [
+      "UNKNOWN",
+      "Synthetic material unspecified"
+    ]
+  ],
+  "CQ-004": [
+    [
+      "KNOWN",
+      "UNRESOLVED"
+    ]
+  ],
+  "CQ-005": [
+    [
+      "Synthetic topic",
+      "SYNTHETIC section 1",
+      "KNOWN"
+    ]
+  ],
+  "CQ-006": [
+    [
+      "SYNTHETIC-guidance",
+      "urn:exportready:ontology:term:GuidanceEvidenceExpectation"
+    ],
+    [
+      "SYNTHETIC-legal",
+      "urn:exportready:ontology:term:LegalEvidenceExpectation"
+    ],
+    [
+      "SYNTHETIC-suggested",
+      "urn:exportready:ontology:term:SuggestedEvidenceExpectation"
+    ]
+  ],
+  "CQ-007": [
+    [
+      "Synthetic firm",
+      "Synthetic facility",
+      "SYN-CAT",
+      "2000-01-03"
+    ]
+  ],
+  "CQ-008": [
+    [
+      "GUIDANCE_REVISION",
+      "KNOWN",
+      "2000-01-02"
+    ],
+    [
+      "LIST_ENTRY_PUBLICATION",
+      "KNOWN",
+      "2000-01-03"
+    ],
+    [
+      "PAGE_PUBLICATION",
+      "KNOWN",
+      "2000-01-03"
+    ],
+    [
+      "REGULATORY_EFFECTIVENESS",
+      "UNKNOWN",
+      null
+    ],
+    [
+      "SOURCE_RETRIEVAL",
+      "KNOWN",
+      "2000-01-04"
+    ]
+  ],
+  "CQ-009": [
+    [
+      "SYNTHETIC-category",
+      "ur-Latn-PK",
+      "REVIEWED",
+      "Synthetic test label"
+    ],
+    [
+      "SYNTHETIC-guide",
+      "ur-PK",
+      "HELD",
+      "Synthetic example"
+    ]
+  ],
+  "CQ-010": [
+    [
+      "SYNTHETIC-context",
+      "SYNTHETIC-issue",
+      "UNRESOLVED"
+    ],
+    [
+      "SYNTHETIC-guide",
+      "SYNTHETIC-issue",
+      "UNRESOLVED"
+    ]
+  ],
+  "CQ-011": [
+    [
+      "evidence",
+      "UNKNOWN",
+      "Synthetic evidence unavailable"
+    ],
+    [
+      "exception",
+      "UNRESOLVED",
+      "Synthetic exception scope pending"
+    ]
+  ],
+  "CQ-012": false,
+  "CQ-013": [
+    [
+      "UNRESOLVED",
+      "Synthetic coverage gap"
+    ]
+  ],
+  "CQ-014": false,
+  "CQ-015": [
+    [
+      "DEPENDS_ON",
+      "SYNTHETIC-obligation",
+      "SYNTHETIC-criterion-record"
+    ],
+    [
+      "RELATED_TO",
+      "SYNTHETIC-criterion-record",
+      "SYNTHETIC-context"
+    ]
+  ],
+  "CQ-016": [
+    [
+      "SYNTHETIC edition",
+      "SYNTHETIC clause",
+      "SYNTHETIC section 1"
+    ]
+  ]
+}

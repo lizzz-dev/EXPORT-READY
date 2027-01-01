@@ -1,0 +1,14 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX s: <urn:exportready:ontology:version:synthetic:>
+PREFIX g: <urn:exportready:ontology:graph:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK { GRAPH g:synthetic {
+ { ?listing a er:FirmListingObservation ; er:approvalState "APPROVED" }
+ UNION { ?listing a er:FirmListingObservation, er:ExemptionRecord }
+ UNION {
+   VALUES ?kind { er:CandidateClassification er:RegulatoryKnowledgeRecord }
+   ?record a/rdfs:subClassOf* ?kind ; er:approvalState "APPROVED" .
+ }
+ UNION { ?x owl:sameAs|owl:equivalentClass ?y FILTER (?x != ?y) }
+} }

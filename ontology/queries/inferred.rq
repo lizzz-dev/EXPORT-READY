@@ -1,0 +1,7 @@
+PREFIX er: <urn:exportready:ontology:term:>
+
+ASK {
+  <urn:exportready:ontology:version:synthetic:passage:v1>
+    er:passageInVersion <urn:exportready:ontology:version:synthetic:document-version:v1> .
+  <urn:exportready:ontology:version:synthetic:obligation:v1> a er:ObligationCandidate .
+}

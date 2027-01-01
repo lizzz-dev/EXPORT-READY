@@ -1,5 +1,59 @@
 # ExportReady Project Status
 
+Current status reviewed **2027-01-01, Asia/Karachi**, for owner-accepted **Sprint 2B revision `2b.2` synthetic semantic implementation and targeted hardening** technical closure. **Technical closure: PASS WITH LIMITATIONS (`PASS_SYNTHETIC_ONLY` — verified on schema and local synthetic fixtures; real regulatory research remains quarantined and unapproved).** This supersedes current-state claims in the historical snapshots below; approved feature scope, architecture and unresolved D2-D8 / remaining D1 gates remain unchanged. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [Milestone Traceability](MILESTONE_TRACEABILITY.md) and the [Pending Verification Register](PENDING_VERIFICATION_REGISTER.md) before subsequent work.
+
+## Current repository and technical closure
+
+- Authorized branch: `feat/regulatory-ontology-sprint-2b`, based on PR #10 merge `043167821c6bf601f8c2ce74108c627fd0b770b9` (`origin/main`). Implementation adds the bounded semantic suite under [ontology](../ontology/README.md) (`build.py`, `validate.py`, `schema.ttl`, `schema.owl`, `shapes.ttl`, `shapes-domains.ttl`, `fixtures/*`, `queries/*`, `README.md`, `STATUS.md`) alongside catalog/doc updates (`masterStableId` and `translatorId` aligned in [catalog.json](regulatory-ontology/catalog.json) and [CONTRACT.md](regulatory-ontology/CONTRACT.md), plus pointers in [README.md](regulatory-ontology/README.md) and [HANDOFF.md](regulatory-ontology/HANDOFF.md)). No PR merge, PostgreSQL migration, real-data ingestion, or application-code change is part of this closure.
+- **Scoped D1 semantic tooling approval (2027-01-01):** Owner authorized project-scoped semantic tooling isolated under `D:\DevData\semantic-tooling`: Eclipse Temurin OpenJDK `21.0.13.1+2-LTS` JRE (`x64` Windows, single shared JVM), Protégé Desktop `5.6.9` (OWL API `4.5.29`, HermiT `1.4.3.456`, ELK `0.6.0`), ROBOT `1.9.11`, and Apache Jena `6.4.0`. Binaries, caches, and downloads remain outside Git on `D:`.
+- **Sprint 2B revision `2b.2` deliverables (`PASS_SYNTHETIC_ONLY`):** Implements `54` classes, `31` object properties (one `containsPassage` ↔ `passageInVersion` inverse pair), and `47` datatype properties (`45` Sprint 2A properties + `masterStableId` & `translatorId`), plus one `LegalEvidenceExpectation` ⊥ `GuidanceEvidenceExpectation` disjointness axiom across `612` canonical triples (`0` `owl:imports`, `schema.ttl` ≡ `schema.owl`) and a disposable `39`-node / `266`-triple synthetic fixture (`fixtures/synthetic.ttl`).
+- **Disposition of `2b.1` independent-review findings in `2b.2`:** Recorded in [ontology/STATUS.md](../ontology/STATUS.md). Tightened SHACL exact-`1` and `0..1` constraints (`+23` negative fixtures, expanding `16` → `39`, including ISO attachment/pointer fields), restricted `OpenIssue` SHACL states to `UNKNOWN`/`UNRESOLVED`, added OWL `LegalEvidenceExpectation` ⊥ `GuidanceEvidenceExpectation` disjointness (`hermit-disjoint-evidence.json`) while intentionally keeping `TenantBoundRecord` separation in the pre-reasoning export adapter/SHACL, split `PI-008` (reverse + transitive), `PI-009` (classification + record), and `PI-010` (`BuyerConditionRecord`/`ApplicabilityDecision`/`ConfidentialEvidenceRecord`), added reasoned `CQ-014` verification, added `CQ-001` quarantine `v2` proposal isolation checks, and retained inverse-path passage ownership with agreement validation and four negative passage fixtures.
+- **Unchanged boundaries:** All `73` real regulatory draft items (`42` findings) stay external and quarantined (`assertionEligibilityFromThisRelease: false`); controlled draft-knowledge PostgreSQL integration (`PV-REG-008`), regulatory/source-rights/3-locale approval (`PV-S1D-001`..`006`, `PV-REG-001`..`007`), auth/tenant isolation (`D2`/`D3`), and Transformer annotation/training (`PV-ML-001`..`008`) remain incomplete/unstarted.
+- The synthetic PostgreSQL/Express read APIs (`80` backend tests) and three-language React Explorer (`13` Playwright Chrome tests) were verified on 2027-01-01 during laptop environment restoration; this closure modifies documentation only and reruns no application or database tests. No full E0-E7/M0-M17 checkpoint or implementation percentage is declared complete.
+
+## Current research status and remaining review gates
+
+| Accepted Sprint 2B `2b.2` semantic result | Remaining boundary |
+| --- | --- |
+| Deterministic generation (`build.py --check`), `riot --validate`, canonical Turtle/RDF-XML equality (`612` triples), `0` `owl:imports`, ROBOT OWL 2 RL profile pass on schema & `synthetic-with-schema.ttl`. | Covers bounded TBox and synthetic fixtures (`PASS_SYNTHETIC_ONLY`); does not materialize or validate the external `73` Sprint 1D/2A records in OWL. |
+| HermiT reasoning: `0` unsatisfiable named classes on valid ontology; `inferred.rq` flips `false` → `true` on `reasoned-synthetic.ttl`; rejects inconsistent, unsatisfiable-class, and evidence-disjointness canaries. | Reasoned output is a disposable CLI inspection artifact only; cannot promote draft records, infer legal conclusions, or bypass human rule publication. |
+| SHACL Core + SPARQL + domain/range suite (`shapes-domains.ttl` + `shapes.ttl`): positive & materialized-inverse agreement conform (`true`); all `39` negative fixtures reject at intended focus nodes. | Synthetic adapter (`admit_synthetic()`) accepts `synthetic` partition only (`quarantine`, `approved`, `schema` disabled); real importer/compare-and-set manifest remains future work. |
+| `16/16` SPARQL competency queries (`CQ-001`..`CQ-016`) + reasoned `CQ-014` + `CQ-001` proposal isolation + `10/10` prohibited-inference checks (`+7` hardening canaries) + `14` adapter denials + `8/8` Sprint 2A `2a.2` compatibility tests pass; Protégé `5.6.9` loaded `schema.owl` locally (`"loaded": true`). | Interactive Protégé GUI menu clicks were not automated (HermiT ran via ROBOT). Graph-isolation tests prove `g:approved` and default graph stay empty while `g:quarantine`/`g:private` decoys stay outside serving scope. |
+| External `release-2a.2` inputs (`73` drafts, `91` citations, `16` ISO attachments, `19` audit topics, Electromed observation, `79` holds, `11` questions, `2` overlap pairs) verified hash-intact before/after runs. | Independent regulatory, source/ISO rights, and 3-locale translation approvals (`PV-REG-001`..`007`, `PV-S1D-001`..`006`) remain open before controlled KB ingestion (`PV-REG-008`). |
+
+The eleven question IDs (`ACTIVE-ALERT-CROSSWALK`, `PRODUCT-CODE-AND-SKU`, `ORIGINAL-SOURCE-VERSIONS`, `MATERIAL-COVERAGE`, `LANGUAGE-REVIEW`, `ISO-RIGHTS`, `UDI-AND-LABEL-DETAIL`, `PAKISTAN-CURRENT-LAW`, `FEE-ELIGIBILITY`, `OWN-OPERATIONS`, `COVERAGE-AND-ATOMIZATION`) and both QSR/QMSR overlap pairs (`IA76-01-006__QMS-007`, `IA76-01-007__QMS-007`) remain open and unchanged in the [Pending Verification Register](PENDING_VERIFICATION_REGISTER.md).
+
+## Current evidence and external artifact recovery
+
+- **Sprint 2B `2b.2` validation bundle (`2027-01-01`):** External evidence in `D:\fyp\exportready-ontology-sprint-2b-2b.2-final` (`validation.json` SHA-256 `bea02bdb1bcd22e507864d50eb944aede8eeabe58b6efb42f00461cebe7d930f`; `package-manifest.json` SHA-256 `f64ae6d316471271564e4f203bfe439f317ebc52fa9b966e1a41e5f4264fa216`, noting its self-entry holds the pre-write empty-file SHA-256 placeholder while all 159 sibling artifact hashes match) verifies `0` mismatches against all tracked `ontology/*` and `catalog.json` `repositoryInputHashes`, plus `8/8` passing Sprint 2A compatibility tests (`test_mapping.py -v`, `0.007s`) in `preservation-and-compatibility.json` and Protégé `5.6.9` launch (`editor-check.json`).
+- **Retained prior `2b.1` & independent replay bundles:** Historical `2b.1` gate `D:\fyp\exportready-ontology-sprint-2b-2b.1-gate` (`validation.json` SHA-256 `1ff7f5526634498f084807a3e8efb6db853850741ac96f26b887ec5f7f815d0e`) and independent `2b.1` review replay `D:\fyp\exportready-ontology-sprint-2b-2b.1-replay` remain untouched outside Git alongside unchanged Sprint 2A `release-2a.2`.
+- **Reconstructed local application verification (2027-01-01):** On the restored laptop environment (`Node v24.24.0`, `PostgreSQL 18.7`), backend build + **80 backend tests**, frontend build + **13 Playwright Chrome tests**, and read-only database guard checks (`12` `kb` tables, `24` immutability triggers, `real_sources=0`, `unsafe_rules=0`) passed. No application tests were modified or rerun in this closure pass.
+
+External artifact groups under `D:/fyp/` remain outside Git and require independent verified backup coverage ([PV-OPS-001 through PV-OPS-003](PENDING_VERIFICATION_REGISTER.md#infrastructure-and-preservation)):
+
+| External directory | Preservation / verification anchor |
+| --- | --- |
+| `exportready-ontology-sprint-2b-2b.2-final` | `validation.json`: SHA-256 `bea02bdb1bcd22e507864d50eb944aede8eeabe58b6efb42f00461cebe7d930f`; `package-manifest.json`: SHA-256 `f64ae6d316471271564e4f203bfe439f317ebc52fa9b966e1a41e5f4264fa216`; contains full `2b.2` CLI/SHACL/CQ/canary/Protégé/2a.2 compatibility logs and hashes. |
+| `exportready-ontology-sprint-2b-2b.1-gate` | `validation.json`: SHA-256 `1ff7f5526634498f084807a3e8efb6db853850741ac96f26b887ec5f7f815d0e`; historical `2b.1` gate evidence and preflight traces. |
+| `exportready-ontology-sprint-2a` | `quality-gate-2a.2.json`: SHA-256 `cff4ae8b174f80017760b772b546aae89d2c8f6441a8d980f34096b66eaeed42`; `release-2a.2/validation.json`: SHA-256 `baa5cd90837706c9baac367be3077f6c0e450b45c72e175faf4c5ce20eb9276b`; includes `build_mapping.py`, `test_mapping.py` (8/8), `design-input.json`, `baseline-2a.1/`, `release/`, `release-2a.2/`. |
+| `exportready-requirements-sprint-1d` | 54 files / 5,100,668 bytes; `preservation-manifest.json`: SHA-256 `b33b0486c7a2cf5c2b26cfaea2bbc062d75fcfc3cd8c3768c733c91cb99ecb9d`. |
+| `exportready-sprint1d-preparation-20261213` | 108 files / 7,177,256 bytes; `FINAL_SPRINT_1D_VALIDATION.json`: SHA-256 `b210b6a9d162692a1dc281e597452f46e2029f77872cc34e0f95e7c9018cefbd`. |
+| `exportready-sprint1d-supplement-electromed-20261213` | 4 files / 22,697 bytes; `integrity-manifest.json`: SHA-256 `c07bc8aee01d3b20cf483f1e43d56ab80df619e58e51fc113c2db74cfc11e401`. |
+| `exportready-sprint1d-owner-review-addendum-20261214` | 3 files / 41,107 bytes; `integrity-manifest.json`: SHA-256 `d12bb2275b331107c5292fdd56d78b105379e4fdc2bc088836563027e6ac5817`. |
+
+Preserve the older six Sprint 1C/environment verification directories as well. Independent external-drive backup verification (`PV-OPS-001`) and backing up the Sprint 1D, Sprint 2A, and Sprint 2B external directories (`PV-OPS-002`, `PV-OPS-003`) remain pending; no file copy or backup occurred here.
+
+## Next bounded milestone
+
+Subsequent work requires explicit separate owner authorization and falls into distinct unstarted tracks (no PostgreSQL migration, dataset ingestion, regulatory publication, Transformer training, or next-sprint build is started by this closure):
+1. **Controlled draft/approved knowledge review and integration prerequisites:** D5 independent regulatory, source/ISO-rights, and 3-locale translation review (`PV-S1D-001`..`006`, `PV-REG-001`..`007`), D2/D3 auth and two-factory tenant isolation (`ADMIN-ACCESS`, `POLICY-ACCEPTANCE`), and separately reviewed PostgreSQL bridge/importer and compare-and-set manifest contracts (`PV-REG-008`, [HANDOFF.md](regulatory-ontology/HANDOFF.md) Step 5).
+2. **Phase 1 formal annotation & Phase 2 Transformer track (`PV-ML-001`..`008`):** Formal entity/relation annotation protocol, rights-cleared corpus, leakage-resistant splits, and D-drive ML storage (`PV-OPS-005`) remain **NOT STARTED**.
+
+## Historical snapshot: 2027-01-01 Sprint 2A 2a.2 closure
+
+<details>
+<summary>Preserved pre-Sprint-2B Sprint 2A 2a.2 design-only closure; superseded above</summary>
+
 Current status reviewed **2027-01-01, Asia/Karachi**, for owner-authorized Sprint 2A conceptual ontology design (revision `2a.2`) controlled Git preservation. **Technical closure: PASS WITH LIMITATIONS (conceptual/structural design only; OWL, reasoner, SHACL and SPARQL runtime checks NOT RUN).** This supersedes current-state claims in the historical snapshots below; approved feature scope, architecture and unresolved D1-D8 gates remain unchanged. Read [AGENTS](../AGENTS.md), the [Implementation Plan](IMPLEMENTATION_PLAN.md), [Decision Log](DECISION_LOG.md), [Milestone Traceability](MILESTONE_TRACEABILITY.md) and the [Pending Verification Register](PENDING_VERIFICATION_REGISTER.md) before subsequent work.
 
 ## Current repository and technical closure
@@ -50,6 +104,8 @@ Preserve the older six Sprint 1C/environment verification directories as well. I
 3. Testing bounded schema-only TBox and synthetic ABox fixtures (preserving quarantine of unapproved real research and tenant-exclusion denial fixtures).
 
 PostgreSQL remains the canonical application datastore; any controlled real-data KB import (`PV-REG-008`) requires a separate forward migration and completed D5 regulatory/rights/3-locale review (`PV-REG-001`..`007`). Formal Transformer annotation methodology, corpus rights and training (`PV-ML-001`..`008`) remain **NOT STARTED**, and independent auth/tenant/policy work (`D2`/`D3`) retains its own prerequisites.
+
+</details>
 
 ## Historical snapshot: 2026-12-14 Sprint 1D closure
 

@@ -1,0 +1,6 @@
+PREFIX er: <urn:exportready:ontology:term:>
+PREFIX s: <urn:exportready:ontology:version:synthetic:>
+PREFIX g: <urn:exportready:ontology:graph:>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK { GRAPH g:approved { ?s ?p ?o } }
