@@ -1,0 +1,10 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?recordId ?findingId WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record er:stableId ?recordId ;
+            er:derivedFromFinding ?finding .
+    ?finding a er:ResearchFinding ;
+             er:stableId ?findingId .
+  }
+}
+ORDER BY ?recordId ?findingId

@@ -1,0 +1,25 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?status (COUNT(*) AS ?count) WHERE {
+  {
+    SELECT DISTINCT ?docVersion ?passage ("MATCHED" AS ?status) WHERE {
+      ?docVersion er:containsPassage ?passage .
+      ?passage a er:SourcePassage ; er:passageInVersion ?docVersion .
+    }
+  }
+  UNION
+  {
+    SELECT DISTINCT ?docVersion ?passage ("MISSING_INVERSE" AS ?status) WHERE {
+      ?docVersion er:containsPassage ?passage .
+      FILTER NOT EXISTS { ?passage er:passageInVersion ?docVersion }
+    }
+  }
+  UNION
+  {
+    SELECT DISTINCT ?docVersion ?passage ("EXTRA_INVERSE" AS ?status) WHERE {
+      ?passage er:passageInVersion ?docVersion .
+      FILTER NOT EXISTS { ?docVersion er:containsPassage ?passage }
+    }
+  }
+}
+GROUP BY ?status
+ORDER BY ?status

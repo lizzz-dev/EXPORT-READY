@@ -1,0 +1,193 @@
+@prefix er: <urn:exportready:ontology:term:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:exportready:ontology:draft:recordShape> a sh:NodeShape ;
+    sh:targetClass er:RegulatoryKnowledgeRecord ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:englishMasterLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:workflowState ; sh:hasValue "DRAFT" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:approvalState ; sh:hasValue "NOT_APPROVED" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:reviewState ; sh:hasValue "PENDING_INDEPENDENT_REVIEW" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:verificationState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "SOURCE_TEXT_INSPECTED_DRAFT" "PARTIAL_SOURCE_SUPPORT" ) ] ;
+    sh:property [ sh:path er:authorityCategory ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:normativeForce ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:jurisdictionCode ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:hasSourceLink ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:derivedFromFinding ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:hasOpenIssue ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:hasApplicabilityCriterion ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:hasCondition ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:hasException ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:hasEvidenceExpectation ; sh:minCount 1 ] ;
+    sh:property [ sh:path er:statementText ; sh:maxCount 0 ] ;
+    sh:property [ sh:path er:hasTranslation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path er:hasReview ; sh:maxCount 0 ] .
+
+<urn:exportready:ontology:draft:privateShape> a sh:NodeShape ;
+    sh:targetClass er:TenantBoundRecord ;
+    sh:not [ sh:class er:TenantBoundRecord ] .
+
+<urn:exportready:ontology:draft:documentShape> a sh:NodeShape ;
+    sh:targetClass er:RegulatoryDocument ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:issuedBy ; sh:minCount 1 ; sh:class er:RegulatoryAuthority ] ;
+    sh:property [ sh:path er:sourceUri ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+<urn:exportready:ontology:draft:authorityShape> a sh:NodeShape ;
+    sh:targetClass er:RegulatoryAuthority ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:issuedBy ] ; sh:minCount 1 ; sh:class er:RegulatoryDocument ] .
+
+<urn:exportready:ontology:draft:documentVersionShape> a sh:NodeShape ;
+    sh:targetClass er:DocumentVersion ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionOfDocument ; sh:minCount 1 ; sh:maxCount 1 ; sh:class er:RegulatoryDocument ] ;
+    sh:property [ sh:path er:permittedUse ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+                  sh:not [ sh:hasValue "UNKNOWN" ] ] ;
+    sh:property [ sh:path er:hasTemporalValue ; sh:minCount 5 ; sh:class er:TemporalValue ] .
+
+<urn:exportready:ontology:draft:linkShape> a sh:NodeShape ;
+    sh:targetClass er:SourceLink ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:citesPassage ; sh:minCount 1 ; sh:maxCount 1 ; sh:class er:SourcePassage ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasSourceLink ] ; sh:minCount 1 ] .
+
+<urn:exportready:ontology:draft:passageShape> a sh:NodeShape ;
+    sh:targetClass er:SourcePassage ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:locator ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:maxCount 0 ] ;
+    sh:property [ sh:path [ sh:inversePath er:containsPassage ] ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class er:DocumentVersion ] ;
+    sh:or (
+        [ sh:property [ sh:path er:passageInVersion ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path [ sh:inversePath er:containsPassage ] ; sh:equals er:passageInVersion ] ]
+    ) .
+
+<urn:exportready:ontology:draft:temporalShape> a sh:NodeShape ;
+    sh:targetClass er:TemporalValue ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasTemporalValue ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:dateDimension ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "GUIDANCE_REVISION" "PAGE_PUBLICATION" "LIST_ENTRY_PUBLICATION"
+                          "REGULATORY_EFFECTIVENESS" "SOURCE_RETRIEVAL" ) ] ;
+    sh:property [ sh:path er:temporalBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "KNOWN" "UNKNOWN" "UNRESOLVED" "NOT_APPLICABLE" ) ] ;
+    sh:or (
+        [ sh:property [ sh:path er:epistemicState ; sh:hasValue "KNOWN" ] ;
+          sh:property [ sh:path er:datePrecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "day" "timestamp" ) ] ;
+          sh:property [ sh:path er:dateLexicalValue ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path er:epistemicState ; sh:in ( "UNKNOWN" "UNRESOLVED" "NOT_APPLICABLE" ) ] ;
+          sh:property [ sh:path er:dateLexicalValue ; sh:maxCount 0 ] ;
+          sh:property [ sh:path er:datePrecision ; sh:maxCount 0 ] ;
+          sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) ;
+    sh:sparql [
+        sh:message "A known date must parse at its recorded precision." ;
+        sh:select """
+            PREFIX er: <urn:exportready:ontology:term:>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this WHERE {
+              $this er:datePrecision ?precision ; er:dateLexicalValue ?value .
+              BIND(IF(?precision = "day", xsd:date(?value), xsd:dateTime(?value)) AS ?date)
+              FILTER(!BOUND(?date) ||
+                (?precision = "day" && !REGEX(?value, "^[0-9]{4}-[0-9]{2}-[0-9]{2}$")) ||
+                (?precision = "timestamp" && !REGEX(?value, "(Z|[+-][0-9]{2}:[0-9]{2})$")))
+            } """ ] .
+
+<urn:exportready:ontology:draft:criteriaShape> a sh:NodeShape ;
+    sh:targetClass er:ApplicabilityCriterion, er:EvidenceExpectation ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "KNOWN" "UNKNOWN" "UNRESOLVED" "NOT_APPLICABLE" ) ] ;
+    sh:or (
+        [ sh:property [ sh:path er:epistemicState ; sh:hasValue "KNOWN" ] ]
+        [ sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) .
+
+<urn:exportready:ontology:draft:legalEvidenceShape> a sh:NodeShape ;
+    sh:targetClass er:LegalEvidenceExpectation ;
+    sh:property [ sh:path [ sh:inversePath er:hasEvidenceExpectation ] ;
+                  sh:minCount 1 ;
+                  sh:or ( [ sh:class er:ObligationCandidate ] [ sh:class er:EvidenceRequirementRecord ] ) ] ;
+    sh:property [ sh:path ( [ sh:inversePath er:hasEvidenceExpectation ] er:hasSourceLink ) ;
+                  sh:minCount 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:in ( "KNOWN" "UNKNOWN" ) ] ;
+    sh:not [ sh:or ( [ sh:class er:GuidanceEvidenceExpectation ] [ sh:class er:SuggestedEvidenceExpectation ] ) ] .
+
+<urn:exportready:ontology:draft:findingShape> a sh:NodeShape ;
+    sh:targetClass er:ResearchFinding ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:derivedFromFinding ] ; sh:minCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] .
+
+<urn:exportready:ontology:draft:openIssueShape> a sh:NodeShape ;
+    sh:targetClass er:OpenIssue ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "UNKNOWN" "UNRESOLVED" ) ] ;
+    sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasOpenIssue ] ; sh:minCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] .
+
+<urn:exportready:ontology:draft:heldBoundaryShape> a sh:NodeShape ;
+    sh:targetClass er:HeldFieldBoundary ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "UNKNOWN" "UNRESOLVED" ) ] ;
+    sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasHeldBoundary ] ; sh:minCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] .
+
+<urn:exportready:ontology:draft:isoReferenceShape> a sh:NodeShape ;
+    sh:targetClass er:ISOReferenceAttachment ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:identifiesISOClause ; sh:minCount 1 ; sh:maxCount 1 ; sh:class er:ISOClausePointer ] ;
+    sh:property [ sh:path er:referencesDocument ; sh:maxCount 1 ; sh:class er:DocumentVersion ] ;
+    sh:property [ sh:path er:isoSourceSection ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "UNKNOWN" "UNRESOLVED" ) ] ;
+    sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:hasISOReference ] ; sh:minCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] .
+
+<urn:exportready:ontology:draft:isoPointerShape> a sh:NodeShape ;
+    sh:targetClass er:ISOClausePointer ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:isoEdition ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:isoClause ; sh:maxCount 1 ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "UNKNOWN" "UNRESOLVED" ) ] ;
+    sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path [ sh:inversePath er:identifiesISOClause ] ; sh:minCount 1 ;
+                  sh:class er:ISOReferenceAttachment ] ;
+    sh:not [ sh:class er:RegulatoryKnowledgeRecord ] .
+
+<urn:exportready:ontology:draft:relationshipShape> a sh:NodeShape ;
+    sh:targetClass er:RelationshipAssertion ;
+    sh:property [ sh:path er:stableId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:versionId ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path er:edgeSubject ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] ;
+    sh:property [ sh:path er:edgeObject ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class er:RegulatoryKnowledgeRecord ] ;
+    sh:property [ sh:path er:predicateKey ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "EXCEPTION_TO" "RELATED_TO" "EVIDENCE_FOR" "DEPENDS_ON" ) ] ;
+    sh:property [ sh:path er:epistemicState ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "UNRESOLVED" ] ;
+    sh:property [ sh:path er:stateReason ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:sparql [
+        sh:message "Reified relationship edge must not self-reference the same record." ;
+        sh:select """
+            PREFIX er: <urn:exportready:ontology:term:>
+            SELECT $this WHERE {
+              $this er:edgeSubject ?subject ; er:edgeObject ?object .
+              FILTER (?subject = ?object)
+            } """ ] .

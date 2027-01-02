@@ -1,0 +1,21 @@
+PREFIX d: <urn:exportready:ontology:draft:>
+PREFIX er: <urn:exportready:ontology:term:>
+ASK {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record d:disposition "REFERENCE_ONLY" .
+    {
+      ?record a ?cls .
+    }
+    UNION { ?record er:stableId ?id }
+    UNION { ?record er:englishMasterLabel ?label }
+    UNION { ?record er:hasSourceLink ?link }
+    UNION { ?record er:derivedFromFinding ?finding }
+    UNION { ?record er:hasOpenIssue ?issue }
+    UNION { ?record er:hasHeldBoundary ?hold }
+    UNION { ?record er:hasCondition ?cond }
+    UNION { ?record er:hasException ?exc }
+    UNION { ?record er:hasApplicabilityCriterion ?crit }
+    UNION { ?record er:hasEvidenceExpectation ?ev }
+    UNION { ?record er:hasISOReference ?iso }
+  }
+}

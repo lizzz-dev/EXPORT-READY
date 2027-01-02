@@ -1,0 +1,8 @@
+PREFIX d: <urn:exportready:ontology:draft:>
+SELECT ?disposition (COUNT(DISTINCT ?record) AS ?count) WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record d:disposition ?disposition .
+  }
+}
+GROUP BY ?disposition
+ORDER BY ?disposition

@@ -1,0 +1,17 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?recordId ?attachmentId ?edition ?clause ?isoSection ?docVersionId WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?record er:stableId ?recordId ;
+            er:hasISOReference ?attachment .
+    ?attachment a er:ISOReferenceAttachment ;
+                er:stableId ?attachmentId ;
+                er:isoSourceSection ?isoSection ;
+                er:identifiesISOClause ?pointer ;
+                er:referencesDocument ?docVersion .
+    ?pointer a er:ISOClausePointer ;
+             er:isoEdition ?edition ;
+             er:isoClause ?clause .
+    ?docVersion er:stableId ?docVersionId .
+  }
+}
+ORDER BY ?recordId ?attachmentId

@@ -1,0 +1,13 @@
+PREFIX er: <urn:exportready:ontology:term:>
+SELECT ?edgeId ?predicate ?subjectId ?objectId WHERE {
+  GRAPH <urn:exportready:ontology:graph:quarantine> {
+    ?edge a er:RelationshipAssertion ;
+          er:stableId ?edgeId ;
+          er:predicateKey ?predicate ;
+          er:edgeSubject ?subject ;
+          er:edgeObject ?object .
+    ?subject er:stableId ?subjectId .
+    ?object er:stableId ?objectId .
+  }
+}
+ORDER BY ?edgeId
